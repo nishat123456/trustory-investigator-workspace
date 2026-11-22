@@ -15,6 +15,7 @@
     $('toast').textContent=message; $('toast').hidden=false;
     clearTimeout(toastTimer); toastTimer=setTimeout(() => { $('toast').hidden=true; }, 5000);
   }
+  C.notify = notify;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved) {

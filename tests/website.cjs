@@ -46,6 +46,20 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.
       check(`${width}: workspace does not overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
     await page.setViewportSize({width: 1440, height: 1000});
+    await page.locator('#commandButton').click();
+    await page.locator('#commandInput').fill('timeline');
+    check('command palette filters by module name', await page.locator('#commandResults [data-command-id]').count() === 1 && await page.locator('#commandResults').textContent().then(text => text.includes('Open Timeline Analysis')));
+    check('command palette removes non-matching commands', !(await page.locator('#commandResults').textContent()).includes('Open Evidence Library'));
+    await page.locator('#commandDialog [data-close]').click();
+    await page.locator('[data-view="evidence"]').click();
+    check('evidence library exposes verify actions', await page.locator('[data-module-action="verify"]').count() > 0);
+    await page.locator('[data-module-action="verify"]').first().click();
+    await page.waitForFunction(() => { const toast = document.querySelector('#toast'); return toast && !toast.hidden; });
+    check('evidence verify action provides visible feedback', (await page.locator('#toast').textContent()).includes('Synthetic source identifiers'));
+    await page.locator('[data-view="comparison"]').click();
+    check('comparison lab uses shared review labels', (await page.locator('.finding-status').first().textContent()).trim() === 'Not reviewed');
+    await page.locator('[data-view="reviews"]').click();
+    check('review center uses shared review labels', (await page.locator('.finding-status').first().textContent()).trim() === 'Not reviewed');
     await page.locator('[data-view="comparison"]').click();
     check('comparison lab is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => text.includes('COMPARISON LAB')));
     await page.locator('[data-view="timeline"]').click();
