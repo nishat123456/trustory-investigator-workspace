@@ -23,6 +23,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     check('showcase states advisory boundary', (await page.locator('body').textContent()).includes('No lie score'));
     check('showcase explains manual labor impact', (await page.locator('#impact').textContent()).includes('MANUAL LABOR') && (await page.locator('#impact').textContent()).includes('shorter path to the source'));
     check('showcase links public grounding sources', await page.locator('#impact .source-links a').count() === 2 && await page.locator('#architecture .source-links a').count() === 3);
+    check('showcase uses only white and black surfaces', await page.evaluate(() => {
+      const selectors = ['body', '.showcase-header', '.hero-section', '.section-light', '.section-paper', '.section-warm', '.section-dark', '.evidence-card', '.fragment', '.fragment-center', '.impact-grid article', '.comparison-board', '.claim-panel', '.model-card', '.architecture-callout', '.showcase-footer'];
+      return selectors.flatMap(selector => [...document.querySelectorAll(selector)]).every(element => {
+        const background = getComputedStyle(element).backgroundColor;
+        return background === 'rgb(255, 255, 255)' || background === 'rgb(17, 24, 29)' || background.startsWith('rgba(17, 24, 29') || background.startsWith('rgba(255, 255, 255');
+      });
+    }));
     check('editable value model renders', await page.locator('#valueOutput').textContent() === '$169');
     check('monthly scenario value renders', await page.locator('#monthlyValueOutput').textContent() === '$3,375');
     await page.locator('#reductionInput').fill('50');
