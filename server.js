@@ -1,0 +1,71 @@
+'use strict';
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFile} = require('node:child_process');
+const {promisify} = require('node:util');
+const run = promisify(execFile);
+const root = __dirname;
+const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
+const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json'};
+const headers = {
+  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+};
+
+async function probeAws() {
+  try {
+    const profile = process.env.TRUSTORY_AWS_PROFILE || 'trustory';
+    const {stdout} = await run('aws', ['sts', 'get-caller-identity', '--profile', profile, '--region', 'us-east-1', '--output', 'json', '--no-cli-pager'], {timeout: 12000, maxBuffer: 65536, env: {...process.env, AWS_MAX_ATTEMPTS: '1', AWS_EC2_METADATA_DISABLED: 'true'}});
+    const identity = JSON.parse(stdout);
+    const expectedAccount = process.env.TRUSTORY_AWS_ACCOUNT || '833068513438';
+    if (identity.Account !== expectedAccount) throw new Error('Unexpected account');
+    const role = /^arn:aws:sts::\d{12}:assumed-role\/AWSReservedSSO_(.+)_[a-f0-9]{16}\//.exec(identity.Arn)?.[1];
+    if (!role) throw new Error('SSO role required');
+    return {connected: true, account: identity.Account, role, region: 'us-east-1', cloudProcessing: false};
+  } catch {
+    return {connected: false, region: 'us-east-1', cloudProcessing: false, message: 'AWS SSO is unavailable. Sign in with aws sso login --profile trustory, then check again.'};
+  }
+}
+
+function createApp(options = {}) {
+  let cached, checkedAt = 0, pending;
+  const probe = options.probeAws || probeAws;
+  return http.createServer(async (req, res) => {
+    const host = req.headers.host;
+    const port = req.socket.localPort;
+    if (![`${'127.0.0.1'}:${port}`, `localhost:${port}`].includes(host)) {res.writeHead(403); res.end('Local host only'); return;}
+    if (!['GET', 'HEAD'].includes(req.method)) {res.writeHead(405, {Allow: 'GET, HEAD'}); res.end(); return;}
+    let file;
+    try {file = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) || 'index.html';}
+    catch {res.writeHead(400); res.end(); return;}
+    if (file === 'api/aws/status') {
+      if (req.headers.origin && req.headers.origin !== `http://${host}`) {res.writeHead(403); res.end(); return;}
+      try {
+        // Only an explicit settings action invokes STS; no cloud jobs or credentials reach the browser.
+        if (!cached || Date.now() - checkedAt > 30000) {
+          pending ||= Promise.resolve().then(probe).then(value => {cached = value; checkedAt = Date.now();}).finally(() => {pending = null;});
+          await pending;
+        }
+        const body = JSON.stringify({...cached, checkedAt: new Date(checkedAt).toISOString()});
+        res.writeHead(200, {...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
+        res.end(req.method === 'HEAD' ? undefined : body);
+      } catch {res.writeHead(503, {'Cache-Control': 'no-store'}); res.end('Connection check unavailable');}
+      return;
+    }
+    if (!allowed.has(file)) {res.writeHead(404); res.end('Not found'); return;}
+    fs.readFile(path.join(root, file), (error, data) => {
+      if (error) {res.writeHead(500); res.end('File unavailable'); return;}
+      res.writeHead(200, {...headers, 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Length': data.length});
+      res.end(req.method === 'HEAD' ? undefined : data);
+    });
+  });
+}
+
+if (require.main === module) {
+  const port = Number(process.env.PORT || 4174);
+  const server = createApp();
+  server.on('error', error => {console.error(`Server failed: ${error.message}`); process.exitCode = 1;});
+  server.listen(port, '127.0.0.1', () => console.log(`TruStory: http://127.0.0.1:${server.address().port}`));
+}
+module.exports = {createApp, probeAws};

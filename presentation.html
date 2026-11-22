@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>TruStory / Showcase</title>
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+  <main id="deck" aria-label="TruStory presentation">
+    <section class="slide slide-dark" data-seconds="45" data-title="TruStory">
+      <div class="slide-content title-layout"><p class="kicker">MISSISSIPPI AI INNOVATION HUB / 2026</p><h1>Tru<span>Story</span></h1><p class="lede">A source-linked workspace for comparing statements without turning a difference into a verdict.</p><div class="title-footer"><span>15-minute showcase</span><span>Local-first prototype</span></div></div>
+    </section>
+    <section class="slide" data-seconds="75" data-title="The problem">
+      <div class="slide-content split-layout"><div><p class="kicker">01 / WHY THIS EXISTS</p><h2>Investigators do not need another black box.</h2></div><div class="copy-stack"><p class="large-copy">They need to find the difference, see the source, record the reasoning, and leave with a reviewable record.</p><div class="rule-list"><p><b>01</b> Evidence is distributed across accounts, notes and recordings.</p><p><b>02</b> A difference is a lead for review, not proof of deception.</p><p><b>03</b> The workflow must remain usable when the network is unavailable.</p></div></div></div>
+    </section>
+    <section class="slide slide-paper" data-seconds="60" data-title="The workflow">
+      <div class="slide-content"><p class="kicker">02 / THE REVIEW LOOP</p><h2>Four moves. One accountable record.</h2><div class="workflow"><div><span>01</span><strong>Find</strong><p>Compare the same event or property across accounts.</p></div><div><span>02</span><strong>Open</strong><p>Jump from the difference to the exact source segment.</p></div><div><span>03</span><strong>Reason</strong><p>Choose a review status and write the context.</p></div><div><span>04</span><strong>Export</strong><p>Produce a readable report and structured JSON bundle.</p></div></div></div>
+    </section>
+    <section class="slide slide-dark demo-slide" data-seconds="240" data-title="Live demo">
+      <div class="slide-content"><div class="slide-topline"><p class="kicker">03 / LIVE DEMO</p><a id="openDemo" href="./index.html#workspace">Open casework <span>↗</span></a></div><div class="demo-grid"><div><h2>From 21:00 to 21:30.</h2><p class="lede">The reviewer sees both source quotes, the annotated values and the next decision in one place.</p><ol><li>Choose the warehouse arrival case.</li><li>Open the comparison view.</li><li>Select a source to inspect its statement.</li><li>Record “needs context” and a rationale.</li><li>Open the report or export the bundle.</li></ol></div><figure class="demo-image"><img src="assets/product-comparison.webp" alt="TruStory comparison showing two source statements with different arrival times"><figcaption>Actual product view / synthetic case</figcaption></figure></div></div>
+    </section>
+    <section class="slide" data-seconds="90" data-title="Evidence layer">
+      <div class="slide-content split-layout"><div><p class="kicker">04 / WHAT IS IN THE BUILD</p><h2>Small, explicit, inspectable.</h2></div><div class="copy-stack"><div class="stat-line"><strong>3</strong><span>demo cases</span></div><div class="stat-line"><strong>9</strong><span>statement objects</span></div><div class="stat-line"><strong>15</strong><span>annotated claims</span></div><p class="body-copy">Two authored synthetic scenarios exercise differences and missing information. One public NASA transcript sample provides a non-conflict control. Every source keeps its provenance and links back to the original where applicable.</p></div></div>
+    </section>
+    <section class="slide slide-paper" data-seconds="90" data-title="Verification">
+      <div class="slide-content"><p class="kicker">05 / VERIFICATION & LIMITS</p><h2>Honest about what the prototype proves.</h2><div class="two-column-list"><div><h3>Verified now</h3><p>Schema validation, source-linked comparison, local notes and decisions, import/export, responsive browser checks, offline shell behavior, and AWS identity check with cloud processing off.</p></div><div><h3>Still required</h3><p>Recording-backed ASR evaluation, speaker handling, raw document ingestion, investigator testing, durable audit policy, access controls and acceptance by the agency.</p></div></div><p class="footnote">No credibility score. No deception claim. No live agency evidence.</p></div>
+    </section>
+    <section class="slide slide-dark" data-seconds="90" data-title="Architecture">
+      <div class="slide-content split-layout"><div><p class="kicker">06 / ARCHITECTURE & COST</p><h2>Offline by default. Cloud only when approved.</h2></div><div class="architecture"><div><span>Browser</span><b>case review + local storage</b></div><div><span>Worker</span><b>bounded local extraction / ASR</b></div><div><span>AWS</span><b>identity check only in this build</b></div><p>Static files, no database, no uploads and no paid processing are required for the showcase. AWS credentials remain outside the repository.</p></div></div>
+    </section>
+    <section class="slide" data-seconds="90" data-title="Next gates">
+      <div class="slide-content split-layout"><div><p class="kicker">07 / THE NEXT GATES</p><h2>Make the prototype trustworthy before making it bigger.</h2></div><div class="copy-stack"><div class="gate"><span>01</span><p>Build a rights-cleared, recording-backed evaluation set.</p></div><div class="gate"><span>02</span><p>Measure transcription and comparison performance against references.</p></div><div class="gate"><span>03</span><p>Test the workflow with investigators and document the acceptance criteria.</p></div><div class="gate"><span>04</span><p>Only then decide which AWS services, retention rules and access controls are needed.</p></div></div></div>
+    </section>
+    <section class="slide slide-dark" data-seconds="120" data-title="Questions">
+      <div class="slide-content end-layout"><p class="kicker">08 / DISCUSSION</p><h2>What would make this useful in the room?</h2><p class="lede">The next version should be shaped by the people who will review the evidence.</p><div class="title-footer"><span>TruStory / Mississippi AI Innovation Hub</span><span>Questions</span></div></div>
+    </section>
+  </main>
+  <nav class="deck-controls" aria-label="Presentation controls"><button id="prevSlide" type="button" aria-label="Previous slide">←</button><select id="slideSelect" aria-label="Choose slide"></select><span id="slideCounter">01 / 09</span><button id="nextSlide" type="button" aria-label="Next slide">→</button><button id="notesButton" type="button">Notes</button><button id="timerButton" type="button">Start timer</button><span id="elapsed">00:00</span><button id="resetTimer" type="button" aria-label="Reset timer">Reset</button></nav>
+  <dialog id="presenterNotes" aria-labelledby="notesTitle"><button id="closeNotes" type="button" aria-label="Close notes">×</button><h2 id="notesTitle">Speaker notes</h2><p id="notesText"></p></dialog>
+  <script src="presentation.js"></script>
+</body>
+</html>

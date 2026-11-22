@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11181d">
+  <meta name="description" content="TruStory showcase: source-linked investigative statement review for authorized law-enforcement teams.">
+  <title>TruStory / Evidence, not verdicts</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to story</a>
+  <header class="showcase-header">
+    <a class="showcase-wordmark" href="#top" aria-label="TruStory home"><span class="wordmark-mark" aria-hidden="true">T</span><span>TruStory</span></a>
+    <nav aria-label="Showcase navigation">
+      <a href="#workflow">Workflow</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#next">Next gates</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-status"><i aria-hidden="true"></i> Local-first prototype</span>
+      <a class="header-link" href="./index.html#workspace">Open casework <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main id="top">
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal is-visible">
+        <p class="eyebrow">MISSISSIPPI AI INNOVATION HUB / INVESTIGATIVE REVIEW</p>
+        <h1 id="heroTitle">Evidence,<br><em>not verdicts.</em></h1>
+        <p class="hero-lede">TruStory helps authorized investigators compare accounts, inspect the source, and preserve the reasoning behind every review.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#evidence">See the review loop <span aria-hidden="true">↓</span></a>
+          <a class="quiet-action" href="./index.html#workspace">Open the working tool <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>15-minute showcase</span><span>Offline-capable</span><span>Human-reviewed</span></div>
+      </div>
+      <div class="hero-visual reveal is-visible" aria-label="Illustration of source-linked review">
+        <div class="hero-index"><span>CASE 024</span><span>ARRIVAL / 21:00—21:30</span></div>
+        <div class="evidence-stack">
+          <article class="evidence-card evidence-card-back"><span class="card-label">INTERVIEWER NOTES</span><strong>No arrival time recorded.</strong><span class="card-foot">Source 03 / field notes</span></article>
+          <article class="evidence-card evidence-card-middle"><span class="card-label">WITNESS B</span><strong>“The vehicle arrived around 21:30.”</strong><span class="card-foot">Source 02 / transcript segment 04:12</span></article>
+          <article class="evidence-card evidence-card-front"><span class="card-label">WITNESS A</span><strong>“The vehicle arrived at 21:00.”</strong><span class="card-foot">Source 01 / transcript segment 02:08</span><span class="card-mark">DIFFERENCE</span></article>
+        </div>
+        <div class="hero-caption"><span class="caption-rule"></span><span>Same event. Different account.<br>One accountable next step.</span></div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll to explore</span><i></i></div>
+    </section>
+
+    <section id="story" class="story-section section-light" aria-labelledby="storyTitle">
+      <div class="section-intro reveal"><p class="eyebrow">01 / THE REAL PROBLEM</p><h2 id="storyTitle">Investigators already have the evidence.<br><em>The hard part is making it legible.</em></h2><p>Statements live in different places, timelines drift, and the reason behind a review decision can disappear between a transcript and a report.</p></div>
+      <div class="fragment-field" aria-label="Evidence fragments converge into a review record">
+        <article class="fragment fragment-one reveal"><span>01 / statement</span><strong>“At the warehouse entrance...”</strong><small>Witness A / 02:08</small></article>
+        <article class="fragment fragment-two reveal"><span>02 / statement</span><strong>“It was closer to 21:30.”</strong><small>Witness B / 04:12</small></article>
+        <article class="fragment fragment-three reveal"><span>03 / notes</span><strong>Arrival time not recorded.</strong><small>Interviewer notes</small></article>
+        <div class="fragment-center reveal"><span>TRUSTORY</span><strong>Compare.<br>Inspect.<br>Explain.</strong></div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow-section section-dark" aria-labelledby="workflowTitle">
+      <div class="workflow-copy reveal"><p class="eyebrow">02 / THE REVIEW LOOP</p><h2 id="workflowTitle">Four moves.<br><em>One accountable record.</em></h2><p>Every candidate difference keeps its context. The product helps a reviewer move from a claim to the exact source, then write down what happens next.</p><a class="quiet-action light" href="./presentation.html">Open the 15-minute deck <span aria-hidden="true">↗</span></a></div>
+      <div class="workflow-stage" aria-label="Four-step review workflow">
+        <div class="workflow-rail" aria-hidden="true"><span></span></div>
+        <article class="workflow-step active" data-step="find"><span class="step-number">01</span><div><h3>Find the difference</h3><p>Compare the same event or property across statements.</p></div><b>Comparison</b></article>
+        <article class="workflow-step" data-step="inspect"><span class="step-number">02</span><div><h3>Inspect the source</h3><p>Open the exact excerpt and jump to its source segment.</p></div><b>Source-linked</b></article>
+        <article class="workflow-step" data-step="decide"><span class="step-number">03</span><div><h3>Record the reasoning</h3><p>Choose a review status and explain what still needs context.</p></div><b>Human review</b></article>
+        <article class="workflow-step" data-step="export"><span class="step-number">04</span><div><h3>Leave with a record</h3><p>Generate a readable report and structured JSON bundle.</p></div><b>Portable</b></article>
+      </div>
+    </section>
+
+    <section id="evidence" class="comparison-section section-paper" aria-labelledby="comparisonTitle">
+      <div class="comparison-heading reveal"><p class="eyebrow">03 / THE MOMENT THAT MATTERS</p><h2 id="comparisonTitle">A difference becomes a<br><em>review task, not a verdict.</em></h2><p class="section-lede">This is the synthetic warehouse-arrival fixture used in the prototype. It is deliberately explicit so the audience can see exactly what is being compared.</p></div>
+      <div class="comparison-board reveal">
+        <div class="board-topline"><span>CASE 024 / WAREHOUSE ARRIVAL</span><span class="board-pill">SYNTHETIC CASE</span><span>2 SOURCE CLAIMS</span></div>
+        <div class="claim-columns">
+          <article class="claim-panel"><div class="claim-source"><span class="source-avatar">A</span><div><strong>Witness A</strong><small>Interview 01 / 02:08</small></div></div><blockquote>“The vehicle arrived at <mark>21:00</mark> and entered through the warehouse entrance.”</blockquote><p class="claim-support">Exact source excerpt retained in the review.</p></article>
+          <div class="claim-divider" aria-hidden="true"><span>vs</span></div>
+          <article class="claim-panel"><div class="claim-source"><span class="source-avatar warm">B</span><div><strong>Witness B</strong><small>Interview 02 / 04:12</small></div></div><blockquote>“The vehicle arrived around <mark>21:30</mark>, also through the warehouse entrance.”</blockquote><p class="claim-support">Exact source excerpt retained in the review.</p></article>
+        </div>
+        <div class="review-strip"><div><span class="strip-label">REVIEW STATUS</span><strong>Needs context</strong></div><div><span class="strip-label">RATIONALE</span><p>Verify arrival time against the original recording and surrounding context.</p></div><a href="./index.html#workspace" class="strip-action">Open this case <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="comparison-proof reveal"><div><span>01</span><strong>Exact excerpts</strong><p>No unsupported summary replaces the source.</p></div><div><span>02</span><strong>Human decision</strong><p>The reviewer owns the status and rationale.</p></div><div><span>03</span><strong>Clear boundary</strong><p>No lie score, credibility score, or guilt inference.</p></div></div>
+    </section>
+
+    <section class="model-section section-warm" aria-labelledby="modelTitle">
+      <div class="model-copy reveal"><p class="eyebrow">04 / A MODEL YOU CAN CHALLENGE</p><h2 id="modelTitle">Make the value<br><em>easy to inspect.</em></h2><p>Use the assumptions that match the agency workflow. The numbers below are an editable scenario model, not a measured performance claim.</p><span class="model-note">Illustrative labor value only / replace with pilot data</span></div>
+      <div class="model-card reveal">
+        <div class="model-inputs">
+          <label><span>Interviews per case</span><input id="interviewsInput" type="number" min="1" max="20" value="4"></label>
+          <label><span>Minutes per interview</span><input id="minutesInput" type="number" min="5" max="240" value="45"></label>
+          <label><span>Manual review multiplier</span><input id="multiplierInput" type="number" min="1" max="8" step="0.5" value="2.5"></label>
+          <label><span>Investigator hourly rate</span><input id="rateInput" type="number" min="1" max="300" value="75"></label>
+          <label><span>Assumed time reduction</span><input id="reductionInput" type="number" min="0" max="90" step="5" value="30"><small>% / scenario only</small></label>
+        </div>
+        <div class="model-output"><div><span>Baseline review time</span><strong id="baselineOutput">7.5 hrs</strong></div><div><span>Scenario time returned</span><strong id="hoursOutput">2.3 hrs</strong></div><div class="output-highlight"><span>Illustrative labor value</span><strong id="valueOutput">$169</strong><small id="valueNote">before any cloud or implementation cost</small></div></div>
+        <p class="model-footnote">The model excludes transcription accuracy, onboarding, policy review, and cloud-service spend. A recording-backed pilot should replace every assumption before procurement.</p>
+      </div>
+    </section>
+
+    <section id="architecture" class="architecture-section section-dark" aria-labelledby="architectureTitle">
+      <div class="architecture-heading reveal"><p class="eyebrow">05 / CLOUD WHEN IT EARNS ITS PLACE</p><h2 id="architectureTitle">Offline by default.<br><em>Cloud when approved.</em></h2><p>A future AWS path can add durable storage and controlled processing without turning the review surface into a black box.</p></div>
+      <div class="architecture-list reveal">
+        <div class="architecture-row"><span class="service-number">01</span><div><strong>Amazon S3 + KMS</strong><p>Private, encrypted evidence and derived artifacts with lifecycle rules.</p></div><span class="service-state">PROPOSED</span></div>
+        <div class="architecture-row"><span class="service-number">02</span><div><strong>Transcribe + Step Functions</strong><p>Bounded timestamped transcription workflow with explicit job status.</p></div><span class="service-state">PROPOSED</span></div>
+        <div class="architecture-row"><span class="service-number">03</span><div><strong>Lambda + DynamoDB</strong><p>Lightweight orchestration and durable case/review metadata only when required.</p></div><span class="service-state">PROPOSED</span></div>
+        <div class="architecture-row"><span class="service-number">04</span><div><strong>CloudTrail + Budgets</strong><p>Audit events, cost guardrails, anomaly alerts, and a visible processing boundary.</p></div><span class="service-state">GUARDRAIL</span></div>
+      </div>
+      <div class="architecture-callout reveal"><span class="callout-dot" aria-hidden="true"></span><p><strong>Connected now:</strong> the local server can verify AWS SSO identity. <strong>Processing remains off</strong> until data rights, evaluation, access control, and agency approval are in place.</p></div>
+    </section>
+
+    <section id="next" class="next-section section-light" aria-labelledby="nextTitle">
+      <div class="next-heading reveal"><p class="eyebrow">06 / THE TRUST CHECK</p><h2 id="nextTitle">Earn the right<br><em>to scale.</em></h2><p>TruStory is useful when it makes review faster without hiding uncertainty. The next work is evidence, acceptance, and governance.</p></div>
+      <div class="gate-grid reveal"><article><span>01</span><h3>Rights-cleared data</h3><p>Build an evaluation set from approved, recording-backed examples.</p></article><article><span>02</span><h3>Measured performance</h3><p>Test transcription, speaker handling, and comparison against references.</p></article><article><span>03</span><h3>Investigator acceptance</h3><p>Observe the workflow with real users and define what “useful” means.</p></article><article><span>04</span><h3>Controlled deployment</h3><p>Choose retention, access, audit, and AWS services after the evidence.</p></article></div>
+      <div class="final-actions reveal"><a class="primary-action" href="./index.html#workspace">Open the working casework <span aria-hidden="true">↗</span></a><a class="quiet-action" href="./presentation.html">Use the speaker deck <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer class="showcase-footer"><span>TruStory / Mississippi AI Innovation Hub</span><span>Source-linked statement review / prototype</span><a href="#top">Back to top ↑</a></footer>
+  <script src="showcase.js"></script>
+</body>
+</html>

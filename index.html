@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="TruStory. Source-linked statement review for the Mississippi AI Innovation Hub.">
+  <title>TruStory | Statement Review</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/lucide.min.js"></script>
+  <script defer src="data/cases.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="modules.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to case review</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#workspace" aria-label="TruStory casework"><i data-lucide="files" aria-hidden="true"></i>TruStory</a>
+      <div class="app-location"><i data-lucide="folder-open" aria-hidden="true"></i><h1>Casework</h1></div>
+      <div class="header-utility"><span>MISSISSIPPI AI INNOVATION HUB</span><span class="header-divider" aria-hidden="true"></span><span>LOCAL-FIRST REVIEW</span></div>
+      <label class="global-search"><i data-lucide="search" aria-hidden="true"></i><input id="globalSearch" type="search" placeholder="Search cases, evidence, claims" aria-label="Search across TruStory"><kbd>⌘K</kbd></label>
+      <div class="nav-links">
+        <button class="icon-button command-button" id="commandButton" type="button" title="Open command palette" aria-label="Open command palette"><i data-lucide="command" aria-hidden="true"></i></button>
+        <button class="text-button" data-open="aboutDialog" type="button">Project</button>
+      </div>
+      <div class="session-status"><span class="status-dot" aria-hidden="true"></span><span id="offlineLabel">Local workspace</span></div>
+      <button class="icon-button" id="presentationButton" type="button" title="Focus mode" aria-label="Focus mode" aria-pressed="false"><i data-lucide="maximize" aria-hidden="true"></i></button>
+      <button class="icon-button" data-open="settingsDialog" type="button" title="Connections and storage" aria-label="Connections and storage"><i data-lucide="settings-2" aria-hidden="true"></i></button>
+    </nav>
+  </header>
+  <main id="top">
+    <section id="workspace" class="workspace-section" aria-labelledby="workspaceTitle">
+      <h2 id="workspaceTitle" class="sr-only">Case workspace</h2>
+      <div class="review-shell">
+        <aside class="case-sidebar" aria-label="Cases">
+          <div class="product-nav" aria-label="Product modules">
+            <p class="nav-section-label">Investigation</p>
+            <button class="product-nav-item active" type="button" data-view="command"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Command Center</span></button>
+            <button class="product-nav-item" type="button" data-view="cases"><i data-lucide="briefcase-business" aria-hidden="true"></i><span>Cases</span></button>
+            <button class="product-nav-item" type="button" data-view="evidence"><i data-lucide="archive" aria-hidden="true"></i><span>Evidence Library</span></button>
+            <button class="product-nav-item" type="button" data-view="interviews"><i data-lucide="mic-2" aria-hidden="true"></i><span>Interview Workstation</span></button>
+            <button class="product-nav-item" type="button" data-view="comparison"><i data-lucide="columns-3" aria-hidden="true"></i><span>Comparison Lab</span></button>
+            <button class="product-nav-item" type="button" data-view="timeline"><i data-lucide="milestone" aria-hidden="true"></i><span>Timeline Analysis</span></button>
+            <button class="product-nav-item" type="button" data-view="relationships"><i data-lucide="share-2" aria-hidden="true"></i><span>Relationship Explorer</span></button>
+            <button class="product-nav-item" type="button" data-view="coverage"><i data-lucide="table-2" aria-hidden="true"></i><span>Source Coverage</span></button>
+            <button class="product-nav-item" type="button" data-view="reviews"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>Review Center</span></button>
+            <button class="product-nav-item" type="button" data-view="reports"><i data-lucide="file-output" aria-hidden="true"></i><span>Reports &amp; Exports</span></button>
+            <button class="product-nav-item" type="button" data-view="audit"><i data-lucide="shield-check" aria-hidden="true"></i><span>Audit &amp; Integrity</span></button>
+            <button class="product-nav-item" type="button" data-view="admin"><i data-lucide="settings" aria-hidden="true"></i><span>Administration</span></button>
+          </div>
+          <div class="sidebar-heading"><span>Cases</span><span id="caseCount"></span></div>
+          <button class="button dark" id="importButton" type="button"><i data-lucide="folder-input" aria-hidden="true"></i>Import case</button>
+          <label class="search-field"><i data-lucide="search" aria-hidden="true"></i><input id="caseSearch" type="search" placeholder="Find a case" aria-label="Search cases"></label>
+          <div id="caseList" class="case-list"></div>
+          <div class="sidebar-bottom"><i data-lucide="flask-conical" aria-hidden="true"></i><div><strong>Demo workspace</strong><p>Public &amp; synthetic cases</p></div></div>
+        </aside>
+        <div class="review-main">
+          <section id="moduleView" class="module-view" hidden aria-live="polite"></section>
+          <div class="mobile-case-switcher"><label for="casePicker">Case</label><select id="casePicker" aria-label="Choose a case"></select><label class="mobile-module-label" for="mobileModulePicker">Workspace</label><select id="mobileModulePicker" aria-label="Choose a workspace"><option value="command">Command Center</option><option value="cases">Cases</option><option value="evidence">Evidence Library</option><option value="interviews">Interview Workstation</option><option value="comparison">Comparison Lab</option><option value="timeline">Timeline Analysis</option><option value="relationships">Relationship Explorer</option><option value="coverage">Source Coverage</option><option value="reviews">Review Center</option><option value="reports">Reports &amp; Exports</option><option value="audit">Audit &amp; Integrity</option><option value="admin">Administration</option><option value="casework">Case workspace</option></select><button id="mobileImportButton" class="icon-button" type="button" title="Import case" aria-label="Import case"><i data-lucide="folder-input" aria-hidden="true"></i></button></div>
+          <div class="case-heading">
+            <div><div class="case-meta"><span id="caseId"></span><span id="caseKind" class="case-kind"></span></div><h3 id="caseTitle"></h3><p id="caseSummary"></p></div>
+            <div class="case-actions"><button id="reportButton" class="button subtle" type="button"><i data-lucide="file-text" aria-hidden="true"></i>Report</button><button id="exportButton" class="icon-button" type="button" title="Export case and review" aria-label="Export case and review"><i data-lucide="download" aria-hidden="true"></i></button></div>
+          </div>
+          <div class="case-metrics">
+            <div><strong id="sourceCount">3</strong><span>Statements</span></div>
+            <div><strong id="conflictCount">0</strong><span>Differences</span></div>
+            <div><strong id="reviewedCount">0</strong><span>Reviewed</span></div>
+            <p class="case-scope" id="reviewProgress"></p>
+          </div>
+          <div class="workspace-tabs" role="tablist" aria-label="Case views">
+            <button id="tab-statements" role="tab" aria-selected="false" aria-controls="panel-statements" data-tab="statements" type="button">Statements</button>
+            <button id="tab-findings" role="tab" aria-selected="true" aria-controls="panel-findings" data-tab="findings" type="button">Comparison <span id="findingBadge"></span></button>
+            <button id="tab-timeline" role="tab" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline" type="button">Timeline</button>
+            <button id="tab-sources" role="tab" aria-selected="false" aria-controls="panel-sources" data-tab="sources" type="button">Sources &amp; audit</button>
+          </div>
+          <section id="panel-statements" class="tab-panel" role="tabpanel" aria-labelledby="tab-statements" hidden><div class="statement-layout"><div id="statementList" class="statement-list"></div><aside id="statementInspector" class="inspector" aria-label="Statement inspector"></aside></div></section>
+          <section id="panel-findings" class="tab-panel" role="tabpanel" aria-labelledby="tab-findings"><div class="comparison-toolbar"><h4>Statement differences</h4><label for="findingFilter" class="filter-control">Show<select id="findingFilter"><option value="all">All differences</option><option value="unreviewed">Not reviewed</option><option value="reviewed">Reviewed</option></select></label></div><div id="findingList"></div><p class="comparison-method">Compared using manually annotated claims. Differences require source review; they are not credibility assessments.</p></section>
+          <section id="panel-timeline" class="tab-panel" role="tabpanel" aria-labelledby="tab-timeline" hidden><div class="panel-intro"><h4>Account sequence</h4><p>Offsets belong to their own source. Recordings are not synchronized.</p></div><div id="timelineList"></div></section>
+          <section id="panel-sources" class="tab-panel" role="tabpanel" aria-labelledby="tab-sources" hidden><div id="sourceLedger"></div><div class="panel-intro audit-heading"><h4>Review history</h4><p>Browser-local activity, not a certified chain-of-custody record.</p></div><ol id="auditList"></ol></section>
+          <div class="review-footer"><span id="saveStatus" role="status">Local review ready</span><span>Stored in this browser</span></div>
+        </div>
+      </div>
+      <p class="workspace-disclosure"><i data-lucide="info" aria-hidden="true"></i>Prototype: comparison uses annotated claims. Automatic transcription and natural-language inference are not connected.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>TruStory / Mississippi AI Innovation Hub</span><button class="text-button" data-open="aboutDialog" type="button">Project notes <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></footer>
+  <dialog id="aboutDialog" class="dialog project-dialog" aria-labelledby="aboutTitle">
+    <button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
+    <h2 id="aboutTitle">TruStory</h2>
+    <p>Source-linked statement review. A Mississippi AI Innovation Hub proof of concept developed by M M Nishat, Dikshant Aryal and Sujjal Chapagain.</p>
+    <figure class="project-preview"><picture><source media="(max-width: 570px)" srcset="assets/product-mobile.webp"><img src="assets/product-comparison.webp" width="984" height="360" alt="The actual TruStory comparison of two synthetic arrival-time statements."></picture><figcaption>The warehouse arrival / synthetic case</figcaption></figure>
+    <dl><dt>Method</dt><dd>Different values for the same annotated event/property produce a review candidate. They do not establish deception or credibility. Deepfake detection is outside this build.</dd><dt>Data</dt><dd>Two synthetic cases and one public NASA transcript sample. No agency evidence is included.</dd><dt>Media</dt><dd>Local recordings can be attached for session-only playback. Automatic transcription, speaker diarization and natural-language inference are not connected to this workspace.</dd><dt>Storage</dt><dd>Text, notes and decisions can persist in this browser until cleared. Local history is editable and capped. Exported files require separate handling.</dd><dt>AWS</dt><dd>Optional backend-only SSO identity check. Cloud processing is off; recordings and statements are not uploaded.</dd></dl>
+  </dialog>
+  <dialog id="settingsDialog" class="dialog" aria-labelledby="settingsTitle">
+    <button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
+    <h2 id="settingsTitle">Connections &amp; storage</h2>
+    <div class="connection-row"><i data-lucide="hard-drive" aria-hidden="true"></i><div><strong>Offline workspace</strong><p id="cacheStatus">Bundled files work without a network.</p></div></div>
+    <div class="connection-row"><i data-lucide="cloud" aria-hidden="true"></i><div><strong>AWS <span class="connection-badge">CLOUD PROCESSING OFF</span></strong><p id="awsState" role="status">Connection not checked. No recordings or statements leave this device.</p><button id="awsCheckButton" class="button subtle connection-check" type="button"><i data-lucide="refresh-cw" aria-hidden="true"></i>Check connection</button></div></div>
+    <label class="motion-setting" for="motionToggle"><span>Interface motion</span><input id="motionToggle" type="checkbox" role="switch" checked></label>
+    <div class="storage-controls"><button id="clearButton" class="button subtle" type="button"><i data-lucide="trash-2" aria-hidden="true"></i>Clear local reviews</button><p>Removes saved notes, decisions and imported cases. Bundled cases remain.</p></div>
+  </dialog>
+  <dialog id="confirmDialog" class="dialog compact-dialog" aria-labelledby="clearTitle"><h2 id="clearTitle">Clear local reviews?</h2><p>Saved notes, decisions, imports and history will be removed. Export first to retain a copy.</p><div class="dialog-actions"><button class="button subtle" data-close type="button">Cancel</button><button id="confirmClearButton" class="button dark" type="button">Clear local data</button></div></dialog>
+  <input id="importInput" type="file" accept=".json,application/json" hidden>
+  <dialog id="reportDialog" class="dialog report-dialog" aria-labelledby="reportTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="reportTitle">Case review report</h2><div id="reportContent"></div><div class="dialog-actions"><button id="printReport" class="button dark" type="button"><i data-lucide="printer" aria-hidden="true"></i>Print / save PDF</button><button id="downloadReportHtml" class="button subtle" type="button"><i data-lucide="download" aria-hidden="true"></i>Download HTML</button></div></dialog>
+  <dialog id="commandDialog" class="dialog command-dialog" aria-labelledby="commandTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="commandTitle">Command palette</h2><label class="command-input"><i data-lucide="search" aria-hidden="true"></i><input id="commandInput" type="search" placeholder="Jump to a module or action" aria-label="Command palette search"></label><div id="commandResults" class="command-results"></div></dialog>
+  <dialog id="createCaseDialog" class="dialog compact-dialog" aria-labelledby="createCaseTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="createCaseTitle">Create demonstration case</h2><p>Creates a local synthetic case from the reviewed Riverside workflow template. No file is uploaded.</p><form id="createCaseForm" class="form-stack"><label>Case title<input id="newCaseTitle" required maxlength="120" value="New review case"></label><label>Summary<textarea id="newCaseSummary" required maxlength="600">A local synthetic case prepared for investigator review.</textarea></label><div class="dialog-actions"><button class="button subtle" data-close type="button">Cancel</button><button class="button dark" type="submit">Create case</button></div></form></dialog>
+  <dialog id="searchDialog" class="dialog search-dialog" aria-labelledby="searchTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="searchTitle">Global search</h2><p id="searchSummary" class="dialog-subtitle"></p><div id="searchResults" class="search-results"></div></dialog>
+  <input id="mediaInput" type="file" accept="audio/*,video/*" hidden>
+  <input id="evidenceInput" type="file" accept="audio/*,video/*,.pdf,.docx,.txt" hidden>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="noscript">JavaScript is required for case review.</p></noscript>
+</body>
+</html>

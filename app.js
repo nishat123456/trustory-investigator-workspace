@@ -1,0 +1,262 @@
+(() => {
+  'use strict';
+  const C = window.TruStory;
+  const $ = id => document.getElementById(id);
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+  const icons = () => window.lucide?.createIcons();
+  const storageKey = 'trustory-review-v3';
+  const bundled = window.TRUSTORY_CASES.map(C.validateCase);
+  const defaultCase = bundled.find(item => item.id === 'riverside-incident') || bundled[0];
+  let cases = [...bundled], reviews = {}, activeId = defaultCase.id, selectedId = defaultCase.statements[0].id, activeTab = 'findings';
+  let toastTimer, persistenceOkay = true, attachmentTarget = null, referenceContext = null;
+  const media = new Map();
+  function notify(message) {
+    $('toast').textContent=message; $('toast').hidden=false;
+    clearTimeout(toastTimer); toastTimer=setTimeout(() => { $('toast').hidden=true; }, 5000);
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved) {
+      if (!Array.isArray(saved.imported) || saved.imported.length > 7) throw new Error('Invalid saved case library.');
+      const ids = new Set(cases.map(c=>c.id));
+      for (const input of saved.imported) {
+        const item=C.validateCase(input);
+        if(ids.has(item.id)) throw new Error('Duplicate saved case ID.');
+        ids.add(item.id); cases.push(item);
+      }
+      for(const c of cases) reviews[c.id]=C.validateReview(saved.reviews?.[c.id],c);
+    }
+  } catch (error) {
+    cases=[...bundled]; reviews={}; persistenceOkay=false;
+    notify(`Saved review could not be read. Working in memory; export before leaving. ${error.message}`);
+  }
+  const current = () => cases.find(c=>c.id===activeId);
+  const review = () => reviews[activeId] || (reviews[activeId]=C.validateReview(null,current()));
+  function persist() {
+    if(!persistenceOkay) { $('saveStatus').textContent='Memory only · export before leaving'; return; }
+    try {
+      localStorage.setItem(storageKey,JSON.stringify({imported:cases.filter(c=>!bundled.some(b=>b.id===c.id)),reviews}));
+      $('saveStatus').textContent='Saved on this device';
+    } catch {
+      persistenceOkay=false; $('saveStatus').textContent='Storage unavailable · export before leaving';
+      notify('Browser storage is unavailable or full. Review is in memory. Export a bundle to keep it.');
+    }
+  }
+  function audit(action) {
+    review().audit.push({at:new Date().toISOString(),action});
+    review().audit=review().audit.slice(-200); persist();
+  }
+  function renderCases() {
+    const query=$('caseSearch').value.trim().toLowerCase();
+    const visible=cases.filter(c=>`${c.title} ${c.kind} ${c.id}`.toLowerCase().includes(query));
+    $('caseCount').textContent=String(cases.length);
+    $('casePicker').innerHTML=cases.map(c=>`<option value="${escape(c.id)}" ${c.id===activeId?'selected':''}>${escape(c.title)}</option>`).join('');
+    $('caseList').innerHTML=visible.length ? visible.map(c=>{const total=C.compareCase(c).length;const reviewed=Object.values(reviews[c.id]?.decisions||{}).filter(d=>d!=='unreviewed').length;return `<button type="button" class="case-item ${c.id===activeId?'active':''}" data-case="${escape(c.id)}" aria-pressed="${c.id===activeId}"><span class="case-item-top">${icon('folder')}<span>TS-${String(cases.indexOf(c)+1).padStart(3,'0')}</span>${total?`<span class="case-pending">${Math.max(0,total-reviewed)} to review</span>`:''}</span><strong>${escape(c.title)}</strong><small>${c.statements.length} statements <span aria-hidden="true">/</span> ${escape(c.kind)}</small></button>`;}).join('') : '<p class="no-cases">No matching cases.</p>';
+    icons();
+  }
+  function renderMetrics() {
+    const findings=C.compareCase(current());
+    $('sourceCount').textContent=current().statements.length;
+    $('conflictCount').textContent=findings.length;
+    $('findingBadge').textContent=findings.length;
+    const count=findings.filter(f=>review().decisions[f.id] && review().decisions[f.id]!=='unreviewed').length;
+    $('reviewedCount').textContent=count;
+    $('reviewProgress').textContent=findings.length?`${count} of ${findings.length} reviewed`:'No annotated differences';
+  }
+  function renderStatements() {
+    $('statementList').innerHTML=current().statements.map((s,i)=>`<button type="button" class="statement-card ${s.id===selectedId?'selected':''}" data-statement="${escape(s.id)}" aria-pressed="${s.id===selectedId}"><span class="source-chip ${['mint-chip','coral-chip','blue-chip'][i%3]}">${String.fromCharCode(65+i)}</span><span><strong>${escape(s.label)}</strong><span class="statement-type">${escape(s.type)}</span></span><p>${escape(s.segments[0].text)}</p><span class="statement-end">${escape(s.segments[0].cue)} · ${s.segments.length} segment${s.segments.length!==1?'s':''}${icon('arrow-up-right')}</span></button>`).join('');
+    renderInspector();
+  }
+  function renderInspector() {
+    const s=current().statements.find(x=>x.id===selectedId);
+    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div><div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}</button><p>${escape(seg.text)}</p><small>${escape(s.speaker)}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
+    renderMedia();
+    const back=document.createElement('button');back.id='returnComparison';back.type='button';back.className='button subtle return-comparison';back.innerHTML=`${icon('arrow-left')}Back to comparison`;back.hidden=!referenceContext;
+    back.addEventListener('click',()=>{setTab('findings');renderFindings();const target=$('findingList').children[referenceContext.index];target?.querySelector('[data-decision]')?.focus();});
+    $('statementInspector').prepend(back);
+    $('reviewNotes').addEventListener('input',event=>{review().notes[s.id]=event.target.value;persist();});
+    $('reviewNotes').addEventListener('change',()=>audit(`Notes updated: ${s.id}`));
+    $('attachButton').addEventListener('click',()=>{attachmentTarget={caseId:activeId,statementId:selectedId};$('mediaInput').click();});
+    document.querySelectorAll('[data-seek]').forEach(button=>button.addEventListener('click',()=>{
+      const seg=s.segments[Number(button.dataset.seek)], player=$('mediaArea').querySelector('video,audio');
+      if(!player) return notify(`Source cue: ${seg.cue}. No media is attached.`);
+      if(s.type!=='Authored transcript' && seg.cue!==C.formatTime(seg.start)) return notify('This is a document or mission time cue, not an aligned media offset.');
+      if(!Number.isFinite(player.duration) || seg.start>player.duration) return notify('That time cue is outside the attached media duration.');
+      player.currentTime=seg.start; player.focus();
+    }));
+    icons();
+  }
+  function renderMedia() {
+    const entry=media.get(`${activeId}/${selectedId}`), area=$('mediaArea');
+    area.replaceChildren();
+    if(!entry) { area.innerHTML='<p class="media-note">No recording is bundled. Attach audio or video for session-only playback. No automatic transcription.</p>';return; }
+    const player=document.createElement(entry.type.startsWith('video/')?'video':'audio');
+    player.controls=true;player.preload='metadata';player.src=entry.url;player.setAttribute('aria-label',`Local media: ${entry.name}`);
+    player.addEventListener('error',()=>notify('This media format could not be decoded by the browser. Try MP4 (H.264/AAC), MP3, or WAV.'));
+    const note=document.createElement('p');note.className='media-note';note.textContent=`${entry.name} · ${(entry.size/1048576).toFixed(1)} MB · session only${entry.sha256?' · SHA-256 recorded':' · hash unavailable'}`;
+    area.append(player,note);
+  }
+  function renderFindings() {
+    const findings=C.compareCase(current());
+    if(!findings.length) { $('findingList').innerHTML=`<div class="empty-state">${icon('files')}<h4>No annotated differences</h4><p>No differing values were found in the supplied claims. Unannotated text has not been assessed.</p></div>`;icons();return; }
+    const labels={'unreviewed':'Not reviewed','needs-context':'Needs context','confirmed-difference':'Difference confirmed','dismissed':'Dismissed'};
+    const filter=$('findingFilter').value;
+    const quote=(text,value)=>{const start=text.toLowerCase().indexOf(value.toLowerCase());return start<0?escape(text):`${escape(text.slice(0,start))}<mark>${escape(text.slice(start,start+value.length))}</mark>${escape(text.slice(start+value.length))}`;};
+    $('findingList').innerHTML=findings.map((f,i)=>{
+      const decision=review().decisions[f.id]||'unreviewed';
+      if(filter==='unreviewed'&&decision!=='unreviewed'||filter==='reviewed'&&decision==='unreviewed')return '';
+      return `<article class="finding"><div class="finding-top"><div><span class="finding-number">Difference ${i+1}</span><h4>${escape(f.event)}: ${escape(f.property)}</h4></div><span class="finding-status" data-status="${decision}">${labels[decision]}</span></div><div class="finding-body"><div class="finding-pair">${f.refs.map((ref,r)=>`<section class="source-comparison"><div class="source-heading"><span class="source-chip">${String.fromCharCode(65+current().statements.findIndex(s=>s.id===ref.statementId))}</span><div><h5>${escape(ref.label)}</h5><p>${escape(ref.speaker)}</p></div><span class="source-cue">${escape(ref.cue)}</span></div><blockquote class="source-quote">${quote(ref.text,ref.value)}</blockquote><div class="source-value"><span>Annotated ${escape(f.property)}</span><strong>${escape(ref.value)}</strong></div><button class="claim-reference button" type="button" data-reference="${i}" data-ref-side="${r}">View statement ${icon('arrow-up-right')}</button></section>`).join('')}</div><aside class="finding-review" aria-label="Review difference ${i+1}"><h5>Review</h5><div class="finding-decision"><label for="decision-${i}">Decision</label><select id="decision-${i}" data-decision="${i}">${C.decisions.map(d=>`<option value="${d}" ${d===decision?'selected':''}>${labels[d]}</option>`).join('')}</select></div><label for="rationale-${i}">Review note</label><textarea id="rationale-${i}" data-rationale="${i}" maxlength="8000" placeholder="Reason for the decision or follow-up needed">${escape(review().rationales[f.id]||'')}</textarea></aside></div></article>`;
+    }).join('')||'<div id="filteredEmpty" class="empty-state"><h4>No differences in this view</h4><p>Choose another review status to see the remaining differences.</p></div>';
+    document.querySelectorAll('[data-decision]').forEach(select=>select.addEventListener('change',()=>{
+      const f=findings[Number(select.dataset.decision)];review().decisions[f.id]=select.value;
+      audit(`Decision: ${f.event} / ${f.property} -> ${select.value}`);renderMetrics();renderCases();
+      const badge=select.closest('.finding').querySelector('.finding-status');badge.textContent=labels[select.value];badge.dataset.status=select.value;
+      if(filter!=='all'){renderFindings();$('findingFilter').focus();}
+    }));
+    document.querySelectorAll('[data-rationale]').forEach(input=>{
+      const f=findings[Number(input.dataset.rationale)];
+      input.addEventListener('input',()=>{review().rationales[f.id]=input.value;persist();});
+      input.addEventListener('change',()=>audit(`Review note updated: ${f.event} / ${f.property}`));
+    });
+    document.querySelectorAll('[data-reference]').forEach(button=>button.addEventListener('click',()=>{
+      const ref=findings[Number(button.dataset.reference)].refs[Number(button.dataset.refSide)];
+      referenceContext={index:Number(button.dataset.reference)};
+      selectedId=ref.statementId;renderStatements();setTab('statements');
+      const segment=document.getElementById(`segment-${ref.segmentIndex}`);segment.classList.add('source-focus');segment.tabIndex=-1;segment.focus({preventScroll:true});
+      segment.scrollIntoView({behavior:reduced.matches||paused?'instant':'smooth',block:'center'});
+    }));
+    icons();
+  }
+  function renderTimeline() {
+    $('timelineList').innerHTML=current().statements.map(s=>`<div class="timeline-group"><h4>${escape(s.label)} · ${escape(s.speaker)}</h4>${[...s.segments].sort((a,b)=>a.start-b.start).map(seg=>`<div class="timeline-event"><span>${escape(seg.cue)}</span><p>${escape(seg.text)}</p></div>`).join('')}</div>`).join('');
+  }
+  function renderSources() {
+    $('sourceLedger').innerHTML=current().sources.map(s=>`<div class="source-record"><h4>${escape(s.title)}</h4><p>${escape(s.detail)}</p>${s.url?`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">Open original source ${icon('arrow-up-right')}</a>`:''}</div>`).join('');
+    $('auditList').innerHTML=review().audit.length ? [...review().audit].reverse().map(a=>`<li><time datetime="${escape(a.at)}">${escape(new Date(a.at).toLocaleString())}</time>${escape(a.action)}</li>`).join('') : '<li>No local review activity yet.</li>';
+    icons();
+  }
+  function setTab(name, focus=false) {
+    activeTab=name;
+    document.querySelectorAll('[data-tab]').forEach(button=>{
+      const on=button.dataset.tab===name;button.setAttribute('aria-selected',String(on));button.tabIndex=on?0:-1;
+      $(`panel-${button.dataset.tab}`).hidden=!on;
+      if(on && focus) button.focus();
+    });
+    if(name==='sources') renderSources();
+  }
+  function render() {
+    $('caseTitle').textContent=current().title;$('caseSummary').textContent=current().summary;$('caseKind').textContent=current().kind;$('caseId').textContent=`TS-${String(cases.indexOf(current())+1).padStart(3,'0')}`;
+    renderCases();renderMetrics();renderStatements();renderFindings();renderTimeline();renderSources();setTab(activeTab);
+    $('saveStatus').textContent=persistenceOkay?'Local review ready':'Memory only · export before leaving';
+    document.dispatchEvent(new CustomEvent('trustory:case-selected',{detail:{id:activeId}}));
+  }
+  $('caseList').addEventListener('click',event=>{
+    const button=event.target.closest('[data-case]');if(!button) return;
+    activeId=button.dataset.case;selectedId=current().statements[0].id;referenceContext=null;$('findingFilter').value='all';render();
+  });
+  $('caseSearch').addEventListener('input',renderCases);
+  $('casePicker').addEventListener('change',event=>{
+    activeId=event.target.value;selectedId=current().statements[0].id;referenceContext=null;$('findingFilter').value='all';render();
+  });
+  $('statementList').addEventListener('click',event=>{
+    const button=event.target.closest('[data-statement]');if(!button) return;
+    selectedId=button.dataset.statement;renderStatements();
+  });
+  document.querySelectorAll('[data-tab]').forEach(button=>{
+    button.addEventListener('click',()=>setTab(button.dataset.tab));
+    button.addEventListener('keydown',event=>{
+      const tabs=[...document.querySelectorAll('[data-tab]')],index=tabs.indexOf(button);
+      let next;
+      if(event.key==='ArrowRight') next=(index+1)%tabs.length;
+      if(event.key==='ArrowLeft') next=(index-1+tabs.length)%tabs.length;
+      if(event.key==='Home') next=0;if(event.key==='End') next=tabs.length-1;
+      if(next!==undefined){event.preventDefault();setTab(tabs[next].dataset.tab,true);}
+    });
+  });
+  $('exportButton').addEventListener('click',()=>{
+    audit('Case and review bundle exported');
+    const attachments=current().statements.flatMap(s=>{const entry=media.get(`${activeId}/${s.id}`);return entry?[{statementId:s.id,name:entry.name,size:entry.size,type:entry.type,sha256:entry.sha256}]:[];});
+    const bundle={schemaVersion:1,exportedAt:new Date().toISOString(),case:current(),findings:C.compareCase(current()),review:review(),attachments,limitations:'Structured claims only. No automatic transcription, NLI, authenticity result or credibility score. Media bytes excluded; local history is editable.'};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;link.download=`trustory-${activeId}-review.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Case bundle exported. Media files are not included.');
+  });
+  $('reportButton').addEventListener('click',()=>{
+    const c=current(),r=review(),findings=C.compareCase(c);
+    const labels={'unreviewed':'Not reviewed','needs-context':'Needs context','confirmed-difference':'Difference confirmed','dismissed':'Dismissed'};
+    $('reportContent').innerHTML=`<p class="report-meta">${escape(c.kind)} / ${escape(new Date().toLocaleString())}</p><h3>${escape(c.title)}</h3><p>${escape(c.summary)}</p><h4>Comparison review</h4>${findings.length?findings.map(f=>`<section class="report-finding"><h5>${escape(f.event)} / ${escape(f.property)}</h5><p>Reviewer decision: <strong>${labels[r.decisions[f.id]||'unreviewed']}</strong></p>${f.refs.map(ref=>{const s=c.statements.find(item=>item.id===ref.statementId);return `<p>${escape(ref.label)} / ${escape(ref.speaker)} / ${escape(ref.cue)}</p><blockquote>${escape(s.segments[ref.segmentIndex].text)}</blockquote>`;}).join('')}</section>`).join(''):'<p>No annotated comparison candidates. This does not establish consistency or completeness.</p>'}<h4>Statement notes</h4>${c.statements.map(s=>`<section><h5>${escape(s.label)}</h5><p class="report-note">${escape(r.notes[s.id]||'No reviewer note recorded.')}</p></section>`).join('')}<h4>Sources</h4>${c.sources.map(s=>`<p><strong>${escape(s.title)}</strong><br>${escape(s.detail)}${s.url?`<br>${escape(s.url)}`:''}</p>`).join('')}<h4>Scope and handling</h4><p>Prototype using annotated claims, not automatic transcription or natural-language inference. Differences do not establish deception or credibility. No agency evidence is bundled. Media files are excluded. Browser-local history is editable, not a certified chain of custody.</p>`;
+    audit('Review report opened');$('reportDialog').showModal();
+  });
+  $('printReport').addEventListener('click',()=>window.print());
+  $('findingFilter').addEventListener('change',renderFindings);
+  $('importButton').addEventListener('click',()=>$('importInput').click());
+  $('mobileImportButton').addEventListener('click',()=>$('importInput').click());
+  $('importInput').addEventListener('change',async event=>{
+    const file=event.target.files[0];event.target.value='';if(!file)return;
+    try {
+      if(file.size>2*1024*1024) throw new Error('Case JSON exceeds the 2 MB limit.');
+      const payload=JSON.parse(await file.text());
+      if(payload.schemaVersion!==undefined && payload.schemaVersion!==1) throw new Error('Unsupported bundle schema version.');
+      const item=C.validateCase(payload.case || payload),existing=cases.find(c=>c.id===item.id);
+      if(existing && JSON.stringify(existing)!==JSON.stringify(item)) throw new Error('A different case already has this ID. Choose a unique ID.');
+      if(!existing && cases.length>=10) throw new Error('The prototype is limited to 10 cases.');
+      const old=reviews[item.id];
+      if(existing && old && (Object.keys(old.notes).length || Object.keys(old.rationales).length || Object.keys(old.decisions).length) && payload.review && !window.confirm('Replace the saved review for this case with the imported review?'))return;
+      if(!existing)cases.push(item);
+      if(payload.review)reviews[item.id]=C.validateReview(payload.review,item);
+      activeId=item.id;selectedId=item.statements[0].id;referenceContext=null;activeTab='findings';$('findingFilter').value='all';audit(`Imported case JSON: ${file.name}`);render();notify('Case imported and validated. No file was uploaded.');
+    }catch(error){notify(`Import failed: ${error.message}`);}
+  });
+  $('mediaInput').addEventListener('change',async event=>{
+    const file=event.target.files[0],target=attachmentTarget;event.target.value='';if(!file||!target)return;
+    try {
+      if(!/^(audio|video)\//.test(file.type))throw new Error('Choose an audio or video file.');
+      if(file.size>100*1024*1024)throw new Error('Media exceeds the 100 MB prototype limit.');
+      const bytes=await file.arrayBuffer();
+      const sha256=window.crypto?.subtle ? [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('') : '';
+      const key=`${target.caseId}/${target.statementId}`,previous=media.get(key);if(previous)URL.revokeObjectURL(previous.url);
+      media.set(key,{url:URL.createObjectURL(file),name:file.name,size:file.size,type:file.type,sha256});
+      const targetReview=reviews[target.caseId] || (reviews[target.caseId]=C.validateReview(null,cases.find(c=>c.id===target.caseId)));
+      targetReview.audit.push({at:new Date().toISOString(),action:`Local media attached: ${target.statementId}; ${file.name}; ${file.size} bytes; SHA-256 ${sha256||'unavailable'}`});targetReview.audit=targetReview.audit.slice(-200);persist();
+      if(activeId===target.caseId && selectedId===target.statementId)renderMedia();notify('Media attached on this device for this session only.');
+    }catch(error){notify(`Attachment failed: ${error.message}`);}
+  });
+  document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',() => $(button.dataset.open).showModal()));
+  document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+  $('awsCheckButton').addEventListener('click',async()=>{
+    if(location.protocol==='file:') { $('awsState').textContent='Open the localhost preview to check AWS. Offline review remains available here.';return; }
+    const button=$('awsCheckButton');button.disabled=true;$('awsState').textContent='Checking the local AWS SSO session...';
+    try {
+      const response=await fetch('/api/aws/status',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error('Check unavailable');
+      const status=await response.json();
+      $('awsState').textContent=status.connected ? `Connected · ${status.role} · ${status.region}. Read-only check; cloud processing remains off.` : status.message || 'AWS is not connected. Offline review remains available.';
+    }catch{ $('awsState').textContent='AWS check unavailable. Offline review remains available; no cloud processing was started.'; }
+    finally {button.disabled=false;}
+  });
+  $('clearButton').addEventListener('click',()=>{$('settingsDialog').close();$('confirmDialog').showModal();});
+  $('confirmClearButton').addEventListener('click',()=>{
+    try{localStorage.removeItem(storageKey);persistenceOkay=true;}catch{persistenceOkay=false;}
+    media.forEach(entry=>URL.revokeObjectURL(entry.url));media.clear();cases=[...bundled];reviews={};activeId=defaultCase.id;selectedId=defaultCase.statements[0].id;referenceContext=null;activeTab='findings';$('caseSearch').value='';$('confirmDialog').close();render();notify(persistenceOkay?'Local reviews cleared.':'Memory cleared, but browser storage could not be cleared.');
+  });
+  $('presentationButton').addEventListener('click',()=>{
+    const on=document.body.classList.toggle('presentation');$('presentationButton').setAttribute('aria-pressed',String(on));$('presentationButton').setAttribute('aria-label',on?'Exit focus mode':'Focus mode');$('presentationButton').title=on?'Exit focus mode':'Focus mode';
+    $('presentationButton').innerHTML=icon(on?'minimize':'maximize');icons();$('workspace').scrollIntoView({behavior:'instant'});
+  });
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=reduced.matches;
+  function motionState(){
+    document.body.classList.toggle('motion-paused',paused);
+    $('motionToggle').checked=!paused;
+  }
+  $('motionToggle').addEventListener('change',()=>{paused=!$('motionToggle').checked;motionState();});
+  reduced.addEventListener('change',()=>{paused=reduced.matches;motionState();});
+  const updateNetwork=()=>{$('offlineLabel').textContent=navigator.onLine?'Local workspace':'Offline workspace';};
+  window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('./sw.js').then(async()=>{
+      await navigator.serviceWorker.ready;$('cacheStatus').textContent='Offline shell installed. Bundled cases remain available without a network.';
+    }).catch(()=>{$('cacheStatus').textContent='Offline cache could not install. Keep the local folder or server available.';});
+  }
+  render();updateNetwork();motionState();
+})();
