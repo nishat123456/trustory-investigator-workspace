@@ -11,6 +11,7 @@
   }
 
   function updateModel() {
+    const cases = Math.max(1, Number(document.querySelector('#casesInput').value) || 1);
     const interviews = Math.max(1, Number(document.querySelector('#interviewsInput').value) || 1);
     const minutes = Math.max(5, Number(document.querySelector('#minutesInput').value) || 5);
     const multiplier = Math.max(1, Number(document.querySelector('#multiplierInput').value) || 1);
@@ -19,9 +20,12 @@
     const baseline = interviews * minutes / 60 * multiplier;
     const returned = baseline * reduction;
     const value = returned * rate;
+    const monthlyHours = returned * cases;
+    const monthlyValue = value * cases;
     document.querySelector('#baselineOutput').textContent = `${baseline.toFixed(1)} hrs`;
-    document.querySelector('#hoursOutput').textContent = `${returned.toFixed(1)} hrs`;
+    document.querySelector('#hoursOutput').textContent = `${monthlyHours.toFixed(1)} hrs`;
     document.querySelector('#valueOutput').textContent = `$${Math.round(value).toLocaleString('en-US')}`;
+    document.querySelector('#monthlyValueOutput').textContent = `$${Math.round(monthlyValue).toLocaleString('en-US')}`;
     document.querySelector('#valueNote').textContent = 'before cloud or implementation cost';
   }
 
@@ -42,7 +46,7 @@
     workflowSteps.forEach(step => workflowObserver.observe(step));
   }
 
-  ['#interviewsInput', '#minutesInput', '#multiplierInput', '#rateInput', '#reductionInput'].forEach(selector => document.querySelector(selector).addEventListener('input', updateModel));
+  ['#casesInput', '#interviewsInput', '#minutesInput', '#multiplierInput', '#rateInput', '#reductionInput'].forEach(selector => document.querySelector(selector).addEventListener('input', updateModel));
   updateModel();
   updateProgress();
   window.addEventListener('scroll', updateProgress, {passive: true});

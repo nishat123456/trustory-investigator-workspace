@@ -21,9 +21,13 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     check('showcase has a direct product handoff', await page.locator('a[href="./index.html#workspace"]').count() >= 2);
     check('showcase states synthetic data boundary', (await page.locator('body').textContent()).includes('SYNTHETIC CASE'));
     check('showcase states advisory boundary', (await page.locator('body').textContent()).includes('No lie score'));
+    check('showcase explains manual labor impact', (await page.locator('#impact').textContent()).includes('MANUAL LABOR') && (await page.locator('#impact').textContent()).includes('shorter path to the source'));
+    check('showcase links public grounding sources', await page.locator('#impact .source-links a').count() === 2 && await page.locator('#architecture .source-links a').count() === 3);
     check('editable value model renders', await page.locator('#valueOutput').textContent() === '$169');
+    check('monthly scenario value renders', await page.locator('#monthlyValueOutput').textContent() === '$3,375');
     await page.locator('#reductionInput').fill('50');
     check('value model responds to assumptions', await page.locator('#valueOutput').textContent() === '$281');
+    check('monthly value model responds to assumptions', await page.locator('#monthlyValueOutput').textContent() === '$5,625');
     await page.locator('#reductionInput').fill('30');
     for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [375, 667]]) {
       await page.setViewportSize({width, height});
