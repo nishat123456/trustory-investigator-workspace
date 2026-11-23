@@ -33,6 +33,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     check('editable value model renders', await page.locator('#caseValueNote').textContent() === '$68 per case');
     check('monthly scenario value renders', await page.locator('#monthlyValueOutput').textContent() === '$1,353');
     check('net scenario value renders', await page.locator('#netValueOutput').textContent() === '$1,353');
+    check('zero platform cost is disclosed', await page.locator('#valueNote').textContent() === 'no platform cost entered');
     check('capacity returned renders', await page.locator('#hoursOutput').textContent() === '30.0 hrs');
     check('planning band renders', await page.locator('#lowEstimate').textContent() === '15.0 hrs · $676/mo' && await page.locator('#baseEstimate').textContent() === '30.0 hrs · $1,353/mo' && await page.locator('#highEstimate').textContent() === '45.0 hrs · $2,029/mo');
     check('BLS source link exists', await page.locator('a[href="https://www.bls.gov/news.release/ocwage.htm"]').count() === 1);
@@ -40,7 +41,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     check('value model responds to assumptions', await page.locator('#caseValueNote').textContent() === '$169 per case');
     check('monthly value model responds to assumptions', await page.locator('#monthlyValueOutput').textContent() === '$3,382' && await page.locator('#netValueOutput').textContent() === '$3,382');
     await page.locator('#platformCostInput').fill('500');
-    check('platform cost reduces net scenario value', await page.locator('#netValueOutput').textContent() === '$2,882' && (await page.locator('#valueNote').textContent()).includes('$500 platform cost'));
+    check('platform cost reduces net scenario value', await page.locator('#netValueOutput').textContent() === '$2,882' && (await page.locator('#valueNote').textContent()).includes('entered $500 platform cost'));
+    check('platform cost reduces planning band values', await page.locator('#lowEstimate').textContent() === '15.0 hrs · $176/mo' && await page.locator('#baseEstimate').textContent() === '30.0 hrs · $853/mo' && await page.locator('#highEstimate').textContent() === '45.0 hrs · $1,529/mo');
     await page.locator('#reductionInput').fill('30');
     for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [375, 667]]) {
       await page.setViewportSize({width, height});

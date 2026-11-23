@@ -27,15 +27,15 @@
     const formatCurrency = amount => `$${Math.round(amount).toLocaleString('en-US')}`;
     const formatBand = bandReduction => {
       const bandHours = baseline * bandReduction * cases;
-      const bandValue = bandHours * rate;
-      return `${bandHours.toFixed(1)} hrs · ${formatCurrency(bandValue)}/mo`;
+      const bandNetValue = bandHours * rate - platformCost;
+      return `${bandHours.toFixed(1)} hrs · ${formatCurrency(bandNetValue)}/mo`;
     };
     document.querySelector('#baselineOutput').textContent = `${baseline.toFixed(1)} hrs`;
     document.querySelector('#hoursOutput').textContent = `${monthlyHours.toFixed(1)} hrs`;
     document.querySelector('#monthlyValueOutput').textContent = formatCurrency(monthlyValue);
     document.querySelector('#netValueOutput').textContent = formatCurrency(netValue);
     document.querySelector('#caseValueNote').textContent = `${formatCurrency(value)} per case`;
-    document.querySelector('#valueNote').textContent = platformCost ? `after ${formatCurrency(platformCost)} platform cost` : 'after estimated platform cost';
+    document.querySelector('#valueNote').textContent = platformCost ? `after entered ${formatCurrency(platformCost)} platform cost` : 'no platform cost entered';
     document.querySelector('#lowEstimate').textContent = formatBand(.10);
     document.querySelector('#baseEstimate').textContent = formatBand(.20);
     document.querySelector('#highEstimate').textContent = formatBand(.30);
