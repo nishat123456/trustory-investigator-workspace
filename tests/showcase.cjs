@@ -24,17 +24,23 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     check('showcase explains manual labor impact', (await page.locator('#impact').textContent()).includes('MANUAL LABOR') && (await page.locator('#impact').textContent()).includes('shorter path to the source'));
     check('showcase links public grounding sources', await page.locator('#impact .source-links a').count() === 2 && await page.locator('#architecture .source-links a').count() === 3);
     check('showcase uses only white and black surfaces', await page.evaluate(() => {
-      const selectors = ['body', '.showcase-header', '.hero-section', '.section-light', '.section-paper', '.section-warm', '.section-dark', '.evidence-card', '.fragment', '.fragment-center', '.impact-grid article', '.comparison-board', '.claim-panel', '.model-card', '.architecture-callout', '.showcase-footer'];
+      const selectors = ['body', '.showcase-header', '.hero-section', '.section-light', '.section-paper', '.section-warm', '.section-dark', '.evidence-card', '.fragment', '.fragment-center', '.impact-grid article', '.comparison-board', '.claim-panel', '.model-card', '.estimate-band', '.architecture-callout', '.showcase-footer'];
       return selectors.flatMap(selector => [...document.querySelectorAll(selector)]).every(element => {
         const background = getComputedStyle(element).backgroundColor;
         return background === 'rgb(255, 255, 255)' || background === 'rgb(17, 24, 29)' || background.startsWith('rgba(17, 24, 29') || background.startsWith('rgba(255, 255, 255');
       });
     }));
-    check('editable value model renders', await page.locator('#valueOutput').textContent() === '$169');
-    check('monthly scenario value renders', await page.locator('#monthlyValueOutput').textContent() === '$3,375');
+    check('editable value model renders', await page.locator('#caseValueNote').textContent() === '$68 per case');
+    check('monthly scenario value renders', await page.locator('#monthlyValueOutput').textContent() === '$1,353');
+    check('net scenario value renders', await page.locator('#netValueOutput').textContent() === '$1,353');
+    check('capacity returned renders', await page.locator('#hoursOutput').textContent() === '30.0 hrs');
+    check('planning band renders', await page.locator('#lowEstimate').textContent() === '15.0 hrs · $676/mo' && await page.locator('#baseEstimate').textContent() === '30.0 hrs · $1,353/mo' && await page.locator('#highEstimate').textContent() === '45.0 hrs · $2,029/mo');
+    check('BLS source link exists', await page.locator('a[href="https://www.bls.gov/news.release/ocwage.htm"]').count() === 1);
     await page.locator('#reductionInput').fill('50');
-    check('value model responds to assumptions', await page.locator('#valueOutput').textContent() === '$281');
-    check('monthly value model responds to assumptions', await page.locator('#monthlyValueOutput').textContent() === '$5,625');
+    check('value model responds to assumptions', await page.locator('#caseValueNote').textContent() === '$169 per case');
+    check('monthly value model responds to assumptions', await page.locator('#monthlyValueOutput').textContent() === '$3,382' && await page.locator('#netValueOutput').textContent() === '$3,382');
+    await page.locator('#platformCostInput').fill('500');
+    check('platform cost reduces net scenario value', await page.locator('#netValueOutput').textContent() === '$2,882' && (await page.locator('#valueNote').textContent()).includes('$500 platform cost'));
     await page.locator('#reductionInput').fill('30');
     for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [375, 667]]) {
       await page.setViewportSize({width, height});

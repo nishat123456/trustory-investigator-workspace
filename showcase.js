@@ -16,17 +16,29 @@
     const minutes = Math.max(5, Number(document.querySelector('#minutesInput').value) || 5);
     const multiplier = Math.max(1, Number(document.querySelector('#multiplierInput').value) || 1);
     const rate = Math.max(1, Number(document.querySelector('#rateInput').value) || 1);
+    const platformCost = Math.max(0, Number(document.querySelector('#platformCostInput').value) || 0);
     const reduction = Math.min(90, Math.max(0, Number(document.querySelector('#reductionInput').value) || 0)) / 100;
     const baseline = interviews * minutes / 60 * multiplier;
     const returned = baseline * reduction;
     const value = returned * rate;
     const monthlyHours = returned * cases;
     const monthlyValue = value * cases;
+    const netValue = monthlyValue - platformCost;
+    const formatCurrency = amount => `$${Math.round(amount).toLocaleString('en-US')}`;
+    const formatBand = bandReduction => {
+      const bandHours = baseline * bandReduction * cases;
+      const bandValue = bandHours * rate;
+      return `${bandHours.toFixed(1)} hrs · ${formatCurrency(bandValue)}/mo`;
+    };
     document.querySelector('#baselineOutput').textContent = `${baseline.toFixed(1)} hrs`;
     document.querySelector('#hoursOutput').textContent = `${monthlyHours.toFixed(1)} hrs`;
-    document.querySelector('#valueOutput').textContent = `$${Math.round(value).toLocaleString('en-US')}`;
-    document.querySelector('#monthlyValueOutput').textContent = `$${Math.round(monthlyValue).toLocaleString('en-US')}`;
-    document.querySelector('#valueNote').textContent = 'before cloud or implementation cost';
+    document.querySelector('#monthlyValueOutput').textContent = formatCurrency(monthlyValue);
+    document.querySelector('#netValueOutput').textContent = formatCurrency(netValue);
+    document.querySelector('#caseValueNote').textContent = `${formatCurrency(value)} per case`;
+    document.querySelector('#valueNote').textContent = platformCost ? `after ${formatCurrency(platformCost)} platform cost` : 'after estimated platform cost';
+    document.querySelector('#lowEstimate').textContent = formatBand(.10);
+    document.querySelector('#baseEstimate').textContent = formatBand(.20);
+    document.querySelector('#highEstimate').textContent = formatBand(.30);
   }
 
   if (prefersReduced) revealItems.forEach(item => item.classList.add('is-visible'));
@@ -46,7 +58,7 @@
     workflowSteps.forEach(step => workflowObserver.observe(step));
   }
 
-  ['#casesInput', '#interviewsInput', '#minutesInput', '#multiplierInput', '#rateInput', '#reductionInput'].forEach(selector => document.querySelector(selector).addEventListener('input', updateModel));
+  ['#casesInput', '#interviewsInput', '#minutesInput', '#multiplierInput', '#rateInput', '#platformCostInput', '#reductionInput'].forEach(selector => document.querySelector(selector).addEventListener('input', updateModel));
   updateModel();
   updateProgress();
   window.addEventListener('scroll', updateProgress, {passive: true});
