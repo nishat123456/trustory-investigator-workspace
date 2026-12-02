@@ -16,9 +16,9 @@ Open <http://127.0.0.1:4174>. The presentation is at `/presentation.html`. To ru
 
 ## How it works
 
-1. FFmpeg extracts audio from a local MP4. The optional Python CLI runs pinned English Whisper weights locally and records source hashes and timestamps.
-2. The case builder validates transcripts and attaches only supplied human annotations that match a source excerpt. The browser compares values for the same event/property.
-3. The reviewer checks playback, records a decision and rationale, and exports a report or JSON. Exported JSON contains text and attachment metadata, not recordings.
+1. Amazon Transcribe reads the synthetic MP4 recordings from the dedicated Hub S3 bucket and returns time-stamped text with anonymous speaker labels. The rebuild CLI is `node pipeline/build-case.cjs showcase-demo/manifest.json`.
+2. The case builder attaches supplied human annotations only when their quote matches a transcript segment. The prepared demo compares the annotated gate state. Bedrock comparison awaits Hub model approval.
+3. The reviewer checks playback, records a decision and rationale, and exports a report or JSON. The AWS processing dialog can load the prebuilt AWS recording demo. Its case JSON and matching MP4s are in `assets/aws-demo/`.
 
 The demo uses fictional recordings. Speaker identity is not established; the CLI does not diarize or extract claims automatically. Browser history is not a certified audit record. Use synthetic or approved public data only. The AWS processing route can upload recordings to S3/Transcribe, extract documents and scans, and request Bedrock comparisons with verified source quotations. The Hub currently denies all Bedrock invocation, so model comparison awaits Hub approval. See [AWS setup and live-test results](docs/AWS.md).
 

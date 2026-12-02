@@ -1,0 +1,95 @@
+{
+  "id": "synthetic-north-entrance",
+  "title": "North entrance delivery",
+  "kind": "Synthetic recording demo",
+  "summary": "Two fictional recordings describe the same delivery. They disagree on whether a gate was open. Comparison uses human annotations of the transcript; the system does not assess credibility.",
+  "sources": [
+    {
+      "id": "recording-1",
+      "title": "Synthetic account A",
+      "detail": "Synthetic recording transcribed by amazon-transcribe. Verify the automatic transcript against playback.",
+      "url": ""
+    },
+    {
+      "id": "recording-2",
+      "title": "Synthetic account B",
+      "detail": "Synthetic recording transcribed by amazon-transcribe. Verify the automatic transcript against playback.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "recording-1",
+      "label": "Synthetic account A",
+      "speaker": "Unattributed speaker(s)",
+      "type": "Recording · Automatic transcript",
+      "sourceId": "recording-1",
+      "segments": [
+        {
+          "start": 0.009,
+          "cue": "00:00 · spk_0",
+          "text": "The delivery truck stopped at the gate. The gate was open.",
+          "claims": [
+            {
+              "event": "Delivery arrival",
+              "property": "Gate state",
+              "value": "open"
+            }
+          ],
+          "speaker": "spk_0",
+          "end": 3.23
+        }
+      ],
+      "processing": {
+        "engine": "amazon-transcribe",
+        "model": "standard",
+        "language": "en-US",
+        "region": "us-east-1",
+        "speakerMethod": "anonymous-speaker-labels",
+        "duration": 3.391,
+        "processedAt": "2026-12-02T21:41:01.885Z",
+        "inputSha256": "a5cb243af2c2330133b39bc03c74e103a6d33e7379cedd6e66e84ab33371034b",
+        "jobId": "trustory-43458a6e-2209-468a-a661-1ca1ef32e26c"
+      }
+    },
+    {
+      "id": "recording-2",
+      "label": "Synthetic account B",
+      "speaker": "Unattributed speaker(s)",
+      "type": "Recording · Automatic transcript",
+      "sourceId": "recording-2",
+      "segments": [
+        {
+          "start": 0.009,
+          "cue": "00:00 · spk_0",
+          "text": "The delivery truck stopped at the gate. The gate was closed.",
+          "claims": [
+            {
+              "event": "Delivery arrival",
+              "property": "Gate state",
+              "value": "closed"
+            }
+          ],
+          "speaker": "spk_0",
+          "end": 3.349
+        }
+      ],
+      "processing": {
+        "engine": "amazon-transcribe",
+        "model": "standard",
+        "language": "en-US",
+        "region": "us-east-1",
+        "speakerMethod": "anonymous-speaker-labels",
+        "duration": 3.461,
+        "processedAt": "2026-12-02T21:41:16.491Z",
+        "inputSha256": "d463a76976b92604fb9b924f5105606bc85b6fead8fe873daa93f6d83d1cc8f4",
+        "jobId": "trustory-595a0590-107f-4d4c-8d37-a9a60955128c"
+      }
+    }
+  ],
+  "meta": {
+    "collection": "Synthetic showcase only",
+    "claims": "Human annotations, not model findings",
+    "speakerAttribution": "Unattributed; a recording label does not establish identity"
+  }
+}

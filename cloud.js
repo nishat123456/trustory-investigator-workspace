@@ -34,6 +34,14 @@
     item.textContent = `${result.name} — ${result.engine}, ${result.segments.length} source sections extracted${result.segments.some(s=>s.needsReview) ? '; low-confidence OCR needs review' : ''}.`;
     $('cloudResults').append(item);
   }
+  $('loadAwsDemo').addEventListener('click', async () => {
+    try {
+      const response = await fetch('/assets/aws-demo/case.json');
+      if (!response.ok) throw new Error('AWS demo bundle is unavailable.');
+      C.importCloudCase(await response.json());
+      status('Loaded the two synthetic recordings transcribed by Amazon Transcribe. Open Statements to review timestamps and attach the matching recordings from assets/aws-demo.');
+    } catch(error) {status(error.message);}
+  });
   $('cloudOpen').addEventListener('click', () => $('cloudDialog').showModal());
   $('cloudClose').addEventListener('click', () => $('cloudDialog').close());
   $('cloudExtract').addEventListener('click', async () => {

@@ -8,8 +8,8 @@ const run = promisify(execFile);
 const {createProcessor, ProcessingError} = require('./aws-processing');
 const crypto = require('node:crypto');
 const root = __dirname;
-const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
-const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json'};
+const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/aws-demo/case.json', 'assets/aws-demo/account-a.mp4', 'assets/aws-demo/account-b.mp4', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
+const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.json':'application/json; charset=utf-8', '.mp4':'video/mp4'};
 const headers = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"

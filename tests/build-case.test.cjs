@@ -38,3 +38,12 @@ test('unknown dataset, invalid ranges, and unavailable transcription are rejecte
     const r=stub(name);r.segments[0].end=8;return r;
   }),/range/);
 });
+test('AWS prerecorded demo validates with job IDs and rejects tampered AWS provenance',()=>{
+  const fs=require('node:fs');const {validateCase}=require('../core');
+  const demo=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../assets/aws-demo/case.json'),'utf8'));
+  const result=validateCase(demo);
+  assert.equal(compareCase(result).length,1);
+  assert.ok(result.statements.every(s=>s.processing.engine==='amazon-transcribe' && s.processing.language==='en-US' && s.processing.jobId.startsWith('trustory-')));
+  demo.statements[0].processing.jobId='invalid';
+  assert.throws(()=>validateCase(demo),/AWS processing provenance/);
+});

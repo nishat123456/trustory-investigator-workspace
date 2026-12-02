@@ -20,6 +20,13 @@
   C.importCloudCase = input => {
     const item = C.validateCase(input);
     if (bundled.some(c => c.id === item.id)) item.id = `aws-${crypto.randomUUID()}`;
+    for (const [key, attachment] of media) {
+      if (!key.startsWith(item.id + '/')) continue;
+      const statement = item.statements.find(s => key === `${item.id}/${s.id}`);
+      if (!statement || !statement.processing || attachment.sha256 !== statement.processing.inputSha256) {
+        URL.revokeObjectURL(attachment.url); media.delete(key);
+      }
+    }
     const index = cases.findIndex(c => c.id === item.id);
     if (index >= 0) cases[index] = item;
     else {if (cases.length >= 10) throw new Error('Case library is full. Export and remove a case before importing.'); cases.push(item);}
@@ -84,7 +91,7 @@
   }
   function renderInspector() {
     const s=current().statements.find(x=>x.id===selectedId);
-    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic local transcript. Verify it against playback. Speaker identity is not established.</p>':''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.needsReview ? ' · OCR needs review ('+Math.round(seg.confidence*100)+'%)' : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
+    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic transcript. Verify it against playback. Speaker identity is not established.</p>':''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.needsReview ? ' · OCR needs review ('+Math.round(seg.confidence*100)+'%)' : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
     renderMedia();
     const back=document.createElement('button');back.id='returnComparison';back.type='button';back.className='button subtle return-comparison';back.innerHTML=`${icon('arrow-left')}Back to comparison`;back.hidden=!referenceContext;
     back.addEventListener('click',()=>{setTab('findings');renderFindings();const target=$('findingList').children[referenceContext.index];target?.querySelector('[data-decision]')?.focus();});
@@ -95,7 +102,7 @@
     document.querySelectorAll('[data-seek]').forEach(button=>button.addEventListener('click',()=>{
       const seg=s.segments[Number(button.dataset.seek)], player=$('mediaArea').querySelector('video,audio');
       if(!player) return notify(`Source cue: ${seg.cue}. No media is attached.`);
-      if(s.type!=='Authored transcript' && s.type!=='amazon-transcribe' && seg.cue!==C.formatTime(seg.start)) return notify('This is a document or mission time cue, not an aligned media offset.');
+      if(s.type!=='Authored transcript' && s.type!=='amazon-transcribe' && s.processing?.engine!=='amazon-transcribe' && seg.cue!==C.formatTime(seg.start)) return notify('This is a document or mission time cue, not an aligned media offset.');
       if(!Number.isFinite(player.duration) || seg.start>player.duration) return notify('That time cue is outside the attached media duration.');
       player.currentTime=seg.start; player.focus();
     }));

@@ -56,3 +56,7 @@ Both local hashes were rechecked on November 22. A hash establishes byte identit
 Executed `validateCase` and `compareCase` from `core.js` on all three bundled cases. Validation succeeded and candidate counts were 1, 0 and 1 respectively. Both candidate pairs retained statement/source IDs, speaker labels and time cues. That checks the authored structured data path only. It is not transcription accuracy, comparison precision/recall, attribution correctness against recordings or legal chain-of-custody validation.
 
 Next data deliverable: construct a public/synthetic recording-backed test corpus within the 10-case limit, with multiple associated accounts, manually corrected timed references, speaker annotations where possible, and independently reviewed conflict/non-conflict labels. Keep development examples separate from held-out evaluation cases. Record provenance, permissions and deletion/retention rules. Confirm source approval with the Hub/DPS rather than treating public availability as project approval.
+
+## Current AWS recording demo, December 2, 2026
+
+The current showcase rebuild uses Amazon Transcribe standard English batch recognition. Both generated synthetic MP4s and the case JSON are committed under assets/aws-demo. Each statement records the actual AWS job ID, recording hash, processing time and timestamp ranges. Human gate-state annotations are matched against the returned transcript. The local Whisper inventory above is historical and remains only for compatibility with older exports. The current rebuild has no Whisper dependency.

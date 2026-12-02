@@ -42,9 +42,15 @@
       const s = { id: identifier(statement.id, 'Statement ID'), label: text(statement.label, 'Statement label', 180), speaker: text(statement.speaker, 'Speaker', 180), type: text(statement.type, 'Statement type', 100), sourceId: statement.sourceId, segments: [] };
       if (statement.processing !== undefined) {
         const p = statement.processing;
-        if (!p || p.engine !== 'openai-whisper' || p.model !== 'tiny.en' || p.language !== 'en' || p.speakerMethod !== 'unattributed' || !Number.isFinite(p.duration) || p.duration <= 0 || p.duration > 300 || typeof p.processedAt !== 'string' || !Number.isFinite(Date.parse(p.processedAt))) throw new Error('Invalid processing provenance.');
-        for (const key of ['inputSha256', 'modelSha256', 'audioSha256']) if (typeof p[key] !== 'string' || !/^[a-f0-9]{64}$/.test(p[key])) throw new Error('Invalid processing provenance hash.');
-        s.processing = {engine:p.engine, model:p.model, version:text(p.version,'Processing version',40), language:p.language, speakerMethod:p.speakerMethod, duration:p.duration, processedAt:p.processedAt, inputSha256:p.inputSha256, modelSha256:p.modelSha256, audioSha256:p.audioSha256};
+        if (!p || !Number.isFinite(p.duration) || p.duration <= 0 || p.duration > 300 || typeof p.processedAt !== 'string' || !Number.isFinite(Date.parse(p.processedAt))) throw new Error('Invalid processing provenance.');
+        if (p.engine === 'amazon-transcribe') {
+          if (p.model !== 'standard' || p.language !== 'en-US' || p.region !== 'us-east-1' || p.speakerMethod !== 'anonymous-speaker-labels' || typeof p.jobId !== 'string' || !/^trustory-[a-f0-9-]{36}$/.test(p.jobId) || !/^[a-f0-9]{64}$/.test(p.inputSha256)) throw new Error('Invalid AWS processing provenance.');
+          s.processing = {engine:p.engine,model:p.model,language:p.language,region:p.region,speakerMethod:p.speakerMethod,duration:p.duration,processedAt:p.processedAt,inputSha256:p.inputSha256,jobId:p.jobId};
+        } else {
+          if (p.engine !== 'openai-whisper' || p.model !== 'tiny.en' || p.language !== 'en' || p.speakerMethod !== 'unattributed') throw new Error('Invalid processing provenance.');
+          for (const key of ['inputSha256', 'modelSha256', 'audioSha256']) if (typeof p[key] !== 'string' || !/^[a-f0-9]{64}$/.test(p[key])) throw new Error('Invalid processing provenance hash.');
+          s.processing = {engine:p.engine, model:p.model, version:text(p.version,'Processing version',40), language:p.language, speakerMethod:p.speakerMethod, duration:p.duration, processedAt:p.processedAt, inputSha256:p.inputSha256, modelSha256:p.modelSha256, audioSha256:p.audioSha256};
+        }
       }
       if (!Array.isArray(statement.segments) || statement.segments.length < 1 || statement.segments.length > 200) throw new Error('Include 1-200 segments per statement.');
       for (const segment of statement.segments) {
