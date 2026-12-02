@@ -29,7 +29,7 @@ npm test
 python3 -m unittest discover -s tests -p 'test_local_asr.py'
 ```
 
-The Python tests need FFmpeg; they do not download a model. Browser suites require Playwright, Chromium, and a running preview. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` to point to those installations.
+The Python tests need FFmpeg; they do not download a model. Browser suites require Playwright, Chromium, and a running preview. Set `PLAYWRIGHT_MODULE` and `CHROME_PATH` to point to those installations. After building or unpacking the demo case, run `npm run test:recording` against the local preview to check source matching, reviewer rationale, and export.
 
 - [Data and model provenance](docs/DATA.md)
 - [Proof-of-concept scope and gaps](docs/REQUIREMENTS.md) (November 22 baseline)

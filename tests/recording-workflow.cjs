@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
+ try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+ const origin=process.env.TRUSTORY_URL || 'http://127.0.0.1:4174';
+ const demo=path.resolve(process.env.TRUSTORY_DEMO_DIR || 'showcase-demo') + path.sep;
+ await page.goto(origin,{waitUntil:'networkidle'});
+ await page.locator('#importInput').setInputFiles(demo+'case.json');
+ await page.waitForFunction(()=>document.querySelector('#caseTitle').textContent==='North entrance delivery');
+ await page.locator('.case-item[data-case="synthetic-north-entrance"]').click();
+ await page.locator('[data-tab="findings"]').click();
+ assert.equal(await page.locator('.finding').count(),1);
+ await page.locator('[data-reference]').first().click();
+ await page.locator('#attachButton').click();
+ await page.locator('#mediaInput').setInputFiles(demo+'account-b.mp4');
+ await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('does not match'));
+ await page.locator('#attachButton').click();
+ await page.locator('#mediaInput').setInputFiles(demo+'account-a.mp4');
+ await page.waitForFunction(()=>document.querySelector('#mediaArea video'));
+ await page.locator('#returnComparison').click();
+ await page.locator('[data-decision]').selectOption('needs-context');
+ await page.locator('[data-rationale]').fill('Check a separate source for gate state.');
+ await page.screenshot({path:demo+'comparison-backup.png'});
+ await page.locator('#reportButton').click();
+ assert.match(await page.locator('#reportContent').textContent(),/Check a separate source for gate state/);
+ assert.equal(await page.locator('#reportContent blockquote').count(),2);
+ await page.screenshot({path:demo+'report-backup.png'});
+ await page.locator('#reportDialog [data-close]').click();
+ const download=page.waitForEvent('download');await page.locator('#exportButton').click();
+ await (await download).saveAs(demo+'example-review.json');
+ const bundle=JSON.parse(await fs.readFile(demo+'example-review.json','utf8'));
+ assert.equal(bundle.findings.length,1);
+ assert.equal(bundle.attachments.length,1);
+ assert.match(Object.values(bundle.review.rationales)[0],/separate source/);
+ console.log('PASS: import, source link, wrong-media rejection, matching attachment, human review, report, export.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
