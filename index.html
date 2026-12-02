@@ -84,7 +84,7 @@
           <div class="review-footer"><span id="saveStatus" role="status">Local review ready</span><span>Stored in this browser</span></div>
         </div>
       </div>
-      <p class="workspace-disclosure"><i data-lucide="info" aria-hidden="true"></i>Prototype: comparison uses annotated claims. Automatic transcription and natural-language inference are not connected.</p>
+      <p class="workspace-disclosure"><i data-lucide="info" aria-hidden="true"></i>Prototype: comparison uses annotated claims. Import locally transcribed cases; verify the text against the source recording.</p>
     </section>
   </main>
   <footer class="site-footer"><span>TruStory / Mississippi AI Innovation Hub</span><button class="text-button" data-open="aboutDialog" type="button">Project notes <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></footer>
@@ -93,7 +93,7 @@
     <h2 id="aboutTitle">TruStory</h2>
     <p>Source-linked statement review. A Mississippi AI Innovation Hub proof of concept developed by M M Nishat, Dikshant Aryal and Sujjal Chapagain.</p>
     <figure class="project-preview"><picture><source media="(max-width: 570px)" srcset="assets/product-mobile.webp"><img src="assets/product-comparison.webp" width="984" height="360" alt="The actual TruStory comparison of two synthetic arrival-time statements."></picture><figcaption>The warehouse arrival / synthetic case</figcaption></figure>
-    <dl><dt>Method</dt><dd>Different values for the same annotated event/property produce a review candidate. They do not establish deception or credibility. Deepfake detection is outside this build.</dd><dt>Data</dt><dd>Two synthetic cases and one public NASA transcript sample. No agency evidence is included.</dd><dt>Media</dt><dd>Local recordings can be attached for session-only playback. Automatic transcription, speaker diarization and natural-language inference are not connected to this workspace.</dd><dt>Storage</dt><dd>Text, notes and decisions can persist in this browser until cleared. Local history is editable and capped. Exported files require separate handling.</dd><dt>AWS</dt><dd>Optional backend-only SSO identity check. Cloud processing is off; recordings and statements are not uploaded.</dd></dl>
+    <dl><dt>Method</dt><dd>Different values for the same annotated event/property produce a review candidate. They do not establish deception or credibility. Deepfake detection is outside this build.</dd><dt>Data</dt><dd>Two synthetic cases and one public NASA transcript sample. No agency evidence is included.</dd><dt>Media</dt><dd>Local recordings can be attached for session-only playback. The browser can import timestamped transcripts produced by the local CLI. It does not perform diarization or infer claims.</dd><dt>Storage</dt><dd>Text, notes and decisions can persist in this browser until cleared. Local history is editable and capped. Exported files require separate handling.</dd><dt>AWS</dt><dd>Optional backend-only SSO identity check. Cloud processing is off; recordings and statements are not uploaded.</dd></dl>
   </dialog>
   <dialog id="settingsDialog" class="dialog" aria-labelledby="settingsTitle">
     <button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>

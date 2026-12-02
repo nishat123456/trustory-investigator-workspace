@@ -7,10 +7,10 @@
     'Introduce TruStory as a source-linked review workspace. The important phrase is “without turning a difference into a verdict”: this is advisory and human-reviewed.',
     'Frame the operational problem. Investigators already have statements and notes; the cost is finding the same event across them and preserving why a review decision was made.',
     'Walk the four moves slowly. This is the mental model for the product and should be the audience’s anchor for the demo.',
-    'Open the casework link. Select the warehouse arrival, show the 21:00 and 21:30 source quotes, open a statement, record a decision and rationale, then open the report. Keep the focus on traceability.',
+    'Import the North entrance delivery case, show open versus closed, open the original timestamped recordings, record a decision and rationale, then show the report. The screenshot shows a separate fallback case.',
     'Explain that the fixture set is intentionally small and explicit. The public NASA sample is a control, not evidence of law-enforcement performance. Do not describe it as a training set.',
-    'Separate verified product behavior from unfinished scientific and operational work. This slide is a trust-building moment, not an apology.',
-    'Describe the cost posture. The showcase is static and local-first. AWS is a read-only identity check in this build; no recordings are uploaded and no paid processing is running.',
+    'Two synthetic development clips, 22 reference words, 2 word edits. No held-out result or supported claim that the 90 percent target was met.',
+    'Use the published Amazon Transcribe tier-one US East rate: 1500 minutes times 2.4 cents = 36 dollars. The remaining 14 dollars is an assumed allowance for a small pilot, not a measured bill. No paid cloud processing was used for the demo.',
     'Close with the gates needed before scale: rights, evaluation, user acceptance, then security and cloud decisions. Invite the agency to define the real acceptance test.',
     'Ask what would make the tool useful in the room. Capture concrete examples of cases, source formats, review language and required reporting.'
   ];

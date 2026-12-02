@@ -121,8 +121,12 @@ def word_error_rate(reference: str, hypothesis: str) -> dict:
 
 def transcribe_file(path: Path, model_path: Path) -> dict:
     model_hash = verify_model(model_path)
+    if not path.is_file() or not 0 < path.stat().st_size <= MAX_BYTES:
+        raise ProcessingError("Choose a nonempty recording no larger than 25 MB.")
     input_hash = sha256_file(path)
     pcm = extract_audio(path)
+    if sha256_file(path) != input_hash:
+        raise ProcessingError("The recording changed during extraction. Try a stable copy.")
     import numpy as np
     import torch
     import whisper

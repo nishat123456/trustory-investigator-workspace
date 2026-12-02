@@ -67,7 +67,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.ca
     await page.evaluate(async () => {await navigator.serviceWorker.ready;});
     await page.reload({waitUntil:'networkidle'});
     const cacheState = await page.evaluate(async () => {
-      const keys = await caches.open('trustory-shell-v8').then(cache => cache.keys());
+      const keys = await caches.open('trustory-shell-v9').then(cache => cache.keys());
       const paths = keys.map(request => new URL(request.url).pathname);
       return {controlled: Boolean(navigator.serviceWorker.controller), files: ['./presentation.html','./presentation.css','./presentation.js','./showcase.html','./showcase.css','./showcase.js','./assets/product-comparison.webp'].every(file => paths.includes(new URL(file, location.href).pathname))};
     });

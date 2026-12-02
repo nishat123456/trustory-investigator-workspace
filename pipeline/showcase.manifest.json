@@ -1,0 +1,10 @@
+{
+  "dataset": "synthetic-showcase",
+  "id": "synthetic-north-entrance",
+  "title": "North entrance delivery",
+  "summary": "Two fictional recordings describe the same delivery. They disagree on whether a gate was open. Comparison uses human annotations of the transcript; the system does not assess credibility.",
+  "recordings": [
+    {"file":"account-a.mp4","label":"Synthetic account A","annotations":[{"quote":"open","event":"Delivery arrival","property":"Gate state","value":"open"}]},
+    {"file":"account-b.mp4","label":"Synthetic account B","annotations":[{"quote":"closed","event":"Delivery arrival","property":"Gate state","value":"closed"}]}
+  ]
+}

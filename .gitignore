@@ -12,3 +12,5 @@ credentials*
 *.key
 qa/*
 !qa/REPORT.md
+
+showcase-demo/
