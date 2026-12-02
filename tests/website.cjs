@@ -16,7 +16,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.goto(process.env.TRUSTORY_URL || 'http://127.0.0.1:4174', {waitUntil: 'networkidle'});
     assert.equal(await page.locator('.hero').count(), 0, 'The first screen must be the real workspace, not a decorative marketing hero.');
-    check('operational shell opens on command center', await page.locator('#moduleView').isVisible() && (await page.locator('#moduleView').textContent()).includes('COMMAND CENTER'));
+    check('operational shell opens on command center', await page.locator('#moduleView').isVisible() && /command center/i.test(await page.locator('#moduleView h2').textContent()));
     check('legacy case panels stay hidden inside module shell', await page.locator('.tab-panel').evaluateAll(panels => panels.every(panel => panel.hidden)));
     assert.equal(await page.locator('.section-index, .eyebrow, .brand-descriptor').count(),0,'No decorative numbered sections or eyebrow labels.');
     for (const [width, height] of [[1440, 1000], [1920, 1080], [1024, 768], [768, 1024], [390, 844], [375, 667], [320, 568]]) {
@@ -55,17 +55,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.
     check('evidence library exposes verify actions', await page.locator('[data-module-action="verify"]').count() > 0);
     await page.locator('[data-module-action="verify"]').first().click();
     await page.waitForFunction(() => { const toast = document.querySelector('#toast'); return toast && !toast.hidden; });
-    check('evidence verify action provides visible feedback', (await page.locator('#toast').textContent()).includes('Synthetic source identifiers'));
+    check('evidence verify action provides visible feedback', /placeholder identifiers, not file hashes/i.test(await page.locator('#toast').textContent()));
     await page.locator('[data-view="comparison"]').click();
     check('comparison lab uses shared review labels', (await page.locator('.finding-status').first().textContent()).trim() === 'Not reviewed');
     await page.locator('[data-view="reviews"]').click();
     check('review center uses shared review labels', (await page.locator('.finding-status').first().textContent()).trim() === 'Not reviewed');
     await page.locator('[data-view="comparison"]').click();
-    check('comparison lab is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => text.includes('COMPARISON LAB')));
+    check('comparison lab is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => /comparison lab/i.test(text)));
     await page.locator('[data-view="timeline"]').click();
-    check('timeline analysis is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => text.includes('TIMELINE ANALYSIS')));
+    check('timeline analysis is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => /timeline analysis/i.test(text)));
     await page.locator('[data-view="relationships"]').click();
-    check('relationship explorer is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => text.includes('RELATIONSHIP EXPLORER')));
+    check('relationship explorer is reachable from product navigation', await page.locator('#moduleView').textContent().then(text => /relationship explorer/i.test(text)));
     await page.locator('[data-view="command"]').click();
     await page.locator('[data-open="aboutDialog"]').first().click();
     await page.waitForFunction(() => {const image = document.querySelector('.project-preview img'); return image.complete && image.naturalWidth > 0;});
@@ -136,7 +136,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || '/Users/mmnishat/.
     await mobilePage.goto(process.env.TRUSTORY_URL || 'http://127.0.0.1:4174', {waitUntil: 'networkidle'});
     check('mobile workspace selector remains available', await mobilePage.locator('#mobileModulePicker').isVisible());
     await mobilePage.locator('#mobileModulePicker').selectOption('comparison');
-    check('mobile workspace selector opens comparison lab', await mobilePage.locator('#moduleView').textContent().then(text => text.includes('COMPARISON LAB')));
+    check('mobile workspace selector opens comparison lab', await mobilePage.locator('#moduleView').textContent().then(text => /comparison lab/i.test(text)));
     check('mobile selector does not introduce horizontal overflow', await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await mobile.close();
     const motion = await browser.newContext({viewport: {width: 1440, height: 1000}, reducedMotion: 'no-preference'});

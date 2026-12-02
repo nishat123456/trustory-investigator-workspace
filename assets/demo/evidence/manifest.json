@@ -1,0 +1,78 @@
+{
+  "dataset": "synthetic-showcase",
+  "id": "north-entrance-ten",
+  "title": "North entrance delivery",
+  "notice": "Fictional evidence written by the TruStory team for a software demonstration. No real people, agencies or incidents.",
+  "items": [
+    {
+      "id": "E01",
+      "file": "E01-account-a.mp4",
+      "label": "Account A, recorded interview",
+      "kind": "Video interview (MP4)",
+      "bytes": 37231
+    },
+    {
+      "id": "E02",
+      "file": "E02-account-b.mp4",
+      "label": "Account B, recorded interview",
+      "kind": "Video interview (MP4)",
+      "bytes": 38691
+    },
+    {
+      "id": "E03",
+      "file": "E03-guard-radio.wav",
+      "label": "North post radio log",
+      "kind": "Radio audio (WAV)",
+      "bytes": 338202
+    },
+    {
+      "id": "E04",
+      "file": "E04-dispatch-call.mp3",
+      "label": "Loading dock call to dispatch",
+      "kind": "Phone audio (MP3)",
+      "bytes": 152108
+    },
+    {
+      "id": "E05",
+      "file": "E05-driver-memo.m4a",
+      "label": "Driver voice memo",
+      "kind": "Voice memo (M4A)",
+      "bytes": 106064
+    },
+    {
+      "id": "E06",
+      "file": "E06-investigator-note.txt",
+      "label": "Investigator follow-up note",
+      "kind": "Typed note (TXT)",
+      "bytes": 309
+    },
+    {
+      "id": "E07",
+      "file": "E07-supervisor-statement.docx",
+      "label": "Shift supervisor statement",
+      "kind": "Word document (DOCX)",
+      "bytes": 3664
+    },
+    {
+      "id": "E08",
+      "file": "E08-delivery-receipt.pdf",
+      "label": "Delivery receipt",
+      "kind": "PDF with selectable text",
+      "bytes": 18032
+    },
+    {
+      "id": "E09",
+      "file": "E09-handwritten-gate-note.png",
+      "label": "Handwritten gate note",
+      "kind": "Photographed note (PNG)",
+      "bytes": 477873
+    },
+    {
+      "id": "E10",
+      "file": "E10-visitor-log-scan.pdf",
+      "label": "Visitor sign-in sheet",
+      "kind": "Scanned PDF (image only)",
+      "bytes": 100355
+    }
+  ]
+}

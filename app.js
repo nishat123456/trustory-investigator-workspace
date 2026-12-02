@@ -5,11 +5,19 @@
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
   const icons = () => window.lucide?.createIcons();
-  const storageKey = 'trustory-review-v3';
+  // The presentation embeds the app with ?workspace=demo. That workspace has its own storage key,
+  // so rehearsing the demo can never modify reviews saved in the normal workspace.
+  const params = new URLSearchParams(location.search);
+  const demoWorkspace = params.get('workspace') === 'demo';
+  const storageKey = demoWorkspace ? 'trustory-demo-workspace-v1' : 'trustory-review-v3';
+  const thresholdKey = 'trustory-confidence-threshold';
+  let threshold = Number(localStorage.getItem(thresholdKey)) || 0.9;
+  if (demoWorkspace) document.documentElement.dataset.workspace = 'demo';
+  if (params.get('embed') === '1') document.documentElement.dataset.embed = '1';
   const bundled = window.TRUSTORY_CASES.map(C.validateCase);
   const defaultCase = bundled.find(item => item.id === 'riverside-incident') || bundled[0];
   let cases = [...bundled], reviews = {}, activeId = defaultCase.id, selectedId = defaultCase.statements[0].id, activeTab = 'findings';
-  let toastTimer, persistenceOkay = true, attachmentTarget = null, referenceContext = null;
+  let toastTimer, persistenceOkay = true, attachmentTarget = null, referenceContext = null, localEvidence = [];
   const media = new Map();
   function notify(message) {
     $('toast').textContent=message; $('toast').hidden=false;
@@ -17,7 +25,7 @@
   }
   C.notify = notify;
   C.getCurrentCase = () => current();
-  C.importCloudCase = input => {
+  C.importCloudCase = (input, action) => {
     const item = C.validateCase(input);
     if (bundled.some(c => c.id === item.id)) item.id = `aws-${crypto.randomUUID()}`;
     for (const [key, attachment] of media) {
@@ -31,7 +39,7 @@
     if (index >= 0) cases[index] = item;
     else {if (cases.length >= 10) throw new Error('Case library is full. Export and remove a case before importing.'); cases.push(item);}
     activeId = item.id; selectedId = item.statements[0].id; reviews[item.id] = C.validateReview(reviews[item.id],item);
-    reviews[item.id].audit.push({at:new Date().toISOString(),action:item.meta.awsComparison ? 'AWS comparison imported with verified source excerpts' : 'Extracted sources imported'});
+    reviews[item.id].audit.push({at:new Date().toISOString(),action:action || (item.meta.awsComparison ? 'AWS comparison imported with verified source excerpts' : 'Extracted sources imported')});
     persist(); render();
     document.dispatchEvent(new CustomEvent('trustory:case-selected', {detail:{id:item.id}}));
   };
@@ -47,6 +55,7 @@
         ids.add(item.id); cases.push(item);
       }
       for(const c of cases) reviews[c.id]=C.validateReview(saved.reviews?.[c.id],c);
+      if (Array.isArray(saved.localEvidence)) localEvidence = saved.localEvidence.filter(r => r && typeof r.id === 'string' && typeof r.caseId === 'string').slice(-100);
     }
   } catch (error) {
     cases=[...bundled]; reviews={}; persistenceOkay=false;
@@ -57,8 +66,10 @@
   function persist() {
     if(!persistenceOkay) { $('saveStatus').textContent='Memory only · export before leaving'; return; }
     try {
-      localStorage.setItem(storageKey,JSON.stringify({imported:cases.filter(c=>!bundled.some(b=>b.id===c.id)),reviews}));
+      // localEvidence is kept here too; previously the module view wrote it separately and the next save dropped it.
+      localStorage.setItem(storageKey,JSON.stringify({imported:cases.filter(c=>!bundled.some(b=>b.id===c.id)),reviews,localEvidence}));
       $('saveStatus').textContent='Saved on this device';
+      document.dispatchEvent(new CustomEvent('trustory:state'));
     } catch {
       persistenceOkay=false; $('saveStatus').textContent='Storage unavailable · export before leaving';
       notify('Browser storage is unavailable or full. Review is in memory. Export a bundle to keep it.');
@@ -89,10 +100,21 @@
     $('statementList').innerHTML=current().statements.map((s,i)=>`<button type="button" class="statement-card ${s.id===selectedId?'selected':''}" data-statement="${escape(s.id)}" aria-pressed="${s.id===selectedId}"><span class="source-chip ${['mint-chip','coral-chip','blue-chip'][i%3]}">${String.fromCharCode(65+i)}</span><span><strong>${escape(s.label)}</strong><span class="statement-type">${escape(s.type)}</span></span><p>${escape(s.segments[0].text)}</p><span class="statement-end">${escape(s.segments[0].cue)} · ${s.segments.length} segment${s.segments.length!==1?'s':''}${icon('arrow-up-right')}</span></button>`).join('');
     renderInspector();
   }
+  function markConfidence() {
+    let low=0;
+    document.querySelectorAll('#statementInspector .word').forEach(word=>{const flagged=Number(word.dataset.confidence)<threshold;word.classList.toggle('low-confidence',flagged);if(flagged)low++;});
+    if($('lowWordCount'))$('lowWordCount').textContent=`${low} word${low===1?'':'s'} flagged in this source.`;
+  }
   function renderInspector() {
     const s=current().statements.find(x=>x.id===selectedId);
-    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic transcript. Verify it against playback. Speaker identity is not established.</p>':''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.needsReview ? ' · OCR needs review ('+Math.round(seg.confidence*100)+'%)' : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
-    renderMedia();
+    const hasWords=s.segments.some(seg=>seg.words?.length);
+    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic transcript. Verify it against playback. Speaker identity is not established.</p>':''}${hasWords?`<div class="confidence-control"><label for="confidenceThreshold">Flag words below <output id="thresholdValue">${Math.round(threshold*100)}%</output> recognition confidence</label><input id="confidenceThreshold" type="range" min="0.5" max="0.99" step="0.01" value="${threshold}"><p>Amazon Transcribe confidence describes how certain the transcriber is of each word. It does not measure whether the statement is accurate. <span id="lowWordCount"></span></p></div>`:''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${seg.words?.length?seg.words.map((w,k)=>`<span class="word" data-word="${i}:${k}" data-start="${w.start}" data-end="${w.end}" data-confidence="${w.probability}" title="${escape(w.text)} · recognition confidence ${(w.probability*100).toFixed(1)}%">${escape(w.text)}</span>`).join(' '):escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.confidence!==undefined ? ` · OCR line confidence ${(seg.confidence*100).toFixed(1)}%${seg.needsReview?' · needs review':''}` : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
+    renderMedia();markConfidence();
+    $('confidenceThreshold')?.addEventListener('input',event=>{threshold=Number(event.target.value);$('thresholdValue').textContent=`${Math.round(threshold*100)}%`;try{localStorage.setItem(thresholdKey,String(threshold));}catch{}markConfidence();});
+    $('statementInspector').querySelector('.transcript').addEventListener('click',event=>{
+      const word=event.target.closest('.word');const player=$('mediaArea').querySelector('video,audio');
+      if(!word||!player)return;player.currentTime=Number(word.dataset.start);player.play().catch(()=>{});
+    });
     const back=document.createElement('button');back.id='returnComparison';back.type='button';back.className='button subtle return-comparison';back.innerHTML=`${icon('arrow-left')}Back to comparison`;back.hidden=!referenceContext;
     back.addEventListener('click',()=>{setTab('findings');renderFindings();const target=$('findingList').children[referenceContext.index];target?.querySelector('[data-decision]')?.focus();});
     $('statementInspector').prepend(back);
@@ -115,6 +137,10 @@
     const player=document.createElement(entry.type.startsWith('video/')?'video':'audio');
     player.controls=true;player.preload='metadata';player.src=entry.url;player.setAttribute('aria-label',`Local media: ${entry.name}`);
     player.addEventListener('error',()=>notify('This media format could not be decoded by the browser. Try MP4 (H.264/AAC), MP3, or WAV.'));
+    player.addEventListener('timeupdate',()=>{
+      const t=player.currentTime;
+      document.querySelectorAll('#statementInspector .word').forEach(word=>word.classList.toggle('speaking',t>=Number(word.dataset.start)&&t<=Number(word.dataset.end)+.05));
+    });
     const note=document.createElement('p');note.className='media-note';note.textContent=`${entry.name} · ${(entry.size/1048576).toFixed(1)} MB · session only${entry.sha256?' · SHA-256 recorded':' · hash unavailable'}`;
     area.append(player,note);
   }
@@ -255,7 +281,7 @@
       media.set(key,{url:URL.createObjectURL(file),name:file.name,size:file.size,type:file.type,sha256});
       const targetReview=reviews[target.caseId] || (reviews[target.caseId]=C.validateReview(null,cases.find(c=>c.id===target.caseId)));
       targetReview.audit.push({at:new Date().toISOString(),action:`Local media attached: ${target.statementId}; ${file.name}; ${file.size} bytes; SHA-256 ${sha256||'unavailable'}`});targetReview.audit=targetReview.audit.slice(-200);persist();
-      if(activeId===target.caseId && selectedId===target.statementId)renderMedia();notify('Media attached on this device for this session only.');
+      if(activeId===target.caseId && selectedId===target.statementId)renderMedia();document.dispatchEvent(new CustomEvent("trustory:media",{detail:target}));notify('Media attached on this device for this session only.');
     }catch(error){notify(`Attachment failed: ${error.message}`);}
   });
   document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',() => $(button.dataset.open).showModal()));
@@ -274,7 +300,7 @@
   $('clearButton').addEventListener('click',()=>{$('settingsDialog').close();$('confirmDialog').showModal();});
   $('confirmClearButton').addEventListener('click',()=>{
     try{localStorage.removeItem(storageKey);persistenceOkay=true;}catch{persistenceOkay=false;}
-    media.forEach(entry=>URL.revokeObjectURL(entry.url));media.clear();cases=[...bundled];reviews={};activeId=defaultCase.id;selectedId=defaultCase.statements[0].id;referenceContext=null;activeTab='findings';$('caseSearch').value='';$('confirmDialog').close();render();notify(persistenceOkay?'Local reviews cleared.':'Memory cleared, but browser storage could not be cleared.');
+    media.forEach(entry=>URL.revokeObjectURL(entry.url));media.clear();cases=[...bundled];reviews={};localEvidence=[];activeId=defaultCase.id;selectedId=defaultCase.statements[0].id;referenceContext=null;activeTab='findings';$('caseSearch').value='';$('confirmDialog').close();render();notify(persistenceOkay?'Local reviews cleared.':'Memory cleared, but browser storage could not be cleared.');
   });
   $('presentationButton').addEventListener('click',()=>{
     const on=document.body.classList.toggle('presentation');$('presentationButton').setAttribute('aria-pressed',String(on));$('presentationButton').setAttribute('aria-label',on?'Exit focus mode':'Focus mode');$('presentationButton').title=on?'Exit focus mode':'Focus mode';
@@ -295,5 +321,70 @@
       await navigator.serviceWorker.ready;$('cacheStatus').textContent='Offline shell installed. Bundled cases remain available without a network.';
     }).catch(()=>{$('cacheStatus').textContent='Offline cache could not install. Keep the local folder or server available.';});
   }
+  // Shared state API for the module workspaces (modules.js). One source of truth: modules read live state
+  // and write through these functions, which validate, audit and persist exactly like the casework view.
+  const reviewFor = caseId => { const item = cases.find(c => c.id === caseId); if (!item) throw new Error('Unknown case.'); return reviews[caseId] || (reviews[caseId] = C.validateReview(null, item)); };
+  const pushAudit = (caseId, action) => { const r = reviewFor(caseId); r.audit.push({at: new Date().toISOString(), action}); r.audit = r.audit.slice(-200); };
+  C.storageKey = storageKey;
+  C.isDemoWorkspace = demoWorkspace;
+  C.state = () => ({cases, reviews, activeId, localEvidence, persistenceOkay});
+  C.selectCase = id => { if (!cases.some(c => c.id === id) || id === activeId) return; activeId = id; selectedId = current().statements[0].id; referenceContext = null; render(); };
+  C.decide = (caseId, findingId, value) => {
+    const item = cases.find(c => c.id === caseId), finding = C.compareCase(item).find(f => f.id === findingId);
+    if (!finding || !C.decisions.includes(value)) throw new Error('Unknown finding or decision.');
+    reviewFor(caseId).decisions[findingId] = value;
+    pushAudit(caseId, `Decision: ${finding.event} / ${finding.property} -> ${value}`); persist();
+    if (caseId === activeId) { renderFindings(); renderMetrics(); } renderCases();
+  };
+  C.setRationale = (caseId, findingId, text, commit = false) => {
+    const item = cases.find(c => c.id === caseId), finding = C.compareCase(item).find(f => f.id === findingId);
+    if (!finding) throw new Error('Unknown finding.');
+    reviewFor(caseId).rationales[findingId] = String(text).slice(0, 8000);
+    if (commit) pushAudit(caseId, `Review note updated: ${finding.event} / ${finding.property}`);
+    persist(); if (caseId === activeId && commit) renderFindings();
+  };
+  C.setNote = (caseId, statementId, text, commit = false) => {
+    reviewFor(caseId).notes[statementId] = String(text).slice(0, 8000);
+    if (commit) pushAudit(caseId, `Notes updated: ${statementId}`);
+    persist();
+  };
+  C.media = (caseId, statementId) => media.get(`${caseId}/${statementId}`) || null;
+  C.attachMedia = (caseId, statementId) => { attachmentTarget = {caseId, statementId}; $('mediaInput').click(); };
+  C.addEvidence = record => { localEvidence.push(record); localEvidence = localEvidence.slice(-100); pushAudit(record.caseId, `Local evidence registered: ${record.filename}; ${record.size} bytes; SHA-256 ${record.sha256}`); persist(); };
+  C.exportCase = id => { C.selectCase(id); $('exportButton').click(); };
+  C.openReport = id => { C.selectCase(id); $('reportButton').click(); };
+  C.resetReviews = () => { $('confirmClearButton').click(); };
+  // Presentation hooks (same-origin embed). They only change what is displayed, never review data.
+  C.showTab = name => setTab(name);
+  C.showStatement = id => { if(!current().statements.some(st=>st.id===id)) return; selectedId=id; renderStatements(); setTab('statements'); };
+  async function bootDemoWorkspace() {
+    const response = await fetch('/assets/demo/replay.json', {cache:'no-cache'});
+    if (!response.ok) throw new Error('Replay bundle unavailable.');
+    const bundle = await response.json();
+    const item = C.validateCase(bundle.case);
+    if (!cases.some(c=>c.id===item.id)) {
+      if (cases.length >= 10) throw new Error('Demo workspace is full. Reset it from the presentation.');
+      cases.push(item); reviews[item.id]=C.validateReview(null,item);
+      reviews[item.id].audit.push({at:new Date().toISOString(),action:`Replay case loaded: genuine responses captured ${bundle.capturedAt} on synthetic evidence. Not a live AWS run.`});
+      persist();
+    }
+    activeId=item.id; selectedId=item.statements[0].id; render();
+    // Bundled synthetic recordings are attached only when their bytes match the transcript's recorded SHA-256.
+    for (const entry of bundle.items) {
+      const statement=item.statements.find(st=>st.id===entry.id);
+      if (!statement?.processing) continue;
+      try {
+        const blob = await (await fetch(`/assets/demo/evidence/${encodeURIComponent(entry.file)}`)).blob();
+        const sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+        if (sha256!==statement.processing.inputSha256) continue;
+        const type = blob.type || ({mp4:'video/mp4',wav:'audio/wav',mp3:'audio/mpeg',m4a:'audio/mp4'}[entry.file.split('.').pop()]||'');
+        media.set(`${item.id}/${statement.id}`,{url:URL.createObjectURL(type===blob.type?blob:new Blob([blob],{type})),name:entry.file,size:blob.size,type,sha256});
+      } catch { /* Media stays unattached; the transcript remains reviewable. */ }
+    }
+    if (activeId===item.id) renderMedia();
+    document.dispatchEvent(new CustomEvent("trustory:media",{detail:{caseId:item.id}}));
+    document.dispatchEvent(new CustomEvent('trustory:demo-ready',{detail:{id:item.id}}));
+  }
   render();updateNetwork();motionState();
+  if (demoWorkspace) bootDemoWorkspace().catch(error=>notify(`Demo workspace: ${error.message}`));
 })();

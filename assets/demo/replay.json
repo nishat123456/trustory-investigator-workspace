@@ -1,0 +1,1571 @@
+{
+  "schemaVersion": 1,
+  "kind": "trustory-replay",
+  "capturedAt": "2026-12-02T22:29:30.180Z",
+  "notice": "Genuine responses captured from the TruStory processing path on synthetic evidence. Replaying this bundle does not contact AWS.",
+  "redaction": "No credentials, account identifiers, bucket names or presigned URLs are stored. Service job IDs and input hashes are retained for provenance.",
+  "services": {
+    "transcription": "Amazon Transcribe (batch, en-US, speaker labels on)",
+    "ocr": "Amazon Textract DetectDocumentText / StartDocumentTextDetection",
+    "documents": "Local DOCX (ZIP/XML) and PDF (pdftotext) extraction",
+    "comparison": "Amazon Bedrock Converse, us.amazon.nova-lite-v1:0"
+  },
+  "items": [
+    {
+      "id": "E01",
+      "file": "E01-account-a.mp4",
+      "label": "Account A, recorded interview",
+      "kind": "Video interview (MP4)",
+      "bytes": 37231,
+      "sha256": "a5cb243af2c2330133b39bc03c74e103a6d33e7379cedd6e66e84ab33371034b",
+      "engine": "amazon-transcribe",
+      "serviceJobId": "trustory-f10fdcfd-41a2-4ab2-8fa7-df251cf68703",
+      "elapsedMs": 13143,
+      "capturedAt": "2026-12-02T22:27:09.730Z",
+      "duration": 3.391
+    },
+    {
+      "id": "E02",
+      "file": "E02-account-b.mp4",
+      "label": "Account B, recorded interview",
+      "kind": "Video interview (MP4)",
+      "bytes": 38691,
+      "sha256": "d463a76976b92604fb9b924f5105606bc85b6fead8fe873daa93f6d83d1cc8f4",
+      "engine": "amazon-transcribe",
+      "serviceJobId": "trustory-ce8ac500-20a2-47f6-a81a-0c458006d8f6",
+      "elapsedMs": 12953,
+      "capturedAt": "2026-12-02T22:27:22.792Z",
+      "duration": 3.461
+    },
+    {
+      "id": "E03",
+      "file": "E03-guard-radio.wav",
+      "label": "North post radio log",
+      "kind": "Radio audio (WAV)",
+      "bytes": 338202,
+      "sha256": "963bfa0a8a863a823f17a2a40ba83f6f424c4eb28575f0bdd0df0898ed981709",
+      "engine": "amazon-transcribe",
+      "serviceJobId": "trustory-7185110d-596d-49d1-8edf-ca13301a0346",
+      "elapsedMs": 12989,
+      "capturedAt": "2026-12-02T22:27:35.833Z",
+      "duration": 10.566
+    },
+    {
+      "id": "E04",
+      "file": "E04-dispatch-call.mp3",
+      "label": "Loading dock call to dispatch",
+      "kind": "Phone audio (MP3)",
+      "bytes": 152108,
+      "sha256": "ac2153f58dfbf2b5b09c66cffb45b5523380b36db4f9a4f55cb38fa8b635aa59",
+      "engine": "amazon-transcribe",
+      "serviceJobId": "trustory-67db0d4f-526a-4b32-af2d-2f76a5678344",
+      "elapsedMs": 12895,
+      "capturedAt": "2026-12-02T22:27:48.780Z",
+      "duration": 12.533
+    },
+    {
+      "id": "E05",
+      "file": "E05-driver-memo.m4a",
+      "label": "Driver voice memo",
+      "kind": "Voice memo (M4A)",
+      "bytes": 106064,
+      "sha256": "e5e9df4ac0c98858a2b5bdf304ac8d9aea16a5dcebe745db5dfd02828db82592",
+      "engine": "amazon-transcribe",
+      "serviceJobId": "trustory-3b0e58a9-ccac-42af-9733-0f0e0ee2d59c",
+      "elapsedMs": 12967,
+      "capturedAt": "2026-12-02T22:28:01.825Z",
+      "duration": 12.209
+    },
+    {
+      "id": "E06",
+      "file": "E06-investigator-note.txt",
+      "label": "Investigator follow-up note",
+      "kind": "Typed note (TXT)",
+      "bytes": 309,
+      "sha256": "70812071aa88b970d0261d98e7b28954de02a48f5625230fd2f109b528540368",
+      "engine": "direct-text",
+      "serviceJobId": null,
+      "elapsedMs": 2,
+      "capturedAt": "2026-12-02T22:28:01.908Z"
+    },
+    {
+      "id": "E07",
+      "file": "E07-supervisor-statement.docx",
+      "label": "Shift supervisor statement",
+      "kind": "Word document (DOCX)",
+      "bytes": 3664,
+      "sha256": "7e35bbfcfb349779925a5ff84d18f70c12f8513fb2b285b0ee7d8ebee08183ff",
+      "engine": "direct-docx",
+      "serviceJobId": null,
+      "elapsedMs": 35,
+      "capturedAt": "2026-12-02T22:28:01.943Z"
+    },
+    {
+      "id": "E08",
+      "file": "E08-delivery-receipt.pdf",
+      "label": "Delivery receipt",
+      "kind": "PDF with selectable text",
+      "bytes": 18032,
+      "sha256": "a988159f76a546960db88d8db29aec05f9a12143a67bf349f02cee5caad8c788",
+      "engine": "direct-pdf",
+      "serviceJobId": null,
+      "elapsedMs": 37,
+      "capturedAt": "2026-12-02T22:28:01.981Z"
+    },
+    {
+      "id": "E09",
+      "file": "E09-handwritten-gate-note.png",
+      "label": "Handwritten gate note",
+      "kind": "Photographed note (PNG)",
+      "bytes": 477873,
+      "sha256": "0a6e3134a82667af56b9e7e4f351681cab7c823b367ec24850eef041305b591d",
+      "engine": "amazon-textract",
+      "serviceJobId": null,
+      "elapsedMs": 2000,
+      "capturedAt": "2026-12-02T22:28:03.982Z"
+    },
+    {
+      "id": "E10",
+      "file": "E10-visitor-log-scan.pdf",
+      "label": "Visitor sign-in sheet",
+      "kind": "Scanned PDF (image only)",
+      "bytes": 100355,
+      "sha256": "d3a74aefb9b83f74fcdcae59ad37ad315825ff46824819965807bb938ba56941",
+      "engine": "amazon-textract",
+      "serviceJobId": "5bfb2d54bbc41db0605062776e1e69507c35b6b50212e3dad0fa05876e2fb41b",
+      "elapsedMs": 5518,
+      "capturedAt": "2026-12-02T22:28:09.502Z"
+    }
+  ],
+  "comparison": {
+    "model": "us.amazon.nova-lite-v1:0",
+    "processedAt": "2026-12-02T22:29:30.172Z",
+    "usage": {
+      "inputTokens": 1027,
+      "outputTokens": 3741,
+      "totalTokens": 4768
+    },
+    "elapsedMs": 15807,
+    "agreements": 0,
+    "conflicts": 10,
+    "rejected": [
+      {
+        "index": 7,
+        "relation": "conflict",
+        "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the gate arm was lowered at 8:31 p.m. in another.",
+        "problem": "Quoted text is absent from the referenced source.",
+        "refs": [
+          {
+            "statementId": "E04",
+            "segmentIndex": 0,
+            "quote": "The coastal supply truck arrived around 8:10."
+          },
+          {
+            "statementId": "E07",
+            "segmentIndex": 1,
+            "quote": "The log shows the north gate arm lowered at 8:31 p.m."
+          }
+        ]
+      }
+    ],
+    "returned": 30,
+    "duplicatesRemoved": 19
+  },
+  "case": {
+    "id": "north-entrance-ten",
+    "title": "North entrance delivery",
+    "kind": "Synthetic ten-source demonstration",
+    "summary": "Ten fictional sources describe one evening delivery at a warehouse north entrance. Comparison candidates come from Amazon Bedrock with source-verified quotations and require human review.",
+    "sources": [
+      {
+        "id": "E01",
+        "title": "Account A, recorded interview",
+        "detail": "Video interview (MP4). Synthetic evidence. Extracted with amazon-transcribe; SHA-256 a5cb243af2c2330133b39bc03c74e103a6d33e7379cedd6e66e84ab33371034b. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E02",
+        "title": "Account B, recorded interview",
+        "detail": "Video interview (MP4). Synthetic evidence. Extracted with amazon-transcribe; SHA-256 d463a76976b92604fb9b924f5105606bc85b6fead8fe873daa93f6d83d1cc8f4. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E03",
+        "title": "North post radio log",
+        "detail": "Radio audio (WAV). Synthetic evidence. Extracted with amazon-transcribe; SHA-256 963bfa0a8a863a823f17a2a40ba83f6f424c4eb28575f0bdd0df0898ed981709. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E04",
+        "title": "Loading dock call to dispatch",
+        "detail": "Phone audio (MP3). Synthetic evidence. Extracted with amazon-transcribe; SHA-256 ac2153f58dfbf2b5b09c66cffb45b5523380b36db4f9a4f55cb38fa8b635aa59. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E05",
+        "title": "Driver voice memo",
+        "detail": "Voice memo (M4A). Synthetic evidence. Extracted with amazon-transcribe; SHA-256 e5e9df4ac0c98858a2b5bdf304ac8d9aea16a5dcebe745db5dfd02828db82592. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E06",
+        "title": "Investigator follow-up note",
+        "detail": "Typed note (TXT). Synthetic evidence. Extracted with direct-text; SHA-256 70812071aa88b970d0261d98e7b28954de02a48f5625230fd2f109b528540368. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E07",
+        "title": "Shift supervisor statement",
+        "detail": "Word document (DOCX). Synthetic evidence. Extracted with direct-docx; SHA-256 7e35bbfcfb349779925a5ff84d18f70c12f8513fb2b285b0ee7d8ebee08183ff. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E08",
+        "title": "Delivery receipt",
+        "detail": "PDF with selectable text. Synthetic evidence. Extracted with direct-pdf; SHA-256 a988159f76a546960db88d8db29aec05f9a12143a67bf349f02cee5caad8c788. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E09",
+        "title": "Handwritten gate note",
+        "detail": "Photographed note (PNG). Synthetic evidence. Extracted with amazon-textract; SHA-256 0a6e3134a82667af56b9e7e4f351681cab7c823b367ec24850eef041305b591d. Human review required.",
+        "url": ""
+      },
+      {
+        "id": "E10",
+        "title": "Visitor sign-in sheet",
+        "detail": "Scanned PDF (image only). Synthetic evidence. Extracted with amazon-textract; SHA-256 d3a74aefb9b83f74fcdcae59ad37ad315825ff46824819965807bb938ba56941. Human review required.",
+        "url": ""
+      }
+    ],
+    "statements": [
+      {
+        "id": "E01",
+        "label": "Account A, recorded interview",
+        "speaker": "Unattributed; verify against source",
+        "type": "Video interview (MP4)",
+        "sourceId": "E01",
+        "segments": [
+          {
+            "start": 0.009,
+            "cue": "00:00 · spk_0",
+            "text": "The delivery truck stopped at the gate. The gate was open.",
+            "claims": [],
+            "speaker": "spk_0",
+            "end": 3.23,
+            "words": [
+              {
+                "start": 0.009,
+                "end": 0.25,
+                "text": "The",
+                "probability": 0.999
+              },
+              {
+                "start": 0.25,
+                "end": 0.649,
+                "text": "delivery",
+                "probability": 0.999
+              },
+              {
+                "start": 0.649,
+                "end": 1.09,
+                "text": "truck",
+                "probability": 1
+              },
+              {
+                "start": 1.09,
+                "end": 1.33,
+                "text": "stopped",
+                "probability": 1
+              },
+              {
+                "start": 1.33,
+                "end": 1.45,
+                "text": "at",
+                "probability": 1
+              },
+              {
+                "start": 1.45,
+                "end": 1.57,
+                "text": "the",
+                "probability": 1
+              },
+              {
+                "start": 1.57,
+                "end": 1.97,
+                "text": "gate.",
+                "probability": 1
+              },
+              {
+                "start": 2.17,
+                "end": 2.289,
+                "text": "The",
+                "probability": 0.995
+              },
+              {
+                "start": 2.289,
+                "end": 2.559,
+                "text": "gate",
+                "probability": 1
+              },
+              {
+                "start": 2.559,
+                "end": 2.759,
+                "text": "was",
+                "probability": 1
+              },
+              {
+                "start": 2.759,
+                "end": 3.23,
+                "text": "open.",
+                "probability": 1
+              }
+            ]
+          }
+        ],
+        "processing": {
+          "engine": "amazon-transcribe",
+          "model": "standard",
+          "language": "en-US",
+          "region": "us-east-1",
+          "speakerMethod": "anonymous-speaker-labels",
+          "duration": 3.391,
+          "processedAt": "2026-12-02T22:27:09.730Z",
+          "inputSha256": "a5cb243af2c2330133b39bc03c74e103a6d33e7379cedd6e66e84ab33371034b",
+          "jobId": "trustory-f10fdcfd-41a2-4ab2-8fa7-df251cf68703"
+        }
+      },
+      {
+        "id": "E02",
+        "label": "Account B, recorded interview",
+        "speaker": "Unattributed; verify against source",
+        "type": "Video interview (MP4)",
+        "sourceId": "E02",
+        "segments": [
+          {
+            "start": 0.009,
+            "cue": "00:00 · spk_0",
+            "text": "The delivery truck stopped at the gate. The gate was closed.",
+            "claims": [],
+            "speaker": "spk_0",
+            "end": 3.349,
+            "words": [
+              {
+                "start": 0.009,
+                "end": 0.25,
+                "text": "The",
+                "probability": 0.999
+              },
+              {
+                "start": 0.25,
+                "end": 0.649,
+                "text": "delivery",
+                "probability": 1
+              },
+              {
+                "start": 0.649,
+                "end": 1.09,
+                "text": "truck",
+                "probability": 1
+              },
+              {
+                "start": 1.09,
+                "end": 1.33,
+                "text": "stopped",
+                "probability": 1
+              },
+              {
+                "start": 1.33,
+                "end": 1.45,
+                "text": "at",
+                "probability": 1
+              },
+              {
+                "start": 1.45,
+                "end": 1.57,
+                "text": "the",
+                "probability": 1
+              },
+              {
+                "start": 1.57,
+                "end": 2.029,
+                "text": "gate.",
+                "probability": 1
+              },
+              {
+                "start": 2.17,
+                "end": 2.289,
+                "text": "The",
+                "probability": 0.995
+              },
+              {
+                "start": 2.289,
+                "end": 2.569,
+                "text": "gate",
+                "probability": 1
+              },
+              {
+                "start": 2.569,
+                "end": 2.809,
+                "text": "was",
+                "probability": 1
+              },
+              {
+                "start": 2.809,
+                "end": 3.349,
+                "text": "closed.",
+                "probability": 1
+              }
+            ]
+          }
+        ],
+        "processing": {
+          "engine": "amazon-transcribe",
+          "model": "standard",
+          "language": "en-US",
+          "region": "us-east-1",
+          "speakerMethod": "anonymous-speaker-labels",
+          "duration": 3.461,
+          "processedAt": "2026-12-02T22:27:22.792Z",
+          "inputSha256": "d463a76976b92604fb9b924f5105606bc85b6fead8fe873daa93f6d83d1cc8f4",
+          "jobId": "trustory-ce8ac500-20a2-47f6-a81a-0c458006d8f6"
+        }
+      },
+      {
+        "id": "E03",
+        "label": "North post radio log",
+        "speaker": "Unattributed; verify against source",
+        "type": "Radio audio (WAV)",
+        "sourceId": "E03",
+        "segments": [
+          {
+            "start": 0.05,
+            "cue": "00:00 · spk_0",
+            "text": "North Post 7:40 p.m. White box truck at the north gate. Gate arm is up. I am waving them through. Two people in the cab.",
+            "claims": [],
+            "speaker": "spk_0",
+            "end": 10.449,
+            "words": [
+              {
+                "start": 0.05,
+                "end": 0.49,
+                "text": "North",
+                "probability": 0.997
+              },
+              {
+                "start": 0.49,
+                "end": 0.889,
+                "text": "Post",
+                "probability": 0.173
+              },
+              {
+                "start": 1.33,
+                "end": 2.45,
+                "text": "7:40",
+                "probability": 0.994
+              },
+              {
+                "start": 2.45,
+                "end": 3.15,
+                "text": "p.m.",
+                "probability": 0.989
+              },
+              {
+                "start": 3.15,
+                "end": 3.16,
+                "text": "White",
+                "probability": 0.406
+              },
+              {
+                "start": 3.16,
+                "end": 3.309,
+                "text": "box",
+                "probability": 0.942
+              },
+              {
+                "start": 3.309,
+                "end": 3.88,
+                "text": "truck",
+                "probability": 0.949
+              },
+              {
+                "start": 3.88,
+                "end": 4.119,
+                "text": "at",
+                "probability": 0.921
+              },
+              {
+                "start": 4.119,
+                "end": 4.289,
+                "text": "the",
+                "probability": 0.865
+              },
+              {
+                "start": 4.289,
+                "end": 4.489,
+                "text": "north",
+                "probability": 0.935
+              },
+              {
+                "start": 4.489,
+                "end": 5.13,
+                "text": "gate.",
+                "probability": 0.992
+              },
+              {
+                "start": 5.719,
+                "end": 5.849,
+                "text": "Gate",
+                "probability": 0.96
+              },
+              {
+                "start": 5.849,
+                "end": 6.13,
+                "text": "arm",
+                "probability": 0.996
+              },
+              {
+                "start": 6.13,
+                "end": 6.329,
+                "text": "is",
+                "probability": 0.996
+              },
+              {
+                "start": 6.329,
+                "end": 6.71,
+                "text": "up.",
+                "probability": 0.996
+              },
+              {
+                "start": 6.929,
+                "end": 7.119,
+                "text": "I",
+                "probability": 0.998
+              },
+              {
+                "start": 7.119,
+                "end": 7.21,
+                "text": "am",
+                "probability": 0.997
+              },
+              {
+                "start": 7.21,
+                "end": 7.73,
+                "text": "waving",
+                "probability": 0.994
+              },
+              {
+                "start": 7.73,
+                "end": 8.01,
+                "text": "them",
+                "probability": 0.999
+              },
+              {
+                "start": 8.01,
+                "end": 8.31,
+                "text": "through.",
+                "probability": 0.999
+              },
+              {
+                "start": 9.039,
+                "end": 9.289,
+                "text": "Two",
+                "probability": 0.582
+              },
+              {
+                "start": 9.289,
+                "end": 9.689,
+                "text": "people",
+                "probability": 0.999
+              },
+              {
+                "start": 9.689,
+                "end": 9.85,
+                "text": "in",
+                "probability": 0.999
+              },
+              {
+                "start": 9.85,
+                "end": 9.97,
+                "text": "the",
+                "probability": 0.996
+              },
+              {
+                "start": 9.97,
+                "end": 10.449,
+                "text": "cab.",
+                "probability": 0.996
+              }
+            ]
+          }
+        ],
+        "processing": {
+          "engine": "amazon-transcribe",
+          "model": "standard",
+          "language": "en-US",
+          "region": "us-east-1",
+          "speakerMethod": "anonymous-speaker-labels",
+          "duration": 10.566,
+          "processedAt": "2026-12-02T22:27:35.833Z",
+          "inputSha256": "963bfa0a8a863a823f17a2a40ba83f6f424c4eb28575f0bdd0df0898ed981709",
+          "jobId": "trustory-7185110d-596d-49d1-8edf-ca13301a0346"
+        }
+      },
+      {
+        "id": "E04",
+        "label": "Loading dock call to dispatch",
+        "speaker": "Unattributed; verify against source",
+        "type": "Phone audio (MP3)",
+        "sourceId": "E04",
+        "segments": [
+          {
+            "start": 0.009,
+            "cue": "00:00 · spk_0",
+            "text": "Dispatch, this is the loading dock. The coastal supply truck arrived around 8:10. The north gate was closed when they got here, so the driver called me to open it.",
+            "claims": [],
+            "speaker": "spk_0",
+            "end": 12.409,
+            "words": [
+              {
+                "start": 0.009,
+                "end": 0.79,
+                "text": "Dispatch,",
+                "probability": 0.986
+              },
+              {
+                "start": 1.049,
+                "end": 1.25,
+                "text": "this",
+                "probability": 0.75
+              },
+              {
+                "start": 1.25,
+                "end": 1.45,
+                "text": "is",
+                "probability": 0.998
+              },
+              {
+                "start": 1.45,
+                "end": 1.529,
+                "text": "the",
+                "probability": 0.99
+              },
+              {
+                "start": 1.529,
+                "end": 2.15,
+                "text": "loading",
+                "probability": 0.998
+              },
+              {
+                "start": 2.15,
+                "end": 2.71,
+                "text": "dock.",
+                "probability": 0.994
+              },
+              {
+                "start": 3.17,
+                "end": 3.41,
+                "text": "The",
+                "probability": 0.999
+              },
+              {
+                "start": 3.41,
+                "end": 3.809,
+                "text": "coastal",
+                "probability": 0.992
+              },
+              {
+                "start": 3.809,
+                "end": 4.369,
+                "text": "supply",
+                "probability": 0.995
+              },
+              {
+                "start": 4.369,
+                "end": 4.969,
+                "text": "truck",
+                "probability": 0.997
+              },
+              {
+                "start": 4.969,
+                "end": 5.489,
+                "text": "arrived",
+                "probability": 0.999
+              },
+              {
+                "start": 5.489,
+                "end": 5.69,
+                "text": "around",
+                "probability": 0.999
+              },
+              {
+                "start": 5.69,
+                "end": 6.71,
+                "text": "8:10.",
+                "probability": 0.99
+              },
+              {
+                "start": 7.019,
+                "end": 7.21,
+                "text": "The",
+                "probability": 0.999
+              },
+              {
+                "start": 7.21,
+                "end": 7.449,
+                "text": "north",
+                "probability": 0.997
+              },
+              {
+                "start": 7.449,
+                "end": 7.84,
+                "text": "gate",
+                "probability": 0.999
+              },
+              {
+                "start": 7.84,
+                "end": 8.17,
+                "text": "was",
+                "probability": 1
+              },
+              {
+                "start": 8.17,
+                "end": 8.569,
+                "text": "closed",
+                "probability": 0.999
+              },
+              {
+                "start": 8.569,
+                "end": 8.77,
+                "text": "when",
+                "probability": 1
+              },
+              {
+                "start": 8.77,
+                "end": 9.01,
+                "text": "they",
+                "probability": 0.817
+              },
+              {
+                "start": 9.01,
+                "end": 9.329,
+                "text": "got",
+                "probability": 0.999
+              },
+              {
+                "start": 9.329,
+                "end": 9.63,
+                "text": "here,",
+                "probability": 0.999
+              },
+              {
+                "start": 10.05,
+                "end": 10.289,
+                "text": "so",
+                "probability": 0.999
+              },
+              {
+                "start": 10.289,
+                "end": 10.529,
+                "text": "the",
+                "probability": 0.999
+              },
+              {
+                "start": 10.529,
+                "end": 11.05,
+                "text": "driver",
+                "probability": 0.998
+              },
+              {
+                "start": 11.05,
+                "end": 11.449,
+                "text": "called",
+                "probability": 0.999
+              },
+              {
+                "start": 11.449,
+                "end": 11.659,
+                "text": "me",
+                "probability": 0.999
+              },
+              {
+                "start": 11.659,
+                "end": 11.81,
+                "text": "to",
+                "probability": 0.999
+              },
+              {
+                "start": 11.81,
+                "end": 12.22,
+                "text": "open",
+                "probability": 0.999
+              },
+              {
+                "start": 12.22,
+                "end": 12.409,
+                "text": "it.",
+                "probability": 0.998
+              }
+            ]
+          }
+        ],
+        "processing": {
+          "engine": "amazon-transcribe",
+          "model": "standard",
+          "language": "en-US",
+          "region": "us-east-1",
+          "speakerMethod": "anonymous-speaker-labels",
+          "duration": 12.533,
+          "processedAt": "2026-12-02T22:27:48.780Z",
+          "inputSha256": "ac2153f58dfbf2b5b09c66cffb45b5523380b36db4f9a4f55cb38fa8b635aa59",
+          "jobId": "trustory-67db0d4f-526a-4b32-af2d-2f76a5678344"
+        }
+      },
+      {
+        "id": "E05",
+        "label": "Driver voice memo",
+        "speaker": "Unattributed; verify against source",
+        "type": "Voice memo (M4A)",
+        "sourceId": "E05",
+        "segments": [
+          {
+            "start": 0.039,
+            "cue": "00:00 · spk_0",
+            "text": "Note for the delivery log. Got to the north entrance about 8. The gate was shut, so we waited a few minutes. Me and one helper unloaded 4 pallets. Then we leapt through the east gate.",
+            "claims": [],
+            "speaker": "spk_0",
+            "end": 11.829,
+            "words": [
+              {
+                "start": 0.039,
+                "end": 0.289,
+                "text": "Note",
+                "probability": 0.975
+              },
+              {
+                "start": 0.289,
+                "end": 0.479,
+                "text": "for",
+                "probability": 0.999
+              },
+              {
+                "start": 0.479,
+                "end": 0.73,
+                "text": "the",
+                "probability": 0.999
+              },
+              {
+                "start": 0.73,
+                "end": 1.09,
+                "text": "delivery",
+                "probability": 0.999
+              },
+              {
+                "start": 1.09,
+                "end": 1.73,
+                "text": "log.",
+                "probability": 0.998
+              },
+              {
+                "start": 2.13,
+                "end": 2.329,
+                "text": "Got",
+                "probability": 0.884
+              },
+              {
+                "start": 2.329,
+                "end": 2.49,
+                "text": "to",
+                "probability": 0.999
+              },
+              {
+                "start": 2.49,
+                "end": 2.65,
+                "text": "the",
+                "probability": 1
+              },
+              {
+                "start": 2.65,
+                "end": 2.849,
+                "text": "north",
+                "probability": 0.999
+              },
+              {
+                "start": 2.849,
+                "end": 3.45,
+                "text": "entrance",
+                "probability": 1
+              },
+              {
+                "start": 3.45,
+                "end": 3.609,
+                "text": "about",
+                "probability": 1
+              },
+              {
+                "start": 3.609,
+                "end": 4.09,
+                "text": "8.",
+                "probability": 0.999
+              },
+              {
+                "start": 4.4,
+                "end": 4.409,
+                "text": "The",
+                "probability": 0.914
+              },
+              {
+                "start": 4.409,
+                "end": 4.719,
+                "text": "gate",
+                "probability": 0.716
+              },
+              {
+                "start": 4.719,
+                "end": 4.88,
+                "text": "was",
+                "probability": 1
+              },
+              {
+                "start": 4.88,
+                "end": 5.289,
+                "text": "shut,",
+                "probability": 1
+              },
+              {
+                "start": 5.489,
+                "end": 5.65,
+                "text": "so",
+                "probability": 1
+              },
+              {
+                "start": 5.65,
+                "end": 5.849,
+                "text": "we",
+                "probability": 1
+              },
+              {
+                "start": 5.849,
+                "end": 6.13,
+                "text": "waited",
+                "probability": 1
+              },
+              {
+                "start": 6.13,
+                "end": 6.289,
+                "text": "a",
+                "probability": 1
+              },
+              {
+                "start": 6.289,
+                "end": 6.57,
+                "text": "few",
+                "probability": 1
+              },
+              {
+                "start": 6.57,
+                "end": 7.119,
+                "text": "minutes.",
+                "probability": 1
+              },
+              {
+                "start": 7.48,
+                "end": 7.57,
+                "text": "Me",
+                "probability": 0.996
+              },
+              {
+                "start": 7.57,
+                "end": 7.809,
+                "text": "and",
+                "probability": 0.999
+              },
+              {
+                "start": 7.809,
+                "end": 8.05,
+                "text": "one",
+                "probability": 0.997
+              },
+              {
+                "start": 8.05,
+                "end": 8.439,
+                "text": "helper",
+                "probability": 0.999
+              },
+              {
+                "start": 8.439,
+                "end": 8.949,
+                "text": "unloaded",
+                "probability": 1
+              },
+              {
+                "start": 8.949,
+                "end": 9.329,
+                "text": "4",
+                "probability": 0.993
+              },
+              {
+                "start": 9.329,
+                "end": 9.84,
+                "text": "pallets.",
+                "probability": 0.992
+              },
+              {
+                "start": 10.01,
+                "end": 10.229,
+                "text": "Then",
+                "probability": 0.704
+              },
+              {
+                "start": 10.229,
+                "end": 10.329,
+                "text": "we",
+                "probability": 1
+              },
+              {
+                "start": 10.329,
+                "end": 10.77,
+                "text": "leapt",
+                "probability": 0.768
+              },
+              {
+                "start": 10.77,
+                "end": 10.93,
+                "text": "through",
+                "probability": 1
+              },
+              {
+                "start": 10.93,
+                "end": 11.069,
+                "text": "the",
+                "probability": 0.999
+              },
+              {
+                "start": 11.069,
+                "end": 11.359,
+                "text": "east",
+                "probability": 0.999
+              },
+              {
+                "start": 11.359,
+                "end": 11.829,
+                "text": "gate.",
+                "probability": 1
+              }
+            ]
+          }
+        ],
+        "processing": {
+          "engine": "amazon-transcribe",
+          "model": "standard",
+          "language": "en-US",
+          "region": "us-east-1",
+          "speakerMethod": "anonymous-speaker-labels",
+          "duration": 12.209,
+          "processedAt": "2026-12-02T22:28:01.825Z",
+          "inputSha256": "e5e9df4ac0c98858a2b5bdf304ac8d9aea16a5dcebe745db5dfd02828db82592",
+          "jobId": "trustory-3b0e58a9-ccac-42af-9733-0f0e0ee2d59c"
+        }
+      },
+      {
+        "id": "E06",
+        "label": "Investigator follow-up note",
+        "speaker": "Unattributed; verify against source",
+        "type": "Typed note (TXT)",
+        "sourceId": "E06",
+        "segments": [
+          {
+            "start": 0,
+            "cue": "Section 1",
+            "text": "Investigator follow-up note (synthetic)",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Section 2",
+            "text": "Phone call with the site manager on December 1. The manager states that the north gate is normally locked after 7:30 p.m. and that visiting drivers must call the dock to have it opened.",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Section 3",
+            "text": "The manager did not witness the delivery and has not reviewed the camera system.",
+            "claims": []
+          }
+        ]
+      },
+      {
+        "id": "E07",
+        "label": "Shift supervisor statement",
+        "speaker": "Unattributed; verify against source",
+        "type": "Word document (DOCX)",
+        "sourceId": "E07",
+        "segments": [
+          {
+            "start": 0,
+            "cue": "Paragraph group 1",
+            "text": "Written statement of the shift supervisor (synthetic)",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Paragraph group 2",
+            "text": "I reviewed the electronic gate log the next morning. The log shows the north gate arm raised at 7:52 p.m. and lowered at 8:31 p.m.",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Paragraph group 3",
+            "text": "I did not see the truck myself. The dock team told me it was grey with a blue logo on the door.",
+            "claims": []
+          }
+        ]
+      },
+      {
+        "id": "E08",
+        "label": "Delivery receipt",
+        "speaker": "Unattributed; verify against source",
+        "type": "PDF with selectable text",
+        "sourceId": "E08",
+        "segments": [
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "COASTAL SUPPLY CO. (fictional)\nDELIVERY RECEIPT No. 40817",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Site: North entrance warehouse (synthetic)\nItems delivered: 4 pallets, shrink wrapped\nReceived by: dock attendant\nTime signed: 8:22 p.m.",
+            "claims": []
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "This receipt is a fictional document created for a software demonstration.",
+            "claims": []
+          }
+        ]
+      },
+      {
+        "id": "E09",
+        "label": "Handwritten gate note",
+        "speaker": "Unattributed; verify against source",
+        "type": "Photographed note (PNG)",
+        "sourceId": "E09",
+        "segments": [
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "North gate - Tues",
+            "claims": [],
+            "confidence": 0.9486841583251953,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "7:52 arm up",
+            "claims": [],
+            "confidence": 0.9969440460205078,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "truck white? grey?",
+            "claims": [],
+            "confidence": 0.8858684539794922,
+            "needsReview": true
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "8:31 arm down",
+            "claims": [],
+            "confidence": 0.9990699005126953,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "- -R.T.",
+            "claims": [],
+            "confidence": 0.8101223754882813,
+            "needsReview": true
+          }
+        ]
+      },
+      {
+        "id": "E10",
+        "label": "Visitor sign-in sheet",
+        "speaker": "Unattributed; verify against source",
+        "type": "Scanned PDF (image only)",
+        "sourceId": "E10",
+        "segments": [
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "VISITOR SIGN-IN SHEET",
+            "claims": [],
+            "confidence": 0.9996014404296875,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "NORTH ENTRANCE",
+            "claims": [],
+            "confidence": 1,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "(SYNTHETIC)",
+            "claims": [],
+            "confidence": 0.9980069732666016,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Company",
+            "claims": [],
+            "confidence": 0.997608413696289,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Persons",
+            "claims": [],
+            "confidence": 0.9996014404296875,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Time in",
+            "claims": [],
+            "confidence": 1,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Time out",
+            "claims": [],
+            "confidence": 0.9998007202148438,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Exit",
+            "claims": [],
+            "confidence": 0.9996014404296875,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Coastal Supply",
+            "claims": [],
+            "confidence": 0.9938217163085937,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "2",
+            "claims": [],
+            "confidence": 0.9993083953857422,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "7:50 pm",
+            "claims": [],
+            "confidence": 0.9968112182617187,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "8:40 pm",
+            "claims": [],
+            "confidence": 0.9844547271728515,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "East",
+            "claims": [],
+            "confidence": 0.9992028045654296,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Harbor Linen",
+            "claims": [],
+            "confidence": 0.999402084350586,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "1",
+            "claims": [],
+            "confidence": 0.9979173278808594,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "6:05 pm",
+            "claims": [],
+            "confidence": 0.9898358154296875,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "6:20 pm",
+            "claims": [],
+            "confidence": 0.9945701599121094,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "North",
+            "claims": [],
+            "confidence": 0.9996014404296875,
+            "needsReview": false
+          },
+          {
+            "start": 0,
+            "cue": "Page 1",
+            "text": "Sheet scanned for demonstration. No real visitors.",
+            "claims": [],
+            "confidence": 0.9914586639404297,
+            "needsReview": false
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "collection": "Synthetic showcase only",
+      "notice": "Fictional evidence written by the TruStory team for a software demonstration. No real people, agencies or incidents.",
+      "awsComparison": {
+        "engine": "amazon-bedrock",
+        "model": "us.amazon.nova-lite-v1:0",
+        "findings": [
+          {
+            "id": "aws-0",
+            "relation": "conflict",
+            "reason": "The gate was described as open in one statement and closed in another.",
+            "refs": [
+              {
+                "statementId": "E01",
+                "segmentIndex": 0,
+                "quote": "The delivery truck stopped at the gate. The gate was open."
+              },
+              {
+                "statementId": "E02",
+                "segmentIndex": 0,
+                "quote": "The delivery truck stopped at the gate. The gate was closed."
+              }
+            ]
+          },
+          {
+            "id": "aws-1",
+            "relation": "conflict",
+            "reason": "The gate arm was described as up in one statement and closed in another.",
+            "refs": [
+              {
+                "statementId": "E03",
+                "segmentIndex": 0,
+                "quote": "White box truck at the north gate. Gate arm is up. I am waving them through."
+              },
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The north gate was closed when they got here, so the driver called me to open it."
+              }
+            ]
+          },
+          {
+            "id": "aws-2",
+            "relation": "conflict",
+            "reason": "The gate was described as shut in one statement and open in another.",
+            "refs": [
+              {
+                "statementId": "E05",
+                "segmentIndex": 0,
+                "quote": "The gate was shut, so we waited a few minutes."
+              },
+              {
+                "statementId": "E03",
+                "segmentIndex": 0,
+                "quote": "White box truck at the north gate. Gate arm is up. I am waving them through."
+              }
+            ]
+          },
+          {
+            "id": "aws-3",
+            "relation": "conflict",
+            "reason": "The gate arm was raised at 7:52 p.m. and lowered at 8:31 p.m. according to the electronic gate log, but the truck was described as arriving around 8:10 p.m.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E07",
+                "segmentIndex": 1,
+                "quote": "The log shows the north gate arm raised at 7:52 p.m. and lowered at 8:31 p.m."
+              }
+            ]
+          },
+          {
+            "id": "aws-4",
+            "relation": "conflict",
+            "reason": "The truck was described as white in one statement and grey in another.",
+            "refs": [
+              {
+                "statementId": "E03",
+                "segmentIndex": 0,
+                "quote": "White box truck at the north gate."
+              },
+              {
+                "statementId": "E09",
+                "segmentIndex": 2,
+                "quote": "truck white? grey?"
+              }
+            ]
+          },
+          {
+            "id": "aws-5",
+            "relation": "conflict",
+            "reason": "The truck was described as grey with a blue logo in one statement and white in another.",
+            "refs": [
+              {
+                "statementId": "E07",
+                "segmentIndex": 2,
+                "quote": "The dock team told me it was grey with a blue logo on the door."
+              },
+              {
+                "statementId": "E03",
+                "segmentIndex": 0,
+                "quote": "White box truck at the north gate."
+              }
+            ]
+          },
+          {
+            "id": "aws-6",
+            "relation": "conflict",
+            "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the gate arm was raised at 7:52 p.m. in another.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E07",
+                "segmentIndex": 1,
+                "quote": "The log shows the north gate arm raised at 7:52 p.m."
+              }
+            ]
+          },
+          {
+            "id": "aws-8",
+            "relation": "conflict",
+            "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the delivery receipt was signed at 8:22 p.m. in another.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E08",
+                "segmentIndex": 1,
+                "quote": "Time signed: 8:22 p.m."
+              }
+            ]
+          },
+          {
+            "id": "aws-9",
+            "relation": "conflict",
+            "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the gate arm was raised at 7:52 p.m. in another.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E09",
+                "segmentIndex": 1,
+                "quote": "7:52 arm up"
+              }
+            ]
+          },
+          {
+            "id": "aws-10",
+            "relation": "conflict",
+            "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the gate arm was lowered at 8:31 p.m. in another.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E09",
+                "segmentIndex": 3,
+                "quote": "8:31 arm down"
+              }
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "index": 7,
+            "relation": "conflict",
+            "reason": "The truck was described as arriving around 8:10 p.m. in one statement and the gate arm was lowered at 8:31 p.m. in another.",
+            "problem": "Quoted text is absent from the referenced source.",
+            "refs": [
+              {
+                "statementId": "E04",
+                "segmentIndex": 0,
+                "quote": "The coastal supply truck arrived around 8:10."
+              },
+              {
+                "statementId": "E07",
+                "segmentIndex": 1,
+                "quote": "The log shows the north gate arm lowered at 8:31 p.m."
+              }
+            ]
+          }
+        ],
+        "duplicatesRemoved": 19,
+        "returned": 30,
+        "usage": {
+          "inputTokens": 1027,
+          "outputTokens": 3741,
+          "totalTokens": 4768
+        },
+        "processedAt": "2026-12-02T22:29:30.172Z"
+      }
+    }
+  }
+}

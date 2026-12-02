@@ -12,7 +12,7 @@ Requires Node.js 20+. The browser app has no runtime npm dependencies.
 npm start
 ```
 
-Open <http://127.0.0.1:4174>. The presentation is at `/presentation.html`. To run the recording-backed case, follow the [showcase runbook](docs/SHOWCASE-RUNBOOK.md).
+Open <http://127.0.0.1:4174>. The scroll-directed showcase film is at `/experience` (see [presenter guide](docs/EXPERIENCE.md)); the older slide deck remains at `/presentation.html`. To run the recording-backed case, follow the [showcase runbook](docs/SHOWCASE-RUNBOOK.md).
 
 ## How it works
 

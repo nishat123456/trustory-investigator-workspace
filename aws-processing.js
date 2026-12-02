@@ -60,14 +60,17 @@ function transcriptSegments(result) {
   for (const item of items) {
     const word = item.alternatives?.[0]?.content;
     if (!word) continue;
-    if (item.type === 'punctuation') { if (current) current.text += word; continue; }
+    if (item.type === 'punctuation') { if (current) { current.text += word; if (current.words.length) current.words.at(-1).text += word; } continue; }
     const start = Number(item.start_time), end = Number(item.end_time);
     const speaker = item.speaker_label || speakers.get(item.start_time) || 'Speaker unassigned';
     if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
     if (!current || current.speaker !== speaker || end - current.start > 20) {
-      current = {start, end, speaker, cue: `${Core.formatTime(start)} · ${speaker}`, text: '', claims: []}; segments.push(current);
+      current = {start, end, speaker, cue: `${Core.formatTime(start)} · ${speaker}`, text: '', claims: [], words: []}; segments.push(current);
     }
     current.text += `${current.text ? ' ' : ''}${word}`; current.end = end;
+    // Amazon Transcribe reports a per-word recognition confidence (0-1). It describes the transcription, not the truth of the statement.
+    const confidence = Number(item.alternatives?.[0]?.confidence);
+    if (Number.isFinite(confidence) && current.words.length < 1000) current.words.push({start, end, text: word, probability: confidence});
   }
   if (!segments.length) throw new ProcessingError('Amazon Transcribe returned no speech. Check the recording audio track.');
   if (segments.length > 200) throw new ProcessingError('Transcript exceeds 200 segments. Split the recording into shorter sources.');
@@ -172,19 +175,39 @@ async function extractInput(input, directory, id) {
   } else throw new ProcessingError('Unsupported file. Use audio/video, TXT, DOCX, PDF, PNG, JPEG or TIFF.');
   return {...result, name: input.name, sha256};
 }
-function verifiedFindings(value, item) {
+// With a `rejected` array, a finding whose citation fails verification is excluded and recorded there
+// instead of discarding the whole response. Unverified quotations are never returned as findings.
+function verifiedFindings(value, item, rejected = null) {
   if (!value || !Array.isArray(value.findings) || value.findings.length > 100) throw new ProcessingError('Bedrock returned an invalid comparison response.', 502);
-  return value.findings.map((finding, i) => {
-    if (!['conflict', 'agreement'].includes(finding.relation) || typeof finding.reason !== 'string' || !finding.reason.trim() || finding.reason.length > 4000 || !Array.isArray(finding.refs) || finding.refs.length !== 2) throw new ProcessingError('Bedrock returned an invalid finding.', 502);
+  const accepted = [], seen = new Set();
+  value.findings.forEach((finding, i) => {
+    try {
+      const verified = verifiedFinding(finding, i, item);
+      // Models sometimes repeat a finding. Identical relation + citation pairs are kept once.
+      const key = JSON.stringify([verified.relation, verified.refs.map(r => [r.statementId, r.segmentIndex, r.quote]).sort()]);
+      if (seen.has(key)) { if (rejected) rejected.duplicates = (rejected.duplicates || 0) + 1; return; }
+      seen.add(key); accepted.push(verified);
+    }
+    catch (error) {
+      if (!rejected || !(error instanceof ProcessingError) || error.status !== 422) throw error;
+      rejected.push({index: i, relation: String(finding?.relation).slice(0, 20), reason: String(finding?.reason).slice(0, 600), problem: error.message,
+        refs: (Array.isArray(finding?.refs) ? finding.refs.slice(0, 4) : []).map(ref => ({statementId: String(ref?.statementId).slice(0, 80), segmentIndex: Number.isInteger(ref?.segmentIndex) ? ref.segmentIndex : null, quote: String(ref?.quote ?? '').slice(0, 600)}))});
+    }
+  });
+  return accepted;
+}
+function verifiedFinding(finding, i, item) {
+  {
+    if (!finding || typeof finding !== 'object' || !['conflict', 'agreement'].includes(finding.relation) || typeof finding.reason !== 'string' || !finding.reason.trim() || finding.reason.length > 4000 || !Array.isArray(finding.refs) || finding.refs.length !== 2) throw new ProcessingError('Finding must have a relation, a reason and exactly two cited excerpts.', 422);
     const refs = finding.refs.map(ref => {
       const statement = item.statements.find(s => s.id === ref.statementId);
       const segment = statement?.segments[ref.segmentIndex];
-      if (!segment || !Number.isInteger(ref.segmentIndex) || typeof ref.quote !== 'string' || !ref.quote.trim() || !segment.text.includes(ref.quote)) throw new ProcessingError('Bedrock quoted text that is absent from the referenced source. Comparison rejected.', 502);
+      if (!segment || !Number.isInteger(ref.segmentIndex) || typeof ref.quote !== 'string' || !ref.quote.trim() || !segment.text.includes(ref.quote)) throw new ProcessingError('Quoted text is absent from the referenced source.', 422);
       return {statementId: statement.id, segmentIndex: ref.segmentIndex, quote: ref.quote};
     });
-    if (refs[0].statementId === refs[1].statementId) throw new ProcessingError('Comparison must cite two different statements.', 502);
+    if (refs[0].statementId === refs[1].statementId) throw new ProcessingError('Comparison must cite two different statements.', 422);
     return {id: `aws-${i}`, relation: finding.relation, reason: finding.reason, refs};
-  });
+  }
 }
 async function compare(input, directory) {
   const item = Core.validateCase(input);
@@ -205,7 +228,9 @@ async function compare(input, directory) {
   let parsed;
   try { parsed = JSON.parse(text.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '')); }
   catch { throw new ProcessingError('Bedrock did not return valid comparison JSON.', 502); }
-  return {engine: 'amazon-bedrock', model: configuration().model, findings: verifiedFindings(parsed, item), usage: response.usage, processedAt: new Date().toISOString()};
+  const rejected = [];
+  const findings = verifiedFindings(parsed, item, rejected);
+  return {engine: 'amazon-bedrock', model: configuration().model, findings, rejected: [...rejected], duplicatesRemoved: rejected.duplicates || 0, returned: parsed.findings.length, usage: response.usage, processedAt: new Date().toISOString()};
 }
 function createProcessor(options = {}) {
   const jobs = new Map();
@@ -244,4 +269,4 @@ function createProcessor(options = {}) {
     }
   };
 }
-module.exports = {createProcessor, ProcessingError, transcriptSegments, ocrSegments, textSegments, verifiedFindings, configuration};
+module.exports = {createProcessor, ProcessingError, transcriptSegments, ocrSegments, textSegments, verifiedFindings, configuration, extractInput, compare};

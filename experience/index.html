@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-mode="replay">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="TruStory. A scroll-directed presentation of source-linked statement review, built for the Mississippi AI Innovation Hub showcase.">
+  <title>TruStory · Experience</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="/experience/experience.css">
+  <script defer src="/vendor/gsap/gsap.min.js"></script>
+  <script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="/vendor/gsap/Flip.min.js"></script>
+  <script defer src="/vendor/gsap/SplitText.min.js"></script>
+  <script defer src="/vendor/gsap/DrawSVGPlugin.min.js"></script>
+  <script defer src="/vendor/lenis/lenis.min.js"></script>
+  <script defer src="/core.js"></script>
+  <script type="module" src="/experience/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#s01">Skip to the presentation</a>
+
+  <div class="preload" id="preload" role="status" aria-live="polite">
+    <p class="preload-word">TruStory</p>
+    <p class="preload-state" id="preloadState">Loading evidence and fonts</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="blackout" id="blackout" aria-hidden="true"></div>
+
+  <main id="film">
+
+    <!-- 01 OPENING -->
+    <section class="scene s01" id="s01" data-scene="01" data-title="Opening" data-target="30" aria-labelledby="s01-title">
+      <div class="pin">
+        <figure class="s01-note" aria-hidden="true">
+          <img src="/assets/demo/previews/E09.webp" alt="" width="1400" height="1000" decoding="async">
+        </figure>
+        <div class="s01-lamp" aria-hidden="true"></div>
+        <h1 class="s01-title" id="s01-title"><span class="s01-word">TruStory</span></h1>
+        <p class="s01-line">A source-linked workspace for comparing statements without turning a difference into a verdict.</p>
+        <p class="s01-credit"><span>Mississippi AI Innovation Hub</span><span>Mississippi DPS / MBI</span><span>December 4, 2026</span></p>
+      </div>
+    </section>
+
+    <!-- 02 THE INVESTIGATIVE PROBLEM -->
+    <section class="scene s02" id="s02" data-scene="02" data-title="Ten sources" data-target="60" aria-labelledby="s02-title">
+      <div class="pin">
+        <h2 class="s02-title" id="s02-title">One evening.<br>Ten sources.<br><em>None of them complete.</em></h2>
+        <div class="s02-table" id="s02-table" aria-label="Ten synthetic evidence items"></div>
+        <p class="s02-formats mono" id="s02-formats"></p>
+      </div>
+    </section>
+
+    <!-- 03 THE MANUAL WORKLOAD -->
+    <section class="scene s03 paper" id="s03" data-scene="03" data-title="Manual workload" data-target="60" aria-labelledby="s03-title">
+      <div class="pin">
+        <h2 class="sr-only" id="s03-title">The manual workload</h2>
+        <ol class="s03-verbs">
+          <li>Collect</li><li>Listen</li><li>Transcribe</li><li>Review</li><li>Compare</li><li>Verify</li><li>Report</li>
+        </ol>
+        <div class="s03-figures">
+          <figure class="figure" data-cite="rev"><span class="figure-value">$1.99</span><figcaption>per audio minute for outsourced human transcription<button class="cite" type="button" data-cite="rev">Rev, list price</button></figcaption></figure>
+          <figure class="figure" data-cite="wageMS"><span class="figure-value">$34.15</span><figcaption>mean hourly wage, detectives and criminal investigators, Mississippi<button class="cite" type="button" data-cite="wageMS">BLS OEWS, May 2025</button></figcaption></figure>
+          <p class="s03-close">Transcription can be bought. Comparing ten accounts, and recording why a difference matters, is still an investigator's time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PRODUCT REVEAL -->
+    <section class="scene s04" id="s04" data-scene="04" data-title="Reveal" data-target="30" aria-labelledby="s04-title">
+      <div class="pin">
+        <h2 class="s04-title" id="s04-title">Keep every statement<br>attached to its source.</h2>
+        <div class="s04-frame" id="s04-frame">
+          <div class="s04-chrome"><span>TruStory</span><span>Casework · North entrance delivery</span></div>
+          <div class="s04-wave" id="s04-wave"></div>
+          <p class="s04-quote" id="s04-quote"></p>
+          <p class="s04-meta mono" id="s04-meta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 INGESTION -->
+    <section class="scene s05" id="s05" data-scene="05" data-title="Ingestion" data-target="90" aria-labelledby="s05-title">
+      <div class="pin">
+        <div class="s05-copy">
+          <h2 id="s05-title">Register first.<br>Interpret later.</h2>
+          <p>Each file is hashed when it arrives and routed by format. Nothing is compared until its text can be traced back to the original bytes.</p>
+          <div class="s05-live" data-live-only>
+            <button class="act" type="button" id="liveExtract">Process E06 and E09 live</button>
+            <p class="mono s05-live-state" id="liveState" aria-live="polite"></p>
+          </div>
+        </div>
+        <table class="register" id="register">
+          <caption class="sr-only">Evidence register for the synthetic case</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Source</th><th scope="col">Format</th><th scope="col">Route</th><th scope="col">SHA-256</th><th scope="col">Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="provenance mono" data-provenance></p>
+      </div>
+    </section>
+
+    <!-- 06 AWS EXTRACTION -->
+    <section class="scene s06" id="s06" data-scene="06" data-title="Extraction" data-target="90" aria-labelledby="s06-title">
+      <div class="pin">
+        <h2 class="s06-title" id="s06-title">Sound becomes<br>a citable record.</h2>
+        <div class="s06-source">
+          <p class="mono s06-label">E04 · Loading dock call to dispatch · MP3</p>
+          <div class="s06-wave" id="s06-wave"><div class="s06-head" id="s06-head"></div></div>
+          <button class="act quiet" type="button" id="s06-play" aria-pressed="false">Play the recording</button>
+        </div>
+        <div class="s06-record">
+          <p class="mono s06-label">Amazon Transcribe → segment</p>
+          <p class="s06-words" id="s06-words"></p>
+          <dl class="s06-fields mono" id="s06-fields"></dl>
+        </div>
+        <div class="s06-doc">
+          <img src="/assets/demo/previews/E09.webp" alt="Photographed handwritten gate note, synthetic evidence E09" width="1400" height="1000" loading="lazy">
+          <ol class="s06-lines mono" id="s06-lines" aria-label="Amazon Textract lines with confidence"></ol>
+        </div>
+        <p class="s06-services mono">S3 (private, encrypted, 1-day expiry) · Amazon Transcribe · Amazon Textract · local DOCX / PDF text · Amazon Bedrock</p>
+      </div>
+    </section>
+
+    <!-- 07 CONFIDENCE -->
+    <section class="scene s07" id="s07" data-scene="07" data-title="Confidence" data-target="90" aria-labelledby="s07-title">
+      <div class="pin">
+        <h2 class="sr-only" id="s07-title">Recognition confidence</h2>
+        <p class="s07-source mono" id="s07-source"></p>
+        <p class="s07-text" id="s07-text"></p>
+        <div class="s07-control">
+          <label for="s07-threshold">Review words below <output id="s07-out">90%</output></label>
+          <input type="range" id="s07-threshold" min="0.5" max="0.99" step="0.01" value="0.9">
+        </div>
+        <p class="s07-caveat">The score says how sure the transcriber was of a word. “White” scored low. Whether the truck was white is a different question, and the score cannot answer it.</p>
+        <p class="s07-leapt" id="s07-leapt"></p>
+      </div>
+    </section>
+
+    <!-- 08 CROSS-SOURCE -->
+    <section class="scene s08" id="s08" data-scene="08" data-title="Cross-source" data-target="120" aria-labelledby="s08-title">
+      <div class="pin">
+        <h2 class="s08-title" id="s08-title">Where the accounts<br>pull apart.</h2>
+        <div class="s08-funnel mono" id="s08-funnel" aria-label="How the comparison candidates were derived"></div>
+        <div class="s08-stage" id="s08-stage">
+          <svg class="s08-arcs" id="s08-arcs" aria-hidden="true"></svg>
+          <div class="s08-axis" id="s08-axis"></div>
+        </div>
+        <div class="s08-focus" id="s08-focus" aria-live="polite"></div>
+        <p class="s08-caveat">Candidates, not conclusions. Several pairs here are compatible on inspection. A difference is a lead for review, never proof of deception.</p>
+        <p class="provenance mono" data-provenance></p>
+      </div>
+    </section>
+
+    <!-- 09 HUMAN OVERSIGHT -->
+    <section class="scene s09" id="s09" data-scene="09" data-title="Human review" data-target="120" data-demo aria-labelledby="s09-title">
+      <div class="pin">
+        <h2 class="s09-title" id="s09-title">The decision<br>stays with a person.</h2>
+        <div class="s09-frame" id="s09-frame">
+          <iframe id="appFrame" title="TruStory workspace, isolated demonstration case" loading="lazy" tabindex="-1"></iframe>
+          <div class="s09-cover" id="s09-cover">
+            <button class="act" type="button" id="enterDemo">Work in the software <kbd>D</kbd></button>
+          </div>
+        </div>
+        <ol class="s09-steps mono">
+          <li>Open the original recording</li><li>Mark the difference</li><li>Write the rationale</li><li>Read the audit history</li><li>Export the report</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 10 ECONOMICS -->
+    <section class="scene s10" id="s10" data-scene="10" data-title="Economics" data-target="120" aria-labelledby="s10-title">
+      <div class="pin">
+        <h2 class="s10-title" id="s10-title">What one case costs to process</h2>
+        <form class="s10-inputs" id="costForm" aria-label="Cost model assumptions">
+          <label>Recordings per case<input type="number" name="recordings" min="1" max="50" value="3"></label>
+          <label>Minutes per recording<input type="number" name="minutes" min="1" max="600" value="25"></label>
+          <label>Scanned pages per case<input type="number" name="pages" min="0" max="2000" value="10"></label>
+          <label>Cases per month<input type="number" name="cases" min="1" max="2000" value="20"></label>
+          <label>Machine transcription rate
+            <select name="rate"><option value="transcribe">$0.006/min · Transcribe batch (what we use)</option><option value="transcribeSync">$0.007/min · Transcribe sync benchmark</option></select></label>
+          <label>Staff hours per recorded hour (manual)<input type="number" name="staffRatio" min="0" max="20" step="0.5" value="5"></label>
+          <label>Transcription staff wage
+            <select name="staffWage"><option value="wageSteno">$37.86/h · BLS court reporters</option><option value="wageMoorhead">$25/h · team source, unverified</option></select></label>
+          <label>Reviewer wage
+            <select name="wage"><option value="wageUSmedian">$45.09/h · BLS detective median</option><option value="wageMS">$34.15/h · Mississippi mean</option><option value="wageUS">$47.80/h · U.S. mean</option></select></label>
+          <label>Reviewer minutes per audio minute<input type="number" name="review" min="0" max="10" step="0.25" value="1.5"></label>
+          <label>Comparison model
+            <select name="model"><option value="novaLite">Amazon Nova Lite</option><option value="haiku45">Claude Haiku 4.5</option></select></label>
+        </form>
+        <div class="s10-chart" id="costChart" role="img" aria-label="Cost per case by approach"></div>
+        <div class="s10-totals" id="costTotals"></div>
+        <details class="s10-formula">
+          <summary>Formulas and sources</summary>
+          <div id="costFormula" class="mono"></div>
+        </details>
+        <p class="s10-observed mono" id="costObserved"></p>
+      </div>
+    </section>
+
+    <!-- 11 PRIVACY AND DEPLOYMENT -->
+    <section class="scene s11" id="s11" data-scene="11" data-title="Privacy" data-target="60" aria-labelledby="s11-title">
+      <div class="pin">
+        <h2 class="s11-title" id="s11-title">Evidence travels<br>a short, known path.</h2>
+        <svg class="s11-map" id="s11-map" viewBox="0 0 1200 520" role="img" aria-labelledby="s11-desc">
+          <desc id="s11-desc">Implemented data path: browser on the presenter's machine, local Node server bound to 127.0.0.1, AWS CLI single sign-on profile, private S3 bucket, then Transcribe, Textract and Bedrock in us-east-1.</desc>
+        </svg>
+        <div class="s11-columns">
+          <div><h3>Implemented</h3><ul id="s11-now"></ul></div>
+          <div><h3>Proposed, not built</h3><ul id="s11-next"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 CLOSING -->
+    <section class="scene s12" id="s12" data-scene="12" data-title="Close" data-target="30" aria-labelledby="s12-title">
+      <div class="pin">
+        <figure class="s12-note" aria-hidden="true"><img src="/assets/demo/previews/E09.webp" alt="" width="1400" height="1000" loading="lazy"></figure>
+        <h2 class="s12-line" id="s12-title">Evidence,<br><em>not verdicts.</em></h2>
+        <p class="s12-sub">Find the difference. Keep the source. Leave the judgment to people.</p>
+        <p class="s12-sign"><span class="s12-word">TruStory</span><span>WeThree · M M Nishat, Dikshant Aryal, Sujjal Chapagain · The University of Southern Mississippi</span></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Presenter layer: hidden unless activated -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <p class="mode-tag mono" id="modeTag" aria-live="polite"></p>
+
+  <aside class="hud" id="hud" hidden aria-label="Presenter controls">
+    <div class="hud-row">
+      <span class="mono" id="hudScene"></span>
+      <span class="mono" id="hudClock">00:00 · 15:00 left</span>
+      <span class="mono" id="hudTarget"></span>
+    </div>
+    <nav class="hud-chapters" id="hudChapters" aria-label="Chapters"></nav>
+    <div class="hud-row hud-actions">
+      <button type="button" data-action="timer">Start timer</button>
+      <button type="button" data-action="pause">Pause scroll</button>
+      <button type="button" data-action="replay">Replay scene</button>
+      <button type="button" data-action="skip">Skip scene</button>
+      <button type="button" data-action="demo">Demonstration</button>
+      <button type="button" data-action="fullscreen">Fullscreen</button>
+      <button type="button" data-action="mute" aria-pressed="true">Sound off</button>
+      <button type="button" data-action="notes">Notes</button>
+      <button type="button" data-action="citations">Sources</button>
+      <label class="hud-mode">Mode
+        <select id="modeSelect"><option value="replay">Replay</option><option value="offline">Offline</option><option value="live">Live</option></select></label>
+      <button type="button" data-action="reset">Reset demo</button>
+      <button type="button" data-action="recover">Recover</button>
+    </div>
+    <p class="hud-keys mono">↓↑ stage · Space scene · 1–9 0 chapter · D demo · F full · R replay · M sound · N notes · H hide · E recover</p>
+  </aside>
+
+  <dialog class="sheet" id="notesSheet" aria-labelledby="notesTitle">
+    <h2 id="notesTitle">Presenter notes</h2>
+    <div id="notesBody"></div>
+    <button type="button" class="act quiet" data-close>Close</button>
+  </dialog>
+
+  <dialog class="sheet" id="citeSheet" aria-labelledby="citeTitle">
+    <h2 id="citeTitle">Sources</h2>
+    <div id="citeBody"></div>
+    <button type="button" class="act quiet" data-close>Close</button>
+  </dialog>
+
+  <div class="demo-bar" id="demoBar" hidden>
+    <span class="mono">Interactive · isolated demo case · narrative paused</span>
+    <button type="button" class="act" id="exitDemo">Return to the presentation <kbd>Esc</kbd></button>
+  </div>
+</body>
+</html>

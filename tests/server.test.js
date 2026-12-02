@@ -16,7 +16,7 @@ after(async () => {if (server) await new Promise(resolve => server.close(resolve
 test('serves only the public website allowlist with security headers', async () => {
   const response = await fetch(base);
   assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+  assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'self'(;|$)/);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
   assert.match(await response.text(), /TruStory/);
   for (const file of ['/README.md', '/models/tiny.en.pt', '/tests/core.test.js', '/.env']) assert.equal((await fetch(base + file)).status, 404);

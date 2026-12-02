@@ -38,3 +38,10 @@ AWS references:
 - https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html
 - https://docs.aws.amazon.com/textract/latest/dg/API_DetectDocumentText.html
 - https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+
+## December 2 update: Bedrock comparison runs
+
+After the Nova Lite Storefront request, a Bedrock Converse call succeeded. `pipeline/capture-replay.cjs` processed a ten-item synthetic case: five Transcribe jobs, two Textract documents and three local extractions, then one Nova Lite comparison (1,027 input and 3,741 output tokens). The comparison returned 30 pairs. 19 duplicates collapsed, 1 was rejected because its quotation was not in the cited segment, and 10 remained as verified candidates. Verification is now applied per finding: an unverifiable citation is excluded and listed under `rejected` instead of discarding the whole response. Transcribe word confidence is kept on each word (`words[].probability`). A capture with `us.anthropic.claude-haiku-4-5-20251001-v1:0` was denied by the account policy.
+
+Current list price for Transcribe batch in us-east-1 is $0.0001 per second ($0.006 per minute, AWS Price List API, publication 2026-11-21), not the $0.024 per minute used in earlier cost notes.
+

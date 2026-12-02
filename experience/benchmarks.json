@@ -1,0 +1,209 @@
+{
+  "retrieved": "2026-12-02",
+  "note": "Prices were read from machine-readable sources where possible. Re-check before quoting outside the showcase.",
+  "items": {
+    "transcribe": {
+      "label": "Amazon Transcribe, batch, standard",
+      "value": 0.006,
+      "unit": "USD per audio minute",
+      "original": "$0.0001 per second (usage type USE1-TranscribeAudio), US East (N. Virginia)",
+      "organization": "Amazon Web Services",
+      "title": "AWS Price List API, offer 'transcribe', us-east-1, publication 2026-11-21",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/region_index.json",
+      "secondary": "https://aws.amazon.com/transcribe/pricing/",
+      "method": "Read the published on-demand price dimension for TranscribeAudio in us-east-1 and multiplied by 60.",
+      "limitations": "List price only. Excludes free tier, enterprise discounts, add-ons (PII redaction, custom language models) and taxes. The team's earlier deck used $0.024 per minute, which no longer matches the published rate."
+    },
+    "textract": {
+      "label": "Amazon Textract, DetectDocumentText",
+      "value": 0.0015,
+      "unit": "USD per page",
+      "original": "$1.50 per 1,000 pages for the first 1M pages per month (sync and async), us-east-1",
+      "organization": "Amazon Web Services",
+      "title": "AWS Price List API, offer 'AmazonTextract', us-east-1, publication 2026-11-18",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/current/region_index.json",
+      "secondary": "https://aws.amazon.com/textract/pricing/",
+      "method": "Published tier price for usage types USE1-SyncTextPagesProcessed and USE1-AsyncTextPagesProcessed.",
+      "limitations": "Applies only to scans and photographs. Selectable PDF, DOCX and TXT are extracted locally at no AWS charge in the current implementation."
+    },
+    "novaLite": {
+      "label": "Amazon Nova Lite on Amazon Bedrock (on-demand)",
+      "input": 6e-05,
+      "output": 0.00024,
+      "unit": "USD per 1,000 tokens",
+      "original": "$0.00006 per 1K input tokens, $0.00024 per 1K output tokens, us-east-1",
+      "organization": "Amazon Web Services",
+      "title": "AWS Price List API, offer 'AmazonBedrock', us-east-1, publication 2026-12-01",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/region_index.json",
+      "secondary": "https://aws.amazon.com/bedrock/pricing/",
+      "method": "Published usage types USE1-NovaLite-input-tokens and USE1-NovaLite-output-tokens.",
+      "limitations": "Token counts per case are modelled. The comparison quality of Nova Lite on this task has not been evaluated."
+    },
+    "haiku45": {
+      "label": "Claude Haiku 4.5 on Amazon Bedrock (regional on-demand)",
+      "input": 0.0011,
+      "output": 0.0055,
+      "unit": "USD per 1,000 tokens",
+      "original": "$1.10 per million input tokens, $5.50 per million response tokens (Regional), us-east-1",
+      "organization": "Amazon Web Services (AWS Marketplace listing)",
+      "title": "AWS Price List API, offer 'AmazonBedrockFoundationModels', us-east-1, version 20261201164130",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/region_index.json",
+      "secondary": "https://aws.amazon.com/bedrock/pricing/",
+      "method": "Published Marketplace dimensions USE1_InputTokenCount-Units and USE1_OutputTokenCount-Units.",
+      "limitations": "Shown as an alternative only. A December 2 capture with this model was denied by the Hub account policy for the inference profile used, so no TruStory output from it exists."
+    },
+    "s3": {
+      "label": "Amazon S3 Standard storage and requests",
+      "storage": 0.023,
+      "put": 5e-06,
+      "get": 4e-07,
+      "unit": "USD per GB-month; USD per request",
+      "original": "$0.023 per GB-month (first 50 TB); $0.005 per 1,000 PUT; $0.004 per 10,000 GET, us-east-1",
+      "organization": "Amazon Web Services",
+      "title": "AWS Price List API, offer 'AmazonS3', us-east-1, publication 2026-11-29",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/region_index.json",
+      "secondary": "https://aws.amazon.com/s3/pricing/",
+      "method": "Published usage types TimedStorage-ByteHrs, Requests-Tier1 and Requests-Tier2.",
+      "limitations": "Processing objects expire after one day by lifecycle rule, so storage is prorated. Long-term evidence retention is not modelled and would be an agency decision."
+    },
+    "rev": {
+      "label": "Rev human transcription",
+      "value": 1.99,
+      "unit": "USD per audio minute",
+      "original": "Human Transcription $1.99 /min, 99%+ accurate, delivered in 12 hours or less",
+      "organization": "Rev.com, Inc.",
+      "title": "Pricing page",
+      "url": "https://www.rev.com/pricing",
+      "method": "Published list price, read on the retrieval date. One commercial vendor, used as a reference point for outsourced human transcription.",
+      "limitations": "Single vendor list price. Agency contracts, legal-grade transcripts, rush delivery and security requirements can change the price. It does not include investigator review."
+    },
+    "wageMS": {
+      "label": "Detectives and criminal investigators, Mississippi",
+      "value": 34.15,
+      "unit": "USD per hour (mean hourly wage)",
+      "original": "Mean hourly wage $34.15, May 2025, series OEUS280000000000033302103",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "title": "Occupational Employment and Wage Statistics (OEWS), SOC 33-3021, May 2025",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUS280000000000033302103",
+      "secondary": "https://www.bls.gov/oes/",
+      "method": "BLS public API annual value for the state series.",
+      "limitations": "Wage only. Excludes benefits, overtime and overhead, so the fully loaded cost of investigator time is higher."
+    },
+    "wageUS": {
+      "label": "Detectives and criminal investigators, United States",
+      "value": 47.8,
+      "unit": "USD per hour (mean hourly wage)",
+      "original": "Mean hourly wage $47.80, May 2025, series OEUN000000000000033302103",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "title": "Occupational Employment and Wage Statistics (OEWS), SOC 33-3021, May 2025",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUN000000000000033302103",
+      "secondary": "https://www.bls.gov/oes/",
+      "method": "BLS public API annual value for the national series.",
+      "limitations": "Wage only. Excludes benefits and overhead."
+    },
+    "wageUSmedian": {
+      "label": "Detectives and criminal investigators, U.S. median",
+      "value": 45.09,
+      "unit": "USD per hour (median hourly wage)",
+      "original": "Median hourly wage $45.09; mean $47.80; May 2025",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "title": "Occupational Employment and Wages, May 2025, Table 1",
+      "url": "https://www.bls.gov/news.release/ocwage.t01.htm",
+      "method": "Row for SOC 33-3021, read on the retrieval date.",
+      "limitations": "Wage only; excludes benefits and overhead. Used by the team's deck for reviewer time."
+    },
+    "wageSteno": {
+      "label": "Court reporters and simultaneous captioners, U.S. mean",
+      "value": 37.86,
+      "unit": "USD per hour (mean hourly wage)",
+      "original": "Mean hourly wage $37.86, May 2025, series OEUN000000000000027309203",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "title": "Occupational Employment and Wage Statistics (OEWS), SOC 27-3092, May 2025",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUN000000000000027309203",
+      "secondary": "https://www.bls.gov/oes/",
+      "method": "BLS public API annual value. Used as a verified proxy for in-house transcription staff.",
+      "limitations": "National occupation proxy, not an agency pay scale. Excludes benefits and overhead."
+    },
+    "wageMoorhead": {
+      "label": "Police transcriptionist pay (team source, unverified)",
+      "value": 25,
+      "unit": "USD per hour",
+      "original": "About $25 per hour, as cited in the team brief",
+      "organization": "City of Moorhead, Minnesota (as cited by the team)",
+      "title": "Police transcriptionist pay schedule",
+      "url": "https://www.moorheadmn.gov/home/showdocument?id=9312",
+      "method": "Figure carried from the team brief.",
+      "limitations": "Not verified: the link returned HTTP 404 on 2026-12-02. Do not present as verified until the document is re-located."
+    },
+    "pscTime": {
+      "label": "Staff time to transcribe one recorded hour",
+      "value": 5,
+      "unit": "staff hours per recorded hour (low end of 5–12)",
+      "original": "Police participants: “anywhere from five to 12 hours depending on the quality” to type a one-hour recording; another: “a steno, five hours, to transcribe that”",
+      "organization": "Public Safety Canada (archived)",
+      "title": "The Duty to Disclose: The Challenges, Costs and Possible Solutions, Final Report (2014), Transcription chapter, PDF pp. 160–175",
+      "url": "https://www.publicsafety.gc.ca/lbrr/archives/cnmcs-plcng/cn80405762-eng.pdf",
+      "method": "Qualitative interviews with Canadian police participants. The model uses the low end (5 h).",
+      "limitations": "Self-reported estimates from interviews, Canada, 2014. Not a time-and-motion measurement and not Mississippi data."
+    },
+    "transcribeSync": {
+      "label": "Amazon Transcribe synchronous API",
+      "value": 0.007,
+      "unit": "USD per audio minute",
+      "original": "Pricing is $0.0070 per minute of audio, billed per second",
+      "organization": "Amazon Web Services",
+      "title": "What's New: Amazon Transcribe announces a synchronous transcription API (Nov 20, 2026)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-transcribe-sync-api/",
+      "method": "Announcement text.",
+      "limitations": "Reference only. TruStory uses batch transcription ($0.006 per minute in the Price List)."
+    },
+    "alameda": {
+      "label": "Alameda County DA transcription contract (team source, unverified)",
+      "value": null,
+      "unit": "USD per recorded minute",
+      "original": "$1.75–$2.95 per recorded minute for multi-speaker interviews, as cited in the team brief",
+      "organization": "Alameda County Board of Supervisors (as cited by the team)",
+      "title": "DA contract, board agenda January 24, 2017",
+      "url": "https://www.acgov.org/board/bos_calendar/documents/DocsAgendaReg_01_24_17/PUBLIC%20PROTECTION/Regular%20Calendar/DA_244859.pdf",
+      "method": "Figure carried from the team brief.",
+      "limitations": "Not verified in this build: the PDF is a scan without extractable text. 2017 prices."
+    }
+  },
+  "assumptions": {
+    "wordsPerMinute": {
+      "value": 150,
+      "label": "Spoken words per audio minute",
+      "basis": "Presenter assumption for conversational speech. Not a measured benchmark. Adjust as needed."
+    },
+    "tokensPerWord": {
+      "value": 1.33,
+      "label": "Model tokens per English word",
+      "basis": "Rule-of-thumb assumption. Actual tokenisation varies by model."
+    },
+    "promptOverhead": {
+      "value": 400,
+      "label": "Prompt tokens per comparison call",
+      "basis": "Approximate size of the TruStory system prompt and JSON framing."
+    },
+    "outputPerCall": {
+      "value": 3741,
+      "label": "Output tokens per comparison call",
+      "basis": "Observed: the December 2 Nova Lite capture returned 3,741 output tokens for the ten-source demo case. Output is capped at 4,096 tokens per call."
+    },
+    "charsPerCall": {
+      "value": 60000,
+      "label": "Source characters per comparison call",
+      "basis": "Implemented limit in aws-processing.js. Longer cases need several calls."
+    },
+    "mbPerMinute": {
+      "value": 1,
+      "label": "Recording size per audio minute (MB)",
+      "basis": "Assumption for compressed audio/video. Uncompressed WAV is about 1.9 MB per minute at 16 kHz mono."
+    },
+    "reviewRatio": {
+      "value": 1.5,
+      "label": "Reviewer minutes per audio minute",
+      "basis": "Team assumption (1.5 review hours per recorded hour). Not measured at DPS."
+    }
+  }
+}

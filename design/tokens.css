@@ -1,0 +1,104 @@
+/* TruStory design tokens: shared by the investigator workspace (/) and the presentation (/experience).
+   Colour is semantic. Accents only ever mean one thing each:
+   difference  = a conflict candidate between two sources
+   uncertain   = low recognition confidence or text that needs human review
+   verified    = a quotation that was checked against its source
+   focus       = keyboard focus and current selection
+   Everything else is near-black, graphite, bone and paper. */
+
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/assets/fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  /* Foundations */
+  --ts-black: #09090a;
+  --ts-graphite-1: #111113;
+  --ts-graphite-2: #19191c;
+  --ts-graphite-3: #242428;
+  --ts-graphite-4: #34343a;
+  --ts-ash: #8b877f;
+  --ts-ash-light: #b3aea4;
+  --ts-bone: #ebe6dc;
+  --ts-paper: #ffffff;
+  --ts-paper-2: #f8f9fa;
+  --ts-paper-ink: #18212b;
+  --ts-paper-muted: #4f5b68;
+  --ts-rule-dark: rgba(235, 230, 220, .14);
+  --ts-rule-light: rgba(25, 24, 22, .16);
+
+  /* Roles: the enterprise palette, shared by the product and the presentation */
+  --ts-bg: #f4f5f7;          /* application background */
+  --ts-bg-2: #eceef1;        /* a step deeper, used to vary presentation scenes */
+  --ts-bg-cool: #e8ecf0;     /* cooler stage for technical scenes */
+  --ts-surface: #ffffff;     /* primary workspace */
+  --ts-surface-2: #f8f9fa;   /* secondary surface */
+  --ts-nav: #17212b;         /* navigation background */
+  --ts-nav-hover: #222e3a;
+  --ts-nav-selected: #2b3947;
+  --ts-fg: #18212b;          /* primary text */
+  --ts-fg-soft: #4f5b68;     /* secondary text (darkened from #596573 for body-size contrast) */
+  --ts-fg-muted: #6a7581;    /* metadata, AA on #f4f5f7 (brief start value #75808d is ~3.9:1) */
+  --ts-fg-faint: #c5cdd5;    /* inactive marks, unplayed waveform */
+  --ts-rule: #dce1e6;        /* standard border */
+  --ts-rule-strong: #c5cdd5; /* strong divider */
+  --ts-primary: #285a8e;     /* primary action */
+  --ts-primary-hover: #214b77;
+  --ts-primary-tint: #e9f0f7;
+  --ts-shadow-near: 0 1px 2px rgba(24, 33, 43, .08), 0 8px 20px rgba(24, 33, 43, .08);
+  --ts-shadow-far: 0 2px 4px rgba(24, 33, 43, .06), 0 30px 60px -10px rgba(24, 33, 43, .22), 0 60px 120px -30px rgba(24, 33, 43, .18);
+  --ts-step-meta: clamp(.92rem, .72rem + .42vw, 1.25rem); /* metadata sized for a projector (~20px at 1920) */
+
+  /* Semantic signals: review states only, never credibility */
+  --ts-difference: #a34343;      /* potential discrepancy */
+  --ts-difference-ink: #a34343;
+  --ts-difference-tint: #f7ecec;
+  --ts-uncertain: #936b24;       /* attention required, low confidence */
+  --ts-uncertain-ink: #936b24;
+  --ts-uncertain-tint: #f6f0e3;
+  --ts-verified: #287052;        /* confirmed review state, verified quotation */
+  --ts-verified-ink: #287052;
+  --ts-verified-tint: #e8f2ed;
+  --ts-focus: #285a8e;
+  --ts-focus-ink: #285a8e;
+
+  /* Type */
+  --ts-font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --ts-font-text: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  --ts-font-ui: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ts-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Fluid scale, 1280px to 1920px wide projector range, readable down to 360px */
+  --ts-step--1: clamp(.78rem, .74rem + .15vw, .88rem);
+  --ts-step-0: clamp(.95rem, .9rem + .22vw, 1.1rem);
+  --ts-step-1: clamp(1.15rem, 1.05rem + .45vw, 1.45rem);
+  --ts-step-2: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
+  --ts-step-3: clamp(1.9rem, 1.4rem + 2vw, 3.2rem);
+  --ts-step-4: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --ts-step-5: clamp(3.2rem, 1.8rem + 5.6vw, 7.6rem);
+  --ts-step-6: clamp(4rem, 1.6rem + 9vw, 12rem);
+  --ts-step-7: clamp(5rem, 1rem + 15vw, 19rem);
+
+  /* Space (4px base) */
+  --ts-space-1: 4px; --ts-space-2: 8px; --ts-space-3: 12px; --ts-space-4: 16px; --ts-space-5: 24px;
+  --ts-space-6: 32px; --ts-space-7: 48px; --ts-space-8: 64px; --ts-space-9: 96px; --ts-space-10: 144px;
+  --ts-gutter: clamp(20px, 4.5vw, 88px);
+
+  /* Shape and motion */
+  --ts-radius: 2px;
+  --ts-ease-film: cubic-bezier(.16, 1, .3, 1);
+  --ts-ease-cut: steps(1, end);
+  --ts-ease-ui: cubic-bezier(.2, .7, .2, 1);
+  --ts-dur-ui: 140ms;
+  --ts-dur-reveal: 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ts-dur-ui: 0ms; --ts-dur-reveal: 0ms; }
+}

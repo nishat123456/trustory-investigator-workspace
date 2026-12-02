@@ -9,10 +9,23 @@ const {createProcessor, ProcessingError} = require('./aws-processing');
 const crypto = require('node:crypto');
 const root = __dirname;
 const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/aws-demo/case.json', 'assets/aws-demo/account-a.mp4', 'assets/aws-demo/account-b.mp4', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
-const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.json':'application/json; charset=utf-8', '.mp4':'video/mp4'};
+// Presentation and demo assets are enumerated once from fixed directories, so requests can only reach
+// files that existed at startup with an expected extension (no path traversal, no dotfiles).
+const assetDirs = ['experience', 'design', 'vendor/gsap', 'vendor/lenis', 'assets/fonts', 'assets/demo'];
+const assetExt = /\.(html|css|js|json|woff2|webp|png|mp4|wav|mp3|m4a|txt|docx|pdf)$/;
+for (const dir of assetDirs) {
+  try {
+    for (const entry of fs.readdirSync(path.join(root, dir), {recursive: true, withFileTypes: true})) {
+      if (!entry.isFile() || entry.name.startsWith('.') || !assetExt.test(entry.name)) continue;
+      allowed.add(path.relative(root, path.join(entry.parentPath || entry.path, entry.name)).split(path.sep).join('/'));
+    }
+  } catch { /* optional directory */ }
+}
+const routes = {'experience': 'experience/index.html', 'experience/': 'experience/index.html'};
+const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json':'application/json; charset=utf-8', '.mp4':'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
 const headers = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'self'; frame-ancestors 'self'"
 };
 
 async function probeAws() {
@@ -46,6 +59,7 @@ function createApp(options = {}) {
     let file;
     try {file = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) || 'index.html';}
     catch {res.writeHead(400); res.end(); return;}
+    file = routes[file] || file;
     if (file.startsWith('api/aws/') && req.headers.origin && req.headers.origin !== `http://${host}`) {
       json(res, 403, {error: 'Same-origin requests required.'}); return;
     }

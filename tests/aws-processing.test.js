@@ -43,3 +43,23 @@ test('agreements persist in metadata without being counted as differences',()=>{
   assert.equal(Core.compareCase(copy).length,1);
   assert.equal(Core.compareCase(copy)[0].relation,'conflict');
 });
+
+test('Transcribe words keep their recognition confidence and validate as case data',()=>{
+  const out=transcriptSegments({results:{items:[
+    {type:'pronunciation',start_time:'0.5',end_time:'0.9',alternatives:[{content:'Gate',confidence:'0.41'}]},
+    {type:'pronunciation',start_time:'0.9',end_time:'1.2',alternatives:[{content:'open',confidence:'0.99'}]},
+    {type:'punctuation',alternatives:[{content:'.'}]}]}});
+  assert.deepEqual(out[0].words.map(w=>[w.text,w.probability]),[['Gate',.41],['open.',.99]]);
+  const source=Core.validateCase({...item,statements:[{...item.statements[0],segments:out},item.statements[1]]});
+  assert.equal(source.statements[0].segments[0].words[0].probability,.41);
+});
+test('an unverifiable model citation is rejected on its own, duplicates collapse, verified findings survive',()=>{
+  const rejected=[];
+  const bad={...finding,refs:[finding.refs[0],{statementId:'b',segmentIndex:0,quote:'a red car'}]};
+  const out=verifiedFindings({findings:[finding,finding,bad,{relation:'conflict',reason:'three refs',refs:[finding.refs[0],finding.refs[1],finding.refs[1]]}]},item,rejected);
+  assert.equal(out.length,1);
+  assert.equal(rejected.duplicates,1);
+  assert.equal(rejected.length,2);
+  assert.match(rejected[0].problem,/absent/);
+  assert.throws(()=>verifiedFindings({findings:[bad]},item),/absent/);
+});

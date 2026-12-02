@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#17212b">
   <meta name="description" content="TruStory. Source-linked statement review for the Mississippi AI Innovation Hub.">
   <title>TruStory | Statement Review</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="/design/tokens.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/design/product.css">
   <script defer src="vendor/lucide.min.js"></script>
   <script defer src="data/cases.js"></script>
   <script defer src="core.js"></script>
@@ -20,9 +22,9 @@
   <a class="skip-link" href="#workspace">Skip to case review</a>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="wordmark" href="#workspace" aria-label="TruStory casework"><i data-lucide="files" aria-hidden="true"></i>TruStory</a>
-      <div class="app-location"><i data-lucide="folder-open" aria-hidden="true"></i><h1>Casework</h1></div>
-      <div class="header-utility"><span>MISSISSIPPI AI INNOVATION HUB</span><span class="header-divider" aria-hidden="true"></span><span>LOCAL-FIRST REVIEW</span></div>
+      <a class="wordmark" href="#workspace" aria-label="TruStory casework"><svg class="wordmark-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M10 4v12M6.5 16h7" /></svg>TruStory</a>
+      <div class="app-location"><h1 id="workspaceName">Investigator workspace</h1><span class="app-case" aria-live="polite"><span class="app-case-label">Case</span><span id="headerCase">—</span></span></div>
+      
       <label class="global-search"><i data-lucide="search" aria-hidden="true"></i><input id="globalSearch" type="search" placeholder="Search cases, evidence, claims" aria-label="Search across TruStory"><kbd>⌘K</kbd></label>
       <div class="nav-links">
         <button class="icon-button command-button" id="commandButton" type="button" title="Open command palette" aria-label="Open command palette"><i data-lucide="command" aria-hidden="true"></i></button>
@@ -39,21 +41,7 @@
       <h2 id="workspaceTitle" class="sr-only">Case workspace</h2>
       <div class="review-shell">
         <aside class="case-sidebar" aria-label="Cases">
-          <div class="product-nav" aria-label="Product modules">
-            <p class="nav-section-label">Investigation</p>
-            <button class="product-nav-item active" type="button" data-view="command"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Command Center</span></button>
-            <button class="product-nav-item" type="button" data-view="cases"><i data-lucide="briefcase-business" aria-hidden="true"></i><span>Cases</span></button>
-            <button class="product-nav-item" type="button" data-view="evidence"><i data-lucide="archive" aria-hidden="true"></i><span>Evidence Library</span></button>
-            <button class="product-nav-item" type="button" data-view="interviews"><i data-lucide="mic-2" aria-hidden="true"></i><span>Interview Workstation</span></button>
-            <button class="product-nav-item" type="button" data-view="comparison"><i data-lucide="columns-3" aria-hidden="true"></i><span>Comparison Lab</span></button>
-            <button class="product-nav-item" type="button" data-view="timeline"><i data-lucide="milestone" aria-hidden="true"></i><span>Timeline Analysis</span></button>
-            <button class="product-nav-item" type="button" data-view="relationships"><i data-lucide="share-2" aria-hidden="true"></i><span>Relationship Explorer</span></button>
-            <button class="product-nav-item" type="button" data-view="coverage"><i data-lucide="table-2" aria-hidden="true"></i><span>Source Coverage</span></button>
-            <button class="product-nav-item" type="button" data-view="reviews"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>Review Center</span></button>
-            <button class="product-nav-item" type="button" data-view="reports"><i data-lucide="file-output" aria-hidden="true"></i><span>Reports &amp; Exports</span></button>
-            <button class="product-nav-item" type="button" data-view="audit"><i data-lucide="shield-check" aria-hidden="true"></i><span>Audit &amp; Integrity</span></button>
-            <button class="product-nav-item" type="button" data-view="admin"><i data-lucide="settings" aria-hidden="true"></i><span>Administration</span></button>
-          </div>
+          <nav class="product-nav" aria-label="Product modules"><p class="nav-section-label">Casework</p><button class="product-nav-item active" type="button" data-view="command" title="Command Center"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Command Center</span></button><button class="product-nav-item" type="button" data-view="cases" title="Cases"><i data-lucide="briefcase-business" aria-hidden="true"></i><span>Cases</span></button><button class="product-nav-item" type="button" data-view="evidence" title="Evidence Library"><i data-lucide="archive" aria-hidden="true"></i><span>Evidence Library</span></button><button class="product-nav-item" type="button" data-view="interviews" title="Interview Workstation"><i data-lucide="mic-2" aria-hidden="true"></i><span>Interview Workstation</span></button><p class="nav-section-label">Analysis</p><button class="product-nav-item" type="button" data-view="comparison" title="Comparison Lab"><i data-lucide="columns-3" aria-hidden="true"></i><span>Comparison Lab</span></button><button class="product-nav-item" type="button" data-view="timeline" title="Timeline Analysis"><i data-lucide="milestone" aria-hidden="true"></i><span>Timeline Analysis</span></button><button class="product-nav-item" type="button" data-view="relationships" title="Relationship Explorer"><i data-lucide="share-2" aria-hidden="true"></i><span>Relationship Explorer</span></button><button class="product-nav-item" type="button" data-view="coverage" title="Source Coverage"><i data-lucide="table-2" aria-hidden="true"></i><span>Source Coverage</span></button><p class="nav-section-label">Review &amp; governance</p><button class="product-nav-item" type="button" data-view="reviews" title="Review Center"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>Review Center</span></button><button class="product-nav-item" type="button" data-view="reports" title="Reports &amp; Exports"><i data-lucide="file-output" aria-hidden="true"></i><span>Reports &amp; Exports</span></button><button class="product-nav-item" type="button" data-view="audit" title="Audit &amp; Integrity"><i data-lucide="shield-check" aria-hidden="true"></i><span>Audit &amp; Integrity</span></button><p class="nav-section-label">System</p><button class="product-nav-item" type="button" data-view="admin" title="Administration"><i data-lucide="settings" aria-hidden="true"></i><span>Administration</span></button><button class="nav-collapse" id="navCollapse" type="button" aria-pressed="false" aria-label="Collapse navigation" title="Collapse navigation"><i data-lucide="panel-left-close" aria-hidden="true"></i><span>Collapse</span></button></nav>
           <div class="sidebar-heading"><span>Cases</span><span id="caseCount"></span></div>
           <button class="button dark" id="importButton" type="button"><i data-lucide="folder-input" aria-hidden="true"></i>Import case</button>
           <label class="search-field"><i data-lucide="search" aria-hidden="true"></i><input id="caseSearch" type="search" placeholder="Find a case" aria-label="Search cases"></label>
