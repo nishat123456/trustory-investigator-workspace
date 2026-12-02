@@ -90,3 +90,19 @@ test('concurrent identity checks share one pending probe', async () => {
     assert.equal(attempts, 1);
   });
 });
+test('processing routes require the current local token and exact origin', async () => {
+  let starts=0;
+  const processor={config:()=>({region:'us-east-1'}),get:id=>id==='11111111-1111-1111-1111-111111111111'?{id,status:'completed',result:{text:'Synthetic'}}:undefined,start:()=>{starts++;return{id:'test',status:'running'};}};
+  const app=createApp({processor});
+  await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+  const url=`http://127.0.0.1:${app.address().port}`;
+  try{
+    const config=await(await fetch(url+'/api/aws/config')).json();
+    const send=headers=>fetch(url+'/api/aws/extract',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({name:'Synthetic',text:'Test'})});
+    assert.equal((await send({})).status,403);
+    assert.equal((await send({Origin:'https://example.com','X-TruStory-Token':config.token})).status,403);
+    assert.equal((await send({Origin:url,'X-TruStory-Token':config.token})).status,202);
+    assert.equal(starts,1);
+    assert.equal((await fetch(url+'/api/aws/jobs/11111111-1111-1111-1111-111111111111')).status,200);
+  } finally {await new Promise(resolve=>app.close(resolve));}
+});

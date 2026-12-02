@@ -20,7 +20,13 @@ Open <http://127.0.0.1:4174>. The presentation is at `/presentation.html`. To ru
 2. The case builder validates transcripts and attaches only supplied human annotations that match a source excerpt. The browser compares values for the same event/property.
 3. The reviewer checks playback, records a decision and rationale, and exports a report or JSON. Exported JSON contains text and attachment metadata, not recordings.
 
-The demo uses fictional recordings. Speaker identity is not established; the CLI does not diarize or extract claims automatically. Browser history is not a certified audit record. Use synthetic or approved public data only. AWS is optional, and the existing connection checks identity only.
+The demo uses fictional recordings. Speaker identity is not established; the CLI does not diarize or extract claims automatically. Browser history is not a certified audit record. Use synthetic or approved public data only. The AWS processing route can upload recordings to S3/Transcribe, extract documents and scans, and request Bedrock comparisons with verified source quotations. The Hub currently denies all Bedrock invocation, so model comparison awaits Hub approval. See [AWS setup and live-test results](docs/AWS.md).
+
+## AWS processing
+
+Renew `aws sso login --profile trustory`, then run `npm run aws:setup` once and `npm start`. Select **AWS processing** in the header. Import 2–10 public/synthetic sources, review extracted text, then select **Compare current case with Bedrock**. Processing uses the dedicated encrypted Hub bucket with one-day expiration. Service charges apply.
+
+Live checks on December 2 passed direct MP4 transcription with timestamp/speaker cues, PNG OCR, asynchronous scanned-PDF OCR, and local DOCX extraction. Bedrock returns AccessDeniedException from the Hub StorefrontModelBoundary policy, whose current rule denies all model invocation. The application surfaces that error without changing IAM permissions.
 
 ## Tests
 

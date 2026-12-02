@@ -1,36 +1,40 @@
-# AWS Connection And Cost Boundaries
+# AWS processing
 
-Verified November 22, 2026. The website is local-first; the server has a working identity-check path, but the currently cached SSO session is expired and the profile must be renewed before another live check or any provisioning attempt.
+The local server runs AWS CLI calls using the Hub SSO profile. Credentials stay in the AWS CLI cache. Browser actions explicitly start extraction or comparison.
 
-## Verified Access
+## Start
 
-- Identity Center account: USM-TS-WeThree-25, account ID `833068513438`.
-- AWS CLI profile: `trustory`; SSO session: `trustory-hub`.
-- Assigned role selected: `msaih_IsbUsersPS`, rather than the separate assigned admin role. Effective IAM permissions have not been audited; do not describe the role itself as read-only.
-- Region fixed to `us-east-1` for the app check.
-- Earlier local endpoint verification returned `connected: true`, the expected account/role, and `cloudProcessing: false`. The latest CLI retry reached the AWS SSO flow but failed because the token was expired and refresh could not complete.
-- Credentials remain in the local AWS CLI's temporary SSO cache, outside the repository and browser. No long-lived access key was created.
+1. Install Node 20+, AWS CLI v2, Python 3, FFmpeg and Poppler (`pdftotext`). No npm runtime dependencies are needed.
+2. Renew the existing Hub session with `aws sso login --profile trustory`.
+3. Run `npm run aws:setup` once. This configures the dedicated `trustory-processing-833068513438-us-east-1` bucket with public access blocked, AES256 encryption and one-day expiration for `jobs/` objects. AWS performs expiration asynchronously. It does not alter shared IAM roles or unrelated buckets.
+4. Run `npm start`. Select **AWS processing** in the header.
+5. Choose 2–10 public/synthetic sources or include a typed statement. Select **Extract selected sources**, review the imported text and then **Compare current case with Bedrock**.
 
-Renew a session with `aws sso login --profile trustory`. Then open settings and select **Check connection**. The app does not invoke login or request credentials itself.
+Environment overrides are `TRUSTORY_AWS_PROFILE`, `TRUSTORY_AWS_ACCOUNT`, `TRUSTORY_AWS_BUCKET`, `TRUSTORY_BEDROCK_MODEL` and `PORT`. Defaults target account `833068513438`, region `us-east-1` and Bedrock inference profile `us.amazon.nova-lite-v1:0`. Select another approved Converse-compatible model with the model variable when needed.
 
-## What The App Does
+## Input routes
 
-`GET /api/aws/status` executes only `aws sts get-caller-identity`. It has a 12-second subprocess timeout, one configured AWS attempt, a 30-second process-local result cache and shared concurrent request handling. Page load and opening settings do not query AWS. The browser receives only sanitized status metadata. Disconnected, expired and failed checks leave local review available.
+- MP4, WAV, MP3, M4A, AMR, FLAC, OGG and WebM go to S3 and Amazon Transcribe. MOV audio is converted to mono WAV with FFmpeg first. Transcription uses English and optionally requests anonymous speaker labels. Word timestamps and speaker changes are grouped into review segments.
+- Typed notes and TXT are read directly. DOCX paragraphs are read with Python's ZIP/XML libraries. PDF text is extracted locally by page using Poppler. These document routes do not require Bedrock Data Automation.
+- PNG/JPEG use Textract synchronous detection. Scanned PDF/TIFF use asynchronous Textract, including all result pages. Select **Read PDF as a scan** for a mixed scanned/selectable document. A PDF with no selectable text falls back to Textract. Confidence below 90% is retained as a review flag.
+- Bedrock compares the extracted source text and returns agreements and conflict candidates. The server rejects the whole result if any citation refers to a missing statement/segment, has an absent or empty quotation, or compares a statement with itself. The client repeats source validation on import. Model reasoning still requires human review. Conflicts enter the differences queue. Agreements remain available in the processing results, Sources & audit and exported case metadata.
 
-The server binds to loopback, rejects foreign Host headers and foreign Origin headers on the status endpoint, serves an explicit static file allowlist and rejects write methods. This is not a multi-user production authentication system. Temporary SSO expiration requires the owner to sign in again.
+## Limits and failure handling
 
-Optional environment overrides: `TRUSTORY_AWS_PROFILE`, `TRUSTORY_AWS_ACCOUNT`, and `PORT`. No client-side credential configuration is supported.
+Each file is limited to 25 MiB. Cases allow 2–10 statements and 200 sections per statement. Comparison input is capped at 60,000 serialized source characters and model output at 4,096 tokens. One job runs per server process. Transcribe/Textract polling stops after approximately 12 minutes plus request time. Model and service calls incur AWS charges. These limits bound request size and concurrency, not the account's total bill.
 
-## Costs And Guardrails
+A server restart loses in-memory job results. Check the AWS job before retrying an interrupted request. Failed or timed-out service jobs may leave input objects and outputs until bucket expiration. Temporary local processing files are removed after the job finishes. Metadata-only job events are appended to `.processing/audit.jsonl`, which is excluded from Git. This editable local file supports troubleshooting and is not a certified forensic audit. Export case text/reviews before clearing browser storage. The current local browser history is not a certified chain-of-custody record.
 
-- No resources, buckets, instances, inference endpoints, transcription jobs, uploads, paid processing, Marketplace subscriptions, IAM changes or budget settings were created by this connection work. The user's stated availability of at least $1,000 in credits is not treated as a configured budget or permission to enable unrestricted processing.
-- Cloud processing is disabled in the code path, not merely hidden in the UI. There is no connected S3/Transcribe/Bedrock processing implementation.
-- The account console showed approximately $29 in current-month costs before this work deployed anything. That is an existing account observation, not an app cost, forecast or itemized billing reconciliation.
-- The budget query returned no visible budget records. A prior Hub message describes a $1,000 allocation per use case; that is not evidence of a configured budget alarm or enforceable spending cap.
-- No zero-total-bill or hard-cap guarantee is made for the shared account. Existing resources or support charges may continue independently.
+Required role permissions include STS identity, S3 PutObject/GetObject on the processing bucket, Transcribe Start/GetTranscriptionJob, Textract DetectDocumentText/StartDocumentTextDetection/GetDocumentTextDetection, and Bedrock InvokeModel for the configured inference profile and its destination models. Setup additionally needs the corresponding bucket creation/configuration actions. Permissions and model availability must be checked with the Hub; the app does not grant them or subscribe to Marketplace products.
 
-Before enabling paid processing, agree on a small numeric app budget with the account owner, verify billing permissions and existing charges, configure authorized alerts and review service-level limits. Prefer local processing for the current offline demo. Avoid always-on compute and do not change shared account settings or delete existing resources without specific approval. Any estimate must identify region, volume, model/service and current pricing rather than relying on a generic free-tier claim.
+## Verification
 
-## Remaining
+The request endpoints require the exact local Origin and a process-local request token. Host validation, loopback binding and the static-file allowlist remain active. Job status and processing responses are never cached by the browser service worker.
 
-There is no cloud deployment, cloud media storage, AI service integration or verified billing cap. The read-only nature of the current app operation does not restrict what the assigned IAM role might permit. Preserve public/synthetic-only use until the Hub approves different data handling.
+December 2 implementation checks passed 33 unit/HTTP tests and a browser extraction/import run with two synthetic TXT sources. Live tests successfully created the private processing bucket, transcribed an eight-second public MP4 directly with Amazon Transcribe (timestamps and anonymous speaker label returned), and read a synthetic PNG statement with Textract. Bedrock Converse was denied by StorefrontModelBoundary. Read-only inspection found DenyAllBedrockModels applies to all resources. A Hub-approved model permission change is required before any live comparison can run. No IAM policy was modified.
+
+AWS references:
+
+- https://docs.aws.amazon.com/transcribe/latest/dg/how-input.html
+- https://docs.aws.amazon.com/textract/latest/dg/API_DetectDocumentText.html
+- https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html

@@ -16,6 +16,19 @@
     clearTimeout(toastTimer); toastTimer=setTimeout(() => { $('toast').hidden=true; }, 5000);
   }
   C.notify = notify;
+  C.getCurrentCase = () => current();
+  C.importCloudCase = input => {
+    const item = C.validateCase(input);
+    if (bundled.some(c => c.id === item.id)) item.id = `aws-${crypto.randomUUID()}`;
+    const index = cases.findIndex(c => c.id === item.id);
+    if (index >= 0) cases[index] = item;
+    else {if (cases.length >= 10) throw new Error('Case library is full. Export and remove a case before importing.'); cases.push(item);}
+    activeId = item.id; selectedId = item.statements[0].id; reviews[item.id] = C.validateReview(reviews[item.id],item);
+    reviews[item.id].audit.push({at:new Date().toISOString(),action:item.meta.awsComparison ? 'AWS comparison imported with verified source excerpts' : 'Extracted sources imported'});
+    persist(); render();
+    document.dispatchEvent(new CustomEvent('trustory:case-selected', {detail:{id:item.id}}));
+  };
+
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved) {
@@ -63,7 +76,7 @@
     $('findingBadge').textContent=findings.length;
     const count=findings.filter(f=>review().decisions[f.id] && review().decisions[f.id]!=='unreviewed').length;
     $('reviewedCount').textContent=count;
-    $('reviewProgress').textContent=findings.length?`${count} of ${findings.length} reviewed`:'No annotated differences';
+    $('reviewProgress').textContent=findings.length?`${count} of ${findings.length} reviewed`:'No comparison findings';
   }
   function renderStatements() {
     $('statementList').innerHTML=current().statements.map((s,i)=>`<button type="button" class="statement-card ${s.id===selectedId?'selected':''}" data-statement="${escape(s.id)}" aria-pressed="${s.id===selectedId}"><span class="source-chip ${['mint-chip','coral-chip','blue-chip'][i%3]}">${String.fromCharCode(65+i)}</span><span><strong>${escape(s.label)}</strong><span class="statement-type">${escape(s.type)}</span></span><p>${escape(s.segments[0].text)}</p><span class="statement-end">${escape(s.segments[0].cue)} · ${s.segments.length} segment${s.segments.length!==1?'s':''}${icon('arrow-up-right')}</span></button>`).join('');
@@ -71,7 +84,7 @@
   }
   function renderInspector() {
     const s=current().statements.find(x=>x.id===selectedId);
-    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic local transcript. Verify it against playback. Speaker identity is not established.</p>':''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${escape(seg.text)}</p><small>${escape(s.speaker)}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
+    $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic local transcript. Verify it against playback. Speaker identity is not established.</p>':''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.needsReview ? ' · OCR needs review ('+Math.round(seg.confidence*100)+'%)' : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
     renderMedia();
     const back=document.createElement('button');back.id='returnComparison';back.type='button';back.className='button subtle return-comparison';back.innerHTML=`${icon('arrow-left')}Back to comparison`;back.hidden=!referenceContext;
     back.addEventListener('click',()=>{setTab('findings');renderFindings();const target=$('findingList').children[referenceContext.index];target?.querySelector('[data-decision]')?.focus();});
@@ -82,7 +95,7 @@
     document.querySelectorAll('[data-seek]').forEach(button=>button.addEventListener('click',()=>{
       const seg=s.segments[Number(button.dataset.seek)], player=$('mediaArea').querySelector('video,audio');
       if(!player) return notify(`Source cue: ${seg.cue}. No media is attached.`);
-      if(s.type!=='Authored transcript' && seg.cue!==C.formatTime(seg.start)) return notify('This is a document or mission time cue, not an aligned media offset.');
+      if(s.type!=='Authored transcript' && s.type!=='amazon-transcribe' && seg.cue!==C.formatTime(seg.start)) return notify('This is a document or mission time cue, not an aligned media offset.');
       if(!Number.isFinite(player.duration) || seg.start>player.duration) return notify('That time cue is outside the attached media duration.');
       player.currentTime=seg.start; player.focus();
     }));
@@ -100,7 +113,7 @@
   }
   function renderFindings() {
     const findings=C.compareCase(current());
-    if(!findings.length) { $('findingList').innerHTML=`<div class="empty-state">${icon('files')}<h4>No annotated differences</h4><p>No differing values were found in the supplied claims. Unannotated text has not been assessed.</p></div>`;icons();return; }
+    if(!findings.length) { $('findingList').innerHTML=`<div class="empty-state">${icon('files')}<h4>No comparison findings</h4><p>${current().meta?.awsComparison ? 'Bedrock returned no supported comparisons. Review the sources for missing context.' : 'Run Bedrock comparison to assess extracted text, or supply annotated claims.'}</p></div>`;icons();return; }
     const labels={'unreviewed':'Not reviewed','needs-context':'Needs context','confirmed-difference':'Difference confirmed','dismissed':'Dismissed'};
     const filter=$('findingFilter').value;
     const quote=(text,value)=>{const start=text.toLowerCase().indexOf(value.toLowerCase());return start<0?escape(text):`${escape(text.slice(0,start))}<mark>${escape(text.slice(start,start+value.length))}</mark>${escape(text.slice(start+value.length))}`;};
@@ -134,6 +147,17 @@
   }
   function renderSources() {
     $('sourceLedger').innerHTML=current().sources.map(s=>`<div class="source-record"><h4>${escape(s.title)}</h4><p>${escape(s.detail)}</p>${s.url?`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">Open original source ${icon('arrow-up-right')}</a>`:''}</div>`).join('');
+    for (const finding of current().meta?.awsComparison?.findings || []) {
+      if (finding.relation !== 'agreement') continue;
+      const section = document.createElement('section');
+      const heading = document.createElement('h4'); heading.textContent = 'Bedrock agreement'; section.append(heading);
+      const reason = document.createElement('p'); reason.textContent = finding.reason; section.append(reason);
+      for (const ref of finding.refs) {
+        const statement = current().statements.find(s => s.id === ref.statementId);
+        const quote = document.createElement('blockquote'); quote.textContent = `${statement.label} / ${statement.segments[ref.segmentIndex].cue}: ${ref.quote}`; section.append(quote);
+      }
+      $('sourceLedger').append(section);
+    }
     $('auditList').innerHTML=review().audit.length ? [...review().audit].reverse().map(a=>`<li><time datetime="${escape(a.at)}">${escape(new Date(a.at).toLocaleString())}</time>${escape(a.action)}</li>`).join('') : '<li>No local review activity yet.</li>';
     icons();
   }
@@ -148,6 +172,8 @@
   }
   function render() {
     $('caseTitle').textContent=current().title;$('caseSummary').textContent=current().summary;$('caseKind').textContent=current().kind;$('caseId').textContent=`TS-${String(cases.indexOf(current())+1).padStart(3,'0')}`;
+    const method = document.querySelector('.comparison-method');
+    if (method) method.textContent = current().meta?.awsComparison ? 'Amazon Bedrock suggestions with source-verified quotations. Review each comparison.' : 'Comparison uses the supplied annotated claims. AWS processing can compare extracted source text.';
     renderCases();renderMetrics();renderStatements();renderFindings();renderTimeline();renderSources();setTab(activeTab);
     $('saveStatus').textContent=persistenceOkay?'Local review ready':'Memory only · export before leaving';
     document.dispatchEvent(new CustomEvent('trustory:case-selected',{detail:{id:activeId}}));
@@ -178,14 +204,14 @@
   $('exportButton').addEventListener('click',()=>{
     audit('Case and review bundle exported');
     const attachments=current().statements.flatMap(s=>{const entry=media.get(`${activeId}/${s.id}`);return entry?[{statementId:s.id,name:entry.name,size:entry.size,type:entry.type,sha256:entry.sha256}]:[];});
-    const bundle={schemaVersion:1,exportedAt:new Date().toISOString(),case:current(),findings:C.compareCase(current()),review:review(),attachments,limitations:'Comparison uses human-annotated claims. Imported local ASR transcripts can contain errors. No authenticity result or credibility score. Media bytes excluded; local history is editable.'};
+    const bundle={schemaVersion:1,exportedAt:new Date().toISOString(),case:current(),findings:C.compareCase(current()),review:review(),attachments,limitations:'Comparison provenance is recorded in case metadata. Automatic transcripts can contain errors. No authenticity result or credibility score. Media bytes excluded; local history is editable.'};
     const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download=`trustory-${activeId}-review.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Case bundle exported. Media files are not included.');
   });
   $('reportButton').addEventListener('click',()=>{
     const c=current(),r=review(),findings=C.compareCase(c);
     const labels={'unreviewed':'Not reviewed','needs-context':'Needs context','confirmed-difference':'Difference confirmed','dismissed':'Dismissed'};
-    $('reportContent').innerHTML=`<p class="report-meta">${escape(c.kind)} / ${escape(new Date().toLocaleString())}</p><h3>${escape(c.title)}</h3><p>${escape(c.summary)}</p><h4>Comparison review</h4>${findings.length?findings.map(f=>`<section class="report-finding"><h5>${escape(f.event)} / ${escape(f.property)}</h5><p>Reviewer decision: <strong>${labels[r.decisions[f.id]||'unreviewed']}</strong></p><p>Rationale: ${escape(r.rationales[f.id]||'Not recorded.')}</p>${f.refs.map(ref=>{const s=c.statements.find(item=>item.id===ref.statementId);return `<p>${escape(ref.label)} / ${escape(ref.speaker)} / ${escape(ref.cue)}</p><blockquote>${escape(s.segments[ref.segmentIndex].text)}</blockquote>`;}).join('')}</section>`).join(''):'<p>No annotated comparison candidates. This does not establish consistency or completeness.</p>'}<h4>Statement notes</h4>${c.statements.map(s=>`<section><h5>${escape(s.label)}</h5><p class="report-note">${escape(r.notes[s.id]||'No reviewer note recorded.')}</p></section>`).join('')}<h4>Sources</h4>${c.sources.map(s=>`<p><strong>${escape(s.title)}</strong><br>${escape(s.detail)}${s.url?`<br>${escape(s.url)}`:''}</p>`).join('')}<h4>Scope and handling</h4><p>Comparison uses human-annotated claims, not natural-language inference. Verify any imported automatic transcript against its recording. Differences do not establish deception or credibility. No agency evidence is bundled. Media files are excluded. Browser-local history is editable, not a certified chain of custody.</p>`;
+    $('reportContent').innerHTML=`<p class="report-meta">${escape(c.kind)} / ${escape(new Date().toLocaleString())}</p><h3>${escape(c.title)}</h3><p>${escape(c.summary)}</p><h4>Comparison review</h4>${findings.length?findings.map(f=>`<section class="report-finding"><h5>${escape(f.event)} / ${escape(f.property)}</h5><p>Reviewer decision: <strong>${labels[r.decisions[f.id]||'unreviewed']}</strong></p><p>Rationale: ${escape(r.rationales[f.id]||'Not recorded.')}</p>${f.refs.map(ref=>{const s=c.statements.find(item=>item.id===ref.statementId);return `<p>${escape(ref.label)} / ${escape(ref.speaker)} / ${escape(ref.cue)}</p><blockquote>${escape(s.segments[ref.segmentIndex].text)}</blockquote>`;}).join('')}</section>`).join(''):'<p>No annotated comparison candidates. This does not establish consistency or completeness.</p>'}<h4>Statement notes</h4>${c.statements.map(s=>`<section><h5>${escape(s.label)}</h5><p class="report-note">${escape(r.notes[s.id]||'No reviewer note recorded.')}</p></section>`).join('')}<h4>Sources</h4>${c.sources.map(s=>`<p><strong>${escape(s.title)}</strong><br>${escape(s.detail)}${s.url?`<br>${escape(s.url)}`:''}</p>`).join('')}<h4>Scope and handling</h4><p>${c.meta?.awsComparison ? 'Comparison generated by Amazon Bedrock with verified source quotations.' : 'Comparison uses human-annotated claims.'} Verify any imported automatic transcript against its recording. Differences do not establish deception or credibility. No agency evidence is bundled. Media files are excluded. Browser-local history is editable, not a certified chain of custody.</p>`;
     audit('Review report opened');$('reportDialog').showModal();
   });
   $('printReport').addEventListener('click',()=>window.print());
@@ -234,7 +260,7 @@
       const response=await fetch('/api/aws/status',{cache:'no-store',signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw new Error('Check unavailable');
       const status=await response.json();
-      $('awsState').textContent=status.connected ? `Connected · ${status.role} · ${status.region}. Read-only check; cloud processing remains off.` : status.message || 'AWS is not connected. Offline review remains available.';
+      $('awsState').textContent=status.connected ? `Connected · ${status.role} · ${status.region}. AWS session ready. Open AWS processing to extract sources or compare statements.` : status.message || 'AWS is not connected. Offline review remains available.';
     }catch{ $('awsState').textContent='AWS check unavailable. Offline review remains available; no cloud processing was started.'; }
     finally {button.disabled=false;}
   });

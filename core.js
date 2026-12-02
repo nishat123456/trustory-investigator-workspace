@@ -50,6 +50,11 @@
       for (const segment of statement.segments) {
         if (!Number.isFinite(segment.start) || segment.start < 0 || segment.start > 864000) throw new Error('Invalid segment offset.');
         const seg = { start: segment.start, cue: text(segment.cue || formatTime(segment.start), 'Time cue', 80), text: text(segment.text, 'Segment text'), claims: [] };
+        if (segment.speaker !== undefined) seg.speaker = text(segment.speaker, 'Segment speaker', 100);
+        if (segment.confidence !== undefined) {
+          if (!Number.isFinite(segment.confidence) || segment.confidence < 0 || segment.confidence > 1) throw new Error('Invalid extraction confidence.');
+          seg.confidence = segment.confidence; seg.needsReview = segment.needsReview === true;
+        }
         if (segment.end !== undefined) {
           if (!Number.isFinite(segment.end) || segment.end < segment.start || segment.end > (s.processing?.duration || 864000)) throw new Error('Invalid segment time range.');
           seg.end = segment.end;
@@ -71,9 +76,25 @@
       item.statements.push(s);
     }
     if (new Set(item.statements.map(s => s.id)).size !== item.statements.length) throw new Error('Duplicate statement IDs.');
+    if (item.meta.awsComparison) compareCase(item);
     return item;
   }
   function compareCase(item) {
+    if (item.meta?.awsComparison) {
+      const result = item.meta.awsComparison;
+      if (!Array.isArray(result.findings)) throw new Error('Invalid AWS comparison.');
+      return result.findings.map((finding, i) => {
+        if (!['conflict','agreement'].includes(finding.relation) || typeof finding.reason !== 'string' || finding.reason.length > 4000 || !Array.isArray(finding.refs) || finding.refs.length !== 2) throw new Error('Invalid AWS finding.');
+        const refs = finding.refs.map(ref => {
+          const statement = item.statements.find(s => s.id === ref.statementId);
+          const segment = statement?.segments[ref.segmentIndex];
+          if (!Number.isInteger(ref.segmentIndex) || !segment || typeof ref.quote !== 'string' || !ref.quote.trim() || !segment.text.includes(ref.quote)) throw new Error('AWS citation does not match its source.');
+          return {statementId:statement.id,label:statement.label,speaker:segment.speaker || statement.speaker,segmentIndex:ref.segmentIndex,start:segment.start,cue:segment.cue,text:segment.text,sourceId:statement.sourceId,value:ref.quote};
+        });
+        if (refs[0].statementId === refs[1].statementId) throw new Error('AWS finding must compare distinct statements.');
+        return {relation:finding.relation,id:JSON.stringify(['bedrock',finding.relation,refs.map(r=>[r.statementId,r.segmentIndex,r.value])]),event:finding.relation === 'conflict' ? 'Bedrock conflict candidate' : 'Bedrock agreement',property:finding.reason,refs};
+      }).filter(finding => finding.relation === 'conflict');
+    }
     const groups = new Map();
     for (const s of item.statements) s.segments.forEach((seg, index) => seg.claims.forEach(c => {
       const key = JSON.stringify([c.event, c.property]);

@@ -5,8 +5,10 @@ const path = require('node:path');
 const {execFile} = require('node:child_process');
 const {promisify} = require('node:util');
 const run = promisify(execFile);
+const {createProcessor, ProcessingError} = require('./aws-processing');
+const crypto = require('node:crypto');
 const root = __dirname;
-const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
+const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
 const types = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json'};
 const headers = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
@@ -22,7 +24,7 @@ async function probeAws() {
     if (identity.Account !== expectedAccount) throw new Error('Unexpected account');
     const role = /^arn:aws:sts::\d{12}:assumed-role\/AWSReservedSSO_(.+)_[a-f0-9]{16}\//.exec(identity.Arn)?.[1];
     if (!role) throw new Error('SSO role required');
-    return {connected: true, account: identity.Account, role, region: 'us-east-1', cloudProcessing: false};
+    return {connected: true, account: identity.Account, role, region: 'us-east-1', cloudProcessing: true};
   } catch {
     return {connected: false, region: 'us-east-1', cloudProcessing: false, message: 'AWS SSO is unavailable. Sign in with aws sso login --profile trustory, then check again.'};
   }
@@ -31,18 +33,53 @@ async function probeAws() {
 function createApp(options = {}) {
   let cached, checkedAt = 0, pending;
   const probe = options.probeAws || probeAws;
+  const processor = options.processor || createProcessor();
+  const token = crypto.randomBytes(32).toString('hex');
+  const json = (res, status, value) => {
+    res.writeHead(status, {...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
+    res.end(JSON.stringify(value));
+  };
   return http.createServer(async (req, res) => {
     const host = req.headers.host;
     const port = req.socket.localPort;
     if (![`${'127.0.0.1'}:${port}`, `localhost:${port}`].includes(host)) {res.writeHead(403); res.end('Local host only'); return;}
-    if (!['GET', 'HEAD'].includes(req.method)) {res.writeHead(405, {Allow: 'GET, HEAD'}); res.end(); return;}
     let file;
     try {file = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).slice(1) || 'index.html';}
     catch {res.writeHead(400); res.end(); return;}
+    if (file.startsWith('api/aws/') && req.headers.origin && req.headers.origin !== `http://${host}`) {
+      json(res, 403, {error: 'Same-origin requests required.'}); return;
+    }
+    if (file === 'api/aws/config' && req.method === 'GET') {
+      json(res, 200, {...processor.config(), token}); return;
+    }
+    if (/^api\/aws\/jobs\/[a-f0-9-]{36}$/.test(file) && req.method === 'GET') {
+      const job = processor.get(file.split('/').pop());
+      json(res, job ? 200 : 404, job || {error: 'Job unavailable. The server may have restarted.'}); return;
+    }
+    if (['api/aws/extract', 'api/aws/compare'].includes(file) && req.method === 'POST') {
+      if (req.headers.origin !== `http://${host}` || req.headers['x-trustory-token'] !== token) {
+        json(res, 403, {error: 'Open the app on this server and retry.'}); return;
+      }
+      if (!String(req.headers['content-type']).startsWith('application/json')) {json(res, 415, {error: 'JSON body required.'}); return;}
+      try {
+        const chunks = []; let size = 0;
+        for await (const chunk of req) {
+          size += chunk.length;
+          if (size > 36 * 1024 * 1024) throw new ProcessingError('Request exceeds 36 MB.', 413);
+          chunks.push(chunk);
+        }
+        let input;
+        try {input = JSON.parse(Buffer.concat(chunks).toString('utf8'));}
+        catch {throw new ProcessingError('Invalid request JSON.');}
+        json(res, 202, processor.start(file.endsWith('/extract') ? 'extract' : 'compare', input));
+      } catch (error) {json(res, error.status || 500, {error: error instanceof ProcessingError ? error.message : 'Processing could not start.'});}
+      return;
+    }
+    if (!['GET', 'HEAD'].includes(req.method)) {res.writeHead(405, {Allow: 'GET, HEAD'}); res.end(); return;}
     if (file === 'api/aws/status') {
       if (req.headers.origin && req.headers.origin !== `http://${host}`) {res.writeHead(403); res.end(); return;}
       try {
-        // Only an explicit settings action invokes STS; no cloud jobs or credentials reach the browser.
+        // Identity checks remain explicit. Processing starts through separate authenticated local requests.
         if (!cached || Date.now() - checkedAt > 30000) {
           pending ||= Promise.resolve().then(probe).then(value => {cached = value; checkedAt = Date.now();}).finally(() => {pending = null;});
           await pending;

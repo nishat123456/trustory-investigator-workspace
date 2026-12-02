@@ -14,6 +14,7 @@
   <script defer src="core.js"></script>
   <script defer src="app.js"></script>
   <script defer src="modules.js"></script>
+  <script defer src="cloud.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to case review</a>
@@ -25,6 +26,7 @@
       <label class="global-search"><i data-lucide="search" aria-hidden="true"></i><input id="globalSearch" type="search" placeholder="Search cases, evidence, claims" aria-label="Search across TruStory"><kbd>⌘K</kbd></label>
       <div class="nav-links">
         <button class="icon-button command-button" id="commandButton" type="button" title="Open command palette" aria-label="Open command palette"><i data-lucide="command" aria-hidden="true"></i></button>
+        <button class="text-button" id="cloudOpen" type="button">AWS processing</button>
         <button class="text-button" data-open="aboutDialog" type="button">Project</button>
       </div>
       <div class="session-status"><span class="status-dot" aria-hidden="true"></span><span id="offlineLabel">Local workspace</span></div>
@@ -84,16 +86,17 @@
           <div class="review-footer"><span id="saveStatus" role="status">Local review ready</span><span>Stored in this browser</span></div>
         </div>
       </div>
-      <p class="workspace-disclosure"><i data-lucide="info" aria-hidden="true"></i>Prototype: comparison uses annotated claims. Import locally transcribed cases; verify the text against the source recording.</p>
+      <p class="workspace-disclosure"><i data-lucide="info" aria-hidden="true"></i>Prototype: inspect comparison provenance and verify automatic transcripts against the source recording.</p>
     </section>
   </main>
-  <footer class="site-footer"><span>TruStory / Mississippi AI Innovation Hub</span><button class="text-button" data-open="aboutDialog" type="button">Project notes <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></footer>
+  <footer class="site-footer"><span>TruStory / Mississippi AI Innovation Hub</span>
+        <button class="text-button" data-open="aboutDialog" type="button">Project notes <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></footer>
   <dialog id="aboutDialog" class="dialog project-dialog" aria-labelledby="aboutTitle">
     <button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
     <h2 id="aboutTitle">TruStory</h2>
     <p>Source-linked statement review. A Mississippi AI Innovation Hub proof of concept developed by M M Nishat, Dikshant Aryal and Sujjal Chapagain.</p>
     <figure class="project-preview"><picture><source media="(max-width: 570px)" srcset="assets/product-mobile.webp"><img src="assets/product-comparison.webp" width="984" height="360" alt="The actual TruStory comparison of two synthetic arrival-time statements."></picture><figcaption>The warehouse arrival / synthetic case</figcaption></figure>
-    <dl><dt>Method</dt><dd>Different values for the same annotated event/property produce a review candidate. They do not establish deception or credibility. Deepfake detection is outside this build.</dd><dt>Data</dt><dd>Two synthetic cases and one public NASA transcript sample. No agency evidence is included.</dd><dt>Media</dt><dd>Local recordings can be attached for session-only playback. The browser can import timestamped transcripts produced by the local CLI. It does not perform diarization or infer claims.</dd><dt>Storage</dt><dd>Text, notes and decisions can persist in this browser until cleared. Local history is editable and capped. Exported files require separate handling.</dd><dt>AWS</dt><dd>Optional backend-only SSO identity check. Cloud processing is off; recordings and statements are not uploaded.</dd></dl>
+    <dl><dt>Method</dt><dd>Bedrock comparisons include source-verified quotations. Authored cases also support comparison of annotated event/property values. They do not establish deception or credibility. Deepfake detection is outside this build.</dd><dt>Data</dt><dd>Two synthetic cases and one public NASA transcript sample. No agency evidence is included.</dd><dt>Media</dt><dd>Local recordings can be attached for session-only playback. The browser can import timestamped transcripts produced by the local CLI. It does not perform diarization or infer claims.</dd><dt>Storage</dt><dd>Text, notes and decisions can persist in this browser until cleared. Local history is editable and capped. Exported files require separate handling.</dd><dt>AWS</dt><dd>AWS processing supports explicit upload to the Hub account for transcription, OCR and source-cited comparison. Use public or synthetic sources for this prototype.</dd></dl>
   </dialog>
   <dialog id="settingsDialog" class="dialog" aria-labelledby="settingsTitle">
     <button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button>
@@ -113,5 +116,20 @@
   <input id="evidenceInput" type="file" accept="audio/*,video/*,.pdf,.docx,.txt" hidden>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript><p class="noscript">JavaScript is required for case review.</p></noscript>
+<dialog id="cloudDialog" aria-labelledby="cloudTitle">
+    <h2 id="cloudTitle">AWS processing</h2>
+    <p>Process public or synthetic sources in the Hub AWS account. Media and scans are uploaded to S3. Text is sent to Bedrock when you run comparison. Service charges apply.</p>
+    <label>New case title <input id="cloudCaseTitle" maxlength="180" value="AWS source review"></label>
+    <label>Source files <input id="cloudFiles" type="file" multiple accept="audio/*,video/*,.txt,.docx,.pdf,.png,.jpg,.jpeg,.tif,.tiff"></label>
+    <p>Up to 25 MB per file. English transcription. Choose 2–10 sources for a new case.</p>
+    <label><input id="cloudSpeakers" type="checkbox"> Label speakers in recordings</label>
+    <label><input id="cloudOcr" type="checkbox"> Read PDF as a scan with Textract</label>
+    <label>Additional typed statement <textarea id="cloudNotes" maxlength="60000" rows="4"></textarea></label>
+    <button class="button" id="cloudExtract" type="button">Extract selected sources</button>
+    <button class="button" id="cloudCompare" type="button">Compare current case with Bedrock</button>
+    <p id="cloudStatus" role="status" aria-live="polite"></p>
+    <div id="cloudResults"></div>
+    <button class="button subtle" id="cloudClose" type="button">Close</button>
+  </dialog>
 </body>
 </html>

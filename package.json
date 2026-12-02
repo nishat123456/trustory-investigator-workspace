@@ -1,1 +1,19 @@
-{"name":"trustory-showcase","version":"2.1.0","private":true,"description":"Local-first source-linked statement review showcase","scripts":{"start":"node server.js","test":"node --test tests/core.test.js tests/server.test.js tests/build-case.test.cjs","test:recording":"node tests/recording-workflow.cjs","test:website":"node tests/website.cjs","test:showcase":"node tests/showcase.cjs","test:presentation":"node tests/presentation.cjs","test:coverage":"node --test --experimental-test-coverage tests/core.test.js tests/server.test.js tests/build-case.test.cjs"},"engines":{"node":">=20"}}
+{
+  "name": "trustory-showcase",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Local-first source-linked statement review showcase",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/core.test.js tests/server.test.js tests/build-case.test.cjs tests/aws-processing.test.js",
+    "test:recording": "node tests/recording-workflow.cjs",
+    "test:website": "node tests/website.cjs",
+    "test:showcase": "node tests/showcase.cjs",
+    "test:presentation": "node tests/presentation.cjs",
+    "test:coverage": "node --test --experimental-test-coverage tests/core.test.js tests/server.test.js tests/build-case.test.cjs",
+    "aws:setup": "node pipeline/configure-aws.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
