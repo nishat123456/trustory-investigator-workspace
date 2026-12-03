@@ -211,6 +211,7 @@ function verifiedFinding(finding, i, item) {
 }
 async function compare(input, directory) {
   const item = Core.validateCase(input);
+  if(item.statements.length<2)throw new ProcessingError('Compare at least two extracted statements.');
   const source = item.statements.map(s => ({statementId: s.id, segments: s.segments.map((seg, segmentIndex) => ({segmentIndex, text: seg.text}))}));
   const serialized = JSON.stringify(source);
   if (serialized.length > 60000) throw new ProcessingError('Comparison is limited to 60,000 source characters. Split the case.');

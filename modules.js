@@ -22,7 +22,7 @@
   let moduleCaseId = C.state().activeId || 'riverside-incident';
   let activeModule='command';
   let analysisView='comparison',returnContext=null;
-  const positions=new Map();
+  const positions=new Map();let renderedKey=null;
   const navigationKey=C.storageKey+'-navigation';
   let suppressCaseSelection = false;
   let searchResults = [];
@@ -54,7 +54,7 @@
   function updateHeaderCase() {
     const state = readState(), item = activeModule === 'casework' ? state.cases.find(c => c.id === state.activeId) : current(state);
     if ($('headerCase')) $('headerCase').textContent = item ? `${caseCode(state, item)} · ${item.title}` : '—';
-    if ($('contextCasePicker')) {const picker=$('contextCasePicker');picker.innerHTML=state.cases.map(c=>`<option value="${esc(c.id)}" ${c.id===moduleCaseId?'selected':''}>${esc(c.title)}</option>`).join('');}
+    if ($('contextCasePicker')) {const picker=$('contextCasePicker');picker.innerHTML=state.cases.map(c=>`<option value="${esc(c.id)}" ${c.id===moduleCaseId?'selected':''}>${esc(caseCode(state,c))} · ${esc(c.title)}</option>`).join('');}
     if($('headerStage')) $('headerStage').textContent=({evidence:'Evidence / Processing',interviews:'Evidence inspection',analysis:'Analysis',comparison:'Analysis',timeline:'Analysis',relationships:'Analysis',coverage:'Analysis',reviews:'Review',reports:'Reporting'})[activeModule]||'';
     if ($('workspaceName')) $('workspaceName').textContent = viewNames[activeModule] || 'Investigator workspace';
   }
@@ -84,7 +84,7 @@
       const p = st?.processing;
       const extraction = (meta(item).extractions || []).find(x => x.sourceId === source.id);
       const sha = p?.inputSha256 || extraction?.sha256 || (source.detail.match(/SHA-256 ([a-f0-9]{64})/) || [])[1] || '';
-      return {id: source.id, displayName: source.title, filename: source.title, sourceType: st?.type || 'Source record', fileType: p ? 'recording' : 'text', size: 0, sha256: sha,
+      return {sourceUrl:source.url,id: source.id, displayName: source.title, filename: source.title, sourceType: st?.type || 'Source record', fileType: p ? 'recording' : 'text', size: 0, sha256: sha,
         origin: p ? 'Recording processed by Amazon Transcribe' : extraction ? `Extracted with ${extraction.engine}` : /amazon-textract|direct-/.test(source.detail) ? source.detail.split('.')[1]?.trim() || 'Extracted source' : 'Supplied source record',
         statements: st ? [st.id] : [], status: 'Registered', processing: p ? `${p.engine} · ${p.language} · job ${p.jobId}` : extraction ? extraction.engine : 'Text supplied with the case', detail: source.detail,
         integrity: isHash(sha) ? 'SHA-256 of the original bytes recorded' : 'No file hash recorded'};
@@ -111,8 +111,8 @@
     $('moduleView').innerHTML = `${head('Home', `Local workspace · ${state.cases.length} cases · ${state.persistenceOkay ? 'saved in this browser' : 'memory only, export before leaving'}${C.isDemoWorkspace ? ' · isolated demonstration workspace' : ''}`, btn('Create case', 'create-case', {variant: 'primary', ic: 'plus'}))}
       ${strip([['Cases', state.cases.length], ['Sources registered', sources], ['Findings', all.length], ['Awaiting review', pending.length], ['Reviewed', all.length - pending.length], ['Exports', exportsTotal, 'browser-local']])}
       <div class="p-cols p-cols-main">
-        <section class="p-section"><div class="p-section-head"><h3>Awaiting review</h3>${btn('Open Review Center', 'open-module', {variant: 'quiet', attrs: 'data-module="reviews"'})}</div>
-          ${pending.length ? `<table class="p-table"><thead><tr><th scope="col">Finding</th><th scope="col">Case</th><th scope="col">Event · property</th><th scope="col">Status</th></tr></thead><tbody>${pending.slice(0, 8).map(r => `<tr class="p-row-link" tabindex="0" data-module-action="open-lab" data-case="${esc(r.c.id)}" data-index="${r.i}"><td class="mono">${fid(r.i)}</td><td>${esc(r.c.title)}</td><td>${esc(r.f.event)} · ${esc(r.f.property)}</td><td>${status(r.s)}</td></tr>`).join('')}</tbody></table>${pending.length > 8 ? `<p class="p-table-foot">${pending.length - 8} more in the Review Center</p>` : ''}` : empty('Nothing awaiting review', 'Every finding in the local library has a reviewer decision.')}
+        <section class="p-section"><div class="p-section-head"><h3>Awaiting review</h3>${btn('Open Review Findings', 'open-module', {variant: 'quiet', attrs: 'data-module="reviews"'})}</div>
+          ${pending.length ? `<table class="p-table"><thead><tr><th scope="col">Finding</th><th scope="col">Case</th><th scope="col">Event · property</th><th scope="col">Status</th></tr></thead><tbody>${pending.slice(0, 8).map(r => `<tr class="p-row-link" tabindex="0" data-module-action="open-lab" data-case="${esc(r.c.id)}" data-index="${r.i}"><td class="mono">${fid(r.i)}</td><td>${esc(r.c.title)}</td><td>${esc(r.f.event)} · ${esc(r.f.property)}</td><td>${status(r.s)}</td></tr>`).join('')}</tbody></table>${pending.length > 8 ? `<p class="p-table-foot">${pending.length - 8} more in the Review Findings</p>` : ''}` : empty('Nothing awaiting review', 'Every finding in the local library has a reviewer decision.')}
         </section>
         <aside class="p-section">
           <div class="p-section-head"><h3>${esc(item.title)}</h3><span class="mono p-muted">${esc(caseCode(state, item))}</span></div>
@@ -127,7 +127,7 @@
       </section>`;
     const recent=document.createElement('section');recent.className='p-section';
     recent.innerHTML=`<div class="p-section-head"><h3>Recent investigations</h3>${btn('Open existing case','open-module',{attrs:'data-module="cases"'})}</div><div class="p-inline-actions">${[...state.cases].sort((a,b)=>String(lastActivity(state,b)||'').localeCompare(String(lastActivity(state,a)||''))).slice(0,5).map(c=>btn(esc(c.title),'open-case',{attrs:`data-case="${esc(c.id)}"`})).join('')}</div><h4 class="p-subhead">Processing activity</h4><p>${state.localEvidence.filter(e=>e.status==='Processing').length} processing · ${state.localEvidence.filter(e=>e.status==='Failed').length} need retry · ${state.localEvidence.filter(e=>e.status==='Registered').length} registered, not processed</p>`;
-    $('moduleView').prepend(recent);
+    $('moduleView').querySelector('.p-strip').after(recent);
 
   }
 
@@ -146,7 +146,7 @@
         const f = findings(c), done = f.filter(x => statusFor(state, c, x) !== 'unreviewed').length;
         return {c, f: f.length, done, act: lastActivity(state, c)};
       }).sort((a, b) => sort === 'title' ? a.c.title.localeCompare(b.c.title) : sort === 'pending' ? (b.f - b.done) - (a.f - a.done) : String(b.act || '').localeCompare(String(a.act || '')));
-      $('caseTable').tBodies[0].innerHTML = rows.map(({c, f, done, act}) => `<tr class="p-row-link ${c.id === ui.caseRow ? 'is-selected' : ''}" tabindex="0" data-module-action="select-case-row" data-case="${esc(c.id)}" aria-selected="${c.id === ui.caseRow}"><td class="mono">${esc(caseCode(state, c))}</td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.kind)}</td><td class="num">${evidenceRecords(state, c).length}</td><td class="num">${f}</td><td><span class="p-progress" role="img" aria-label="${done} of ${f} reviewed"><span data-var-p="${f ? done / f : 0}"></span></span><span class="p-progress-text">${done} / ${f}</span></td><td class="mono p-nowrap">${esc(act ? when(act) : '—')}</td></tr>`).join('') || `<tr><td colspan="7">${empty('No matching cases', 'Try a different search term.')}</td></tr>`;
+      $('caseTable').tBodies[0].innerHTML = rows.map(({c, f, done, act}) => `<tr class="p-row-link ${c.id === ui.caseRow ? 'is-selected' : ''}" tabindex="0" data-module-action="select-case-row" data-case="${esc(c.id)}" aria-selected="${c.id === ui.caseRow}"><td class="mono">${esc(caseCode(state, c))}</td><td><strong>${esc(c.title)}</strong><small class="p-sub">${esc(meta(c).status||'Local investigation')}</small></td><td>${esc(c.kind)}</td><td class="num">${evidenceRecords(state, c).length}</td><td class="num">${f}</td><td><span class="p-progress" role="img" aria-label="${done} of ${f} reviewed"><span data-var-p="${f ? done / f : 0}"></span></span><span class="p-progress-text">${done} / ${f}</span></td><td class="mono p-nowrap">${esc(act ? when(act) : '—')}</td></tr>`).join('') || `<tr><td colspan="7">${empty('No matching cases', 'Try a different search term.')}</td></tr>`;
       const c = state.cases.find(x => x.id === ui.caseRow) || state.cases[0];
       $('caseInspector').innerHTML = `<h3>${esc(c.title)}</h3><p class="p-muted">${esc(c.summary)}</p>${metaList([['Case ID', `<span class="mono">${esc(caseCode(state, c))} · ${esc(c.id)}</span>`], ['Status', esc(meta(c).status || c.kind)], ['Participants', esc((meta(c).participants || []).join(', ') || '—')], ['Created', esc(meta(c).createdAt ? when(meta(c).createdAt) : '—')], ['Comparison basis', esc(provenanceOf(c))]])}<h4 class="p-subhead">Statements</h4><ul class="p-plain">${c.statements.map(s => `<li>${esc(s.label)} <span class="p-muted">· ${esc(s.type)}</span></li>`).join('')}</ul><div class="p-inline-actions">${btn('Open investigation', 'open-module-for-case', {variant: 'primary', attrs: `data-case="${esc(c.id)}" data-module="overview"`})}${btn('Case overview', 'open-case', {attrs: `data-case="${esc(c.id)}"`})}</div>`;
       icons();
@@ -166,7 +166,7 @@
     const state = readState(), item = current(state), records = evidenceRecords(state, item);
     if (!records.some(r => r.id === ui.evidence)) ui.evidence = records[0]?.id;
     const origins = [...new Set(records.map(r => r.origin))];
-    $('moduleView').innerHTML = `${head('Evidence', `${records.length} records · add files locally, then explicitly process the selected evidence`, `${btn('Add evidence', 'attach', {variant:'primary',ic:'plus'})}${btn('Process pending evidence','process-evidence',{ic:'play'})}`)}
+    $('moduleView').innerHTML = `${head('Evidence', `${records.length} records · add files locally, then explicitly process the selected evidence`, `${btn('Add evidence', 'attach', {variant:'primary',ic:'plus'})}${btn('Add typed note','typed-note',{ic:'file-text'})}${btn('Process pending evidence','process-evidence',{ic:'play'})}`)}
       <div class="p-toolbar"><label class="p-search">${icon('search')}<input id="evidenceSearch" type="search" placeholder="Search ID, name or type" aria-label="Search evidence"></label>
         <label class="p-field"><span>Origin</span><select id="evidenceFilter" aria-label="Filter by origin"><option value="all">All origins</option>${origins.map(o => `<option>${esc(o)}</option>`).join('')}</select></label></div>
       <div id="evidenceDrop" class="p-section evidence-drop" tabindex="0" role="button" aria-label="Add evidence by dropping files or choosing files">Drop supported files here or choose Add evidence. Files stay local until you select Process. Reattach original files after a reload to process or preview.</div><p id="evidenceProcessingState" role="status"></p><div class="p-split"><div class="p-split-main"><table class="p-table" id="evidenceTable"><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Origin</th><th scope="col">Processing status</th><th scope="col" class="num">Size</th></tr></thead><tbody></tbody></table></div>
@@ -181,12 +181,12 @@
       const med = st.map(s => C.media(item.id, s.id)).find(Boolean);
       $('evidenceInspector').innerHTML = `<h3>${esc(r.displayName)}</h3><p class="mono p-muted">${esc(r.id)}</p>
         ${med ? `<div class="p-preview">${med.type.startsWith('video/') ? `<video controls preload="metadata" src="${esc(med.url)}"></video>` : `<audio controls preload="metadata" src="${esc(med.url)}"></audio>`}<p class="p-muted">Session-only playback · ${esc(med.name)}</p></div>` : ''}
-        ${metaList([['File', esc(r.filename)], ['Type', esc(r.sourceType)], ['Origin', esc(r.origin)], ['Processing', esc(r.processing || '—')], ['Size', esc(bytes(r.size))], ['Registered', esc(r.uploadedAt ? when(r.uploadedAt) : '—')], ['Integrity', isHash(r.sha256) ? `<span class="mono p-break">${esc(r.sha256)}</span>` : esc(r.integrity)], ['Linked statements', st.length ? st.map(s => esc(s.label)).join('<br>') : '—']])}
+        <details><summary>Source metadata and integrity</summary>${metaList([['File', esc(r.filename)], ['Type', esc(r.sourceType)], ['Origin', esc(r.origin)], ['Processing', esc(r.processing || '—')], ['Size', esc(bytes(r.size))], ['Registered', esc(r.uploadedAt ? when(r.uploadedAt) : '—')], ['Integrity', isHash(r.sha256) ? `<span class="mono p-break">${esc(r.sha256)}</span>` : esc(r.integrity)], ['Linked statements', st.length ? st.map(s => esc(s.label)).join('<br>') : '—']])}</details>
         ${note('Browser-local metadata is not a verified chain of custody. Placeholder identifiers in fixture cases are not file hashes.')}
-        <div class="p-inline-actions">${btn('Integrity details', 'verify', {ic: 'shield-check'})}${st[0] ? btn(med ? 'Open in Interview Workstation' : 'Attach recording', med ? 'open-interview' : 'attach-media', {attrs: `data-statement="${esc(st[0].id)}"`}) : ''}</div>`;
+        <div class="p-inline-actions">${btn('Integrity details', 'verify', {ic: 'shield-check'})}${st[0] ? btn(med ? 'Open in Statements & Interviews' : 'Attach recording', med ? 'open-interview' : 'attach-media', {attrs: `data-statement="${esc(st[0].id)}"`}) : ''}</div>`;
       if(r){
         const file=C.evidenceFile(item.id,r.id),controls=document.createElement('div');controls.className='p-inline-actions';
-        controls.innerHTML=`${state.localEvidence.some(e=>e.id===r.id&&e.caseId===item.id)?btn(r.status==='Failed'?'Retry processing':'Process this evidence','process-evidence',{attrs:`data-id="${esc(r.id)}"`}):''}${file?btn('Preview original file','preview-evidence',{attrs:`data-id="${esc(r.id)}"`}):btn('Reattach original file','attach',{variant:'quiet'})}`;
+        controls.innerHTML=`${r.sourceUrl?`<a class="p-btn p-btn-quiet" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open original source</a>`:''}${state.localEvidence.some(e=>e.id===r.id&&e.caseId===item.id)?btn(r.status==='Failed'?'Retry processing':'Process this evidence','process-evidence',{attrs:`data-id="${esc(r.id)}"`}):''}${file?btn('Preview original file','preview-evidence',{attrs:`data-id="${esc(r.id)}"`}):btn('Reattach original file','attach',{variant:'quiet'})}`;
         $('evidenceInspector').prepend(controls);
         if(r.error){const error=document.createElement('p');error.className='p-note warn';error.textContent=r.error;$('evidenceInspector').prepend(error);}
       }
@@ -200,7 +200,7 @@
     draw();
   }
 
-  /* ---------- 04 Interview Workstation ---------- */
+  /* ---------- 04 Statements & Interviews ---------- */
   function renderInterviews() {
     const state = readState(), item = current(state);
     if(!item.statements.length){$('moduleView').innerHTML=`${head('Statements & Interviews',esc(item.title),btn('Add evidence','attach',{variant:'primary'}))}${empty('No extracted statements yet','Add evidence and process it in Evidence.')}${btn('Open Evidence','open-module',{attrs:'data-module="evidence"'})}`;return;}
@@ -242,10 +242,10 @@
     $('iwTranscript').addEventListener('click', e => { const w = e.target.closest('.word'); if (w && player) { player.currentTime = Number(w.dataset.start); player.play().catch(() => {}); } });
   }
 
-  /* ---------- 05 Comparison Lab ---------- */
+  /* ---------- 05 Statement Comparison ---------- */
   function renderComparison() {
     const state = readState(), item = current(state), list = findings(item);
-    let index = Math.min(ui.finding[item.id] ?? 0, Math.max(0, list.length - 1));
+    let index = Math.min(Math.max(0,ui.finding[item.id] ?? 0), Math.max(0, list.length - 1));
     ui.finding[item.id] = index;
     const filter = ui.filters[item.id] || 'all';
     const counts = Object.fromEntries(Object.keys(labels).map(k => [k, list.filter(f => statusFor(state, item, f) === k).length]));
@@ -263,13 +263,13 @@
         ${prev ? `<p class="p-context"><span class="mono">${esc(prev.cue)}</span> ${esc(prev.text)}</p>` : ''}
         <blockquote class="p-quote">${mark(seg.text, ref.value)}</blockquote>
         ${next ? `<p class="p-context"><span class="mono">${esc(next.cue)}</span> ${esc(next.text)}</p>` : ''}
-        <footer>${btn('Open source', 'open-source', {variant: 'quiet', ic: 'arrow-up-right', attrs: `data-statement="${esc(st.id)}" data-segment="${ref.segmentIndex}"`})}${st.processing ? btn('Play', 'play-ref', {variant: 'quiet', ic: 'play', attrs: `data-statement="${esc(st.id)}"`}) : ''}</footer></section>`;
+        <footer>${btn('Open source', 'open-source', {variant: 'quiet', ic: 'arrow-up-right', attrs: `data-statement="${esc(st.id)}" data-segment="${ref.segmentIndex}"`})}${st.processing ? btn('Play', 'play-ref', {variant: 'quiet', ic: 'play', attrs: `data-statement="${esc(st.id)}" data-segment="${ref.segmentIndex}"`}) : ''}</footer></section>`;
     };
     $('moduleView').innerHTML = `${head(activeModule==='reviews'?'Review Findings':'Statement Comparison', `${esc(item.title)} · ${esc(provenanceOf(item))}`, btn(activeModule==='reviews'?'Prepare report':'Review this finding','open-module',{variant:'primary',attrs:`data-module="${activeModule==='reviews'?'reports':'reviews'}"`}))}
       <div class="p-lab">
         <nav class="p-lab-list" aria-label="Findings">
-          <label class="p-field p-field-block"><span>Show</span><select id="labFilter" aria-label="Filter findings"><option value="all">All findings (${list.length})</option>${Object.keys(labels).map(k => `<option value="${k}" ${filter === k ? 'selected' : ''}>${labels[k]} (${counts[k]})</option>`).join('')}</select></label>
-          <ol>${list.map((x, i) => { const xs = statusFor(state, item, x); return (filter !== 'all' && xs !== filter) ? '' : `<li><button type="button" class="p-lab-item ${i === index ? 'is-selected' : ''}" data-module-action="lab-select" data-index="${i}" aria-current="${i === index}"><span class="mono">${fid(i)}</span><strong>${esc(x.event)}</strong><small>${esc(x.property)}</small>${status(xs)}</button></li>`; }).join('')}</ol>
+          <label class="p-field p-field-block"><span>Show</span><select id="labFilter" aria-label="Filter findings"><option value="all">All findings (${list.length})</option><option value="reviewed" ${filter==='reviewed'?'selected':''}>Reviewed</option>${Object.keys(labels).map(k => `<option value="${k}" ${filter === k ? 'selected' : ''}>${labels[k]} (${counts[k]})</option>`).join('')}</select></label>
+          <ol>${list.map((x, i) => { const xs = statusFor(state, item, x); return (filter !== 'all' && (filter==='reviewed'?xs==='unreviewed':xs!==filter)) ? '' : `<li><button type="button" class="p-lab-item ${i === index ? 'is-selected' : ''}" data-module-action="lab-select" data-index="${i}" aria-current="${i === index}"><span class="mono">${fid(i)}</span><strong>${esc(x.event)}</strong><small>${esc(x.property)}</small>${status(xs)}</button></li>`; }).join('')}</ol>
         </nav>
         <section class="p-lab-main" aria-label="Finding ${fid(index)}">
           <header class="p-lab-head"><div><p class="mono p-muted">${fid(index)} · ${index + 1} of ${list.length}</p><h3>${esc(f.event)}</h3><p>${esc(f.property)}</p></div><div class="p-lab-nav">${btn('Previous', 'lab-step', {variant: 'quiet', ic: 'chevron-left', attrs: `data-step="-1" ${index === 0 ? 'disabled' : ''}`})}${btn('Next', 'lab-step', {variant: 'quiet', ic: 'chevron-right', attrs: `data-step="1" ${index === list.length - 1 ? 'disabled' : ''}`})}</div></header>
@@ -303,11 +303,11 @@
     const lo = Math.min(...timed.map(e => clock(e.reportedTime))) - .25, hi = Math.max(...timed.map(e => clock(e.reportedTime))) + .25;
     const lane = e => item.statements.find(s => s.id === e.statementId)?.label || e.sourceId;
     const lanes = [...new Set(events.map(lane))];
-    $('moduleView').innerHTML = `${head('Timeline Analysis', `${events.length} reported events · times as stated by each source · recordings are not synchronized`, btn('Case workspace', 'open-case-tab', {ic: 'arrow-up-right', attrs: 'data-tab="timeline"'}))}
+    $('moduleView').innerHTML = `${head('Timeline Analysis', `${events.length} reported events · times as stated by each source · recordings are not synchronized`, btn('Inspect statements','open-module',{ic:'arrow-up-right',attrs:'data-module="interviews"'}))}
       ${events.length ? `${timed.length >= 2 ? `<section class="p-section"><div class="p-section-head"><h3>Stated clock times</h3><span class="p-muted p-small">Only events with an explicit clock time are placed on the axis</span></div>
         <div class="p-chrono" role="img" aria-label="Reported events by stated clock time">${lanes.map(l => `<div class="p-chrono-lane"><span class="p-chrono-label">${esc(l)}</span><div class="p-chrono-track">${timed.filter(e => lane(e) === l).map(e => `<button type="button" class="p-chrono-pt" data-var-x="${((clock(e.reportedTime) - lo) / (hi - lo)) * 100}%" data-module-action="open-event" data-statement="${esc(e.statementId)}" data-segment="${e.segmentIndex ?? 0}" title="${esc(e.reportedTime)} · ${esc(e.description)} (${esc(e.precision)})"><span class="mono">${esc(e.reportedTime)}</span></button>`).join('')}</div></div>`).join('')}</div></section>` : ''}
         <section class="p-section"><div class="p-section-head"><h3>All reported events</h3></div><table class="p-table"><thead><tr><th scope="col">Stated time</th><th scope="col">Precision</th><th scope="col">Event</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col"><span class="sr-only">Open</span></th></tr></thead><tbody>${[...timed.sort((a, b) => clock(a.reportedTime) - clock(b.reportedTime)), ...untimed].map(e => `<tr><td class="mono">${esc(e.reportedTime)}</td><td>${e.precision === 'Unknown' ? '<span class="p-flag">Unknown</span>' : esc(e.precision)}</td><td>${esc(e.description)}</td><td>${esc(e.category)}</td><td>${esc(lane(e))} <span class="mono p-muted">${esc(e.sourceId)}</span></td><td>${btn('Source', 'open-event', {variant: 'quiet', ic: 'arrow-up-right', attrs: `data-statement="${esc(e.statementId)}" data-segment="${e.segmentIndex ?? 0}"`})}</td></tr>`).join('')}</tbody></table>
-        ${untimed.length ? note(`${untimed.length} event${untimed.length === 1 ? ' has' : 's have'} no explicit clock time (relative or unknown). They are listed, not placed on the axis.`) : ''}</section>` : empty('No events registered for this case', 'Events are registered from annotated claims. Recording offsets in the Interview Workstation are relative to each recording and are not a chronology.')}`;
+        ${untimed.length ? note(`${untimed.length} event${untimed.length === 1 ? ' has' : 's have'} no explicit clock time (relative or unknown). They are listed, not placed on the axis.`) : ''}</section>` : empty('No events registered for this case', 'Events are registered from annotated claims. Recording offsets in the Statements & Interviews are relative to each recording and are not a chronology.')}`;
   }
 
   /* ---------- 07 Relationship Explorer ---------- */
@@ -348,10 +348,10 @@
     };
     $('moduleView').innerHTML = `${head('Source Coverage', `${topics.length} topics × ${item.statements.length} statements · based on annotated claims`)}
       ${topics.length ? `<div class="p-legend"><span><span class="p-cov p-cov-yes" aria-hidden="true"></span>Addressed</span><span><span class="p-cov p-cov-diff" aria-hidden="true"></span>Addressed · differs from another source</span><span><span class="p-cov p-cov-no" aria-hidden="true"></span>Not addressed (not the same as a contradiction)</span></div>
-      <div class="p-scroll"><table class="p-table p-matrix"><thead><tr><th scope="col">Topic</th>${item.statements.map((s, i) => `<th scope="col"><span class="p-source-key">${String.fromCharCode(65 + i)}</span> ${esc(s.label)}</th>`).join('')}</tr></thead><tbody>${topics.map(t => `<tr><th scope="row">${esc(t)}</th>${item.statements.map(st => { const c = cell(t, st); const cls = c.claims.length ? (c.differs ? 'diff' : 'yes') : 'no'; return `<td><button type="button" class="p-cov-cell" data-module-action="open-statement" data-statement="${esc(st.id)}"><span class="p-cov p-cov-${cls}" aria-hidden="true"></span><span>${c.claims.length ? esc(c.claims.map(x => x.value).join('; ')) : 'Not addressed'}</span>${c.differs ? '<small>differs</small>' : ''}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : empty('No annotated topics', item.meta?.awsComparison ? 'This case uses model-suggested comparisons without annotated topics. Use the Comparison Lab.' : 'Coverage is computed from annotated claims; this case has none.')}`;
+      <div class="p-scroll"><table class="p-table p-matrix"><thead><tr><th scope="col">Topic</th>${item.statements.map((s, i) => `<th scope="col"><span class="p-source-key">${String.fromCharCode(65 + i)}</span> ${esc(s.label)}</th>`).join('')}</tr></thead><tbody>${topics.map(t => `<tr><th scope="row">${esc(t)}</th>${item.statements.map(st => { const c = cell(t, st); const cls = c.claims.length ? (c.differs ? 'diff' : 'yes') : 'no'; return `<td><button type="button" class="p-cov-cell" data-module-action="open-statement" data-statement="${esc(st.id)}"><span class="p-cov p-cov-${cls}" aria-hidden="true"></span><span>${c.claims.length ? esc(c.claims.map(x => x.value).join('; ')) : 'Not addressed'}</span>${c.differs ? '<small>differs</small>' : ''}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : empty('No annotated topics', item.meta?.awsComparison ? 'This case uses model-suggested comparisons without annotated topics. Use the Statement Comparison.' : 'Coverage is computed from annotated claims; this case has none.')}`;
   }
 
-  /* ---------- 09 Review Center ---------- */
+  /* ---------- 09 Review Findings ---------- */
   function renderReviews(){renderComparison();}
 
   /* ---------- 10 Reports & Exports ---------- */
@@ -364,7 +364,7 @@
       <section id="rep-summary"><h3><span class="mono">1</span> Summary</h3><p>${esc(item.summary)}</p></section>
       <section id="rep-sources"><h3><span class="mono">2</span> Source inventory</h3><table class="p-table p-table-doc"><thead><tr><th scope="col">ID</th><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Integrity</th></tr></thead><tbody>${records.map(r => `<tr><td class="mono">${esc(r.id)}</td><td>${esc(r.displayName)}</td><td>${esc(r.sourceType)}</td><td>${isHash(r.sha256) ? `<span class="mono">${esc(shortHash(r.sha256))}</span>` : esc(r.integrity)}</td></tr>`).join('')}</tbody></table></section>
       <section id="rep-findings"><h3><span class="mono">3</span> Findings and review decisions</h3>${list.length ? list.map((f, i) => { const s = statusFor(state, item, f); return `<div class="p-doc-finding"><h4><span class="mono">${fid(i)}</span> ${esc(f.event)} · ${esc(f.property)}</h4>${f.refs.map(r => `<p class="p-doc-ref"><span class="mono">${esc(r.statementId)} · ${esc(r.cue)}</span> ${esc(r.label)}</p><blockquote>${mark(item.statements.find(x => x.id === r.statementId).segments[r.segmentIndex].text, r.value)}</blockquote>`).join('')}${metaList([['Decision', status(s)], ['Rationale', esc(rv.rationales?.[f.id] || 'Not recorded')]])}</div>`; }).join('') : '<p>No comparison findings for this case. This does not establish consistency or completeness.</p>'}</section>
-      <section id="rep-method"><h3><span class="mono">4</span> Methodology</h3><p>${item.meta?.awsComparison ? 'Comparison candidates were suggested by Amazon Bedrock. Each quotation was verified to occur in the cited source segment before display; candidates whose quotations could not be verified were excluded.' : 'Findings compare human-annotated claims: the same event and property with different stated values across two statements.'} Automatic transcripts, where present, were produced by Amazon Transcribe and must be verified against playback. The reviewer, not the software, records each decision.</p></section>
+      <section id="rep-notes"><h3>Statement notes</h3>${item.statements.map(st=>`<h4>${esc(st.label)}</h4><p>${esc(rv.notes?.[st.id]||'No reviewer note recorded.')}</p>`).join('')}</section><section id="rep-method"><h3><span class="mono">4</span> Methodology</h3><p>${item.meta?.awsComparison ? 'Comparison candidates were suggested by Amazon Bedrock. Each quotation was verified to occur in the cited source segment before display; candidates whose quotations could not be verified were excluded.' : 'Findings compare human-annotated claims: the same event and property with different stated values across two statements.'} Automatic transcripts, where present, were produced by Amazon Transcribe and must be verified against playback. The reviewer, not the software, records each decision.</p></section>
       <section id="rep-limits"><h3><span class="mono">5</span> Limitations</h3><ul><li>A difference is a lead for review. It does not establish deception, credibility or guilt.</li><li>Speaker labels from transcription are not identities.</li><li>The review history is browser-local and editable. It is not a certified chain of custody.</li><li>Media files are not included in exports.</li></ul></section>
       <section id="rep-history"><h3><span class="mono">6</span> Review history</h3>${(rv.audit || []).length ? `<table class="p-table p-table-doc"><thead><tr><th scope="col">Time</th><th scope="col">Action</th></tr></thead><tbody>${rv.audit.slice(-15).reverse().map(a => `<tr><td class="mono p-nowrap">${esc(when(a.at))}</td><td>${esc(a.action)}</td></tr>`).join('')}</tbody></table>` : '<p>No recorded actions.</p>'}</section>
       <footer class="p-doc-foot"><span>${esc(item.title)} · ${esc(caseCode(state, item))}</span><span>Prepared with TruStory · advisory, human-reviewed</span></footer>
@@ -374,12 +374,12 @@
     const state = readState(), item = current(state), exp = exportsFor(state, item);
     const readiness=W.progress(item,review(state,item.id),state.localEvidence.filter(e=>e.caseId===item.id));
     $('moduleView').innerHTML = `${head('Reports', `${esc(item.title)} · report generated from the current review state`)}
-      <div class="p-report">
+      <section class="p-section"><h3>${readiness.reportReady?'Ready for reviewer sign-off':'Draft report'}</h3><p>${readiness.pending} unreviewed · ${readiness.context} need additional context. Export is available at any stage.</p>${btn('Review outstanding findings','open-module',{attrs:'data-module="reviews"'})}</section><div class="p-report">
         <nav class="p-report-nav" aria-label="Report sections"><h4 class="p-subhead">Sections</h4><ol>${[['rep-summary', 'Summary'], ['rep-sources', 'Source inventory'], ['rep-findings', 'Findings and decisions'], ['rep-method', 'Methodology'], ['rep-limits', 'Limitations'], ['rep-history', 'Review history']].map(([id, t], i) => `<li><a href="#${id}"><span class="mono">${i + 1}</span>${t}</a></li>`).join('')}</ol></nav>
         <div class="p-report-page">${reportDocument(state, item)}</div>
         <aside class="p-inspector" aria-label="Export">
           <h3>Export</h3>
-          <div class="p-export"><strong>Print or save as PDF</strong><p class="p-muted p-small">Uses the browser’s print dialog with a print layout for this document.</p>${btn('Print report', 'print-report', {variant: 'primary', ic: 'printer'})}</div>
+          <div class="p-export"><strong>Print or save as PDF</strong><p class="p-muted p-small">Uses the browser’s print dialog with a print layout for this document.</p>${btn('Print report', 'print-report', {variant: 'primary', ic: 'printer'})}${btn('Download HTML','download-html',{ic:'download'})}</div>
           <div class="p-export"><strong>JSON bundle</strong><p class="p-muted p-small">Case, findings, decisions, rationale and audit history. Recordings are not included.</p>${btn('Download JSON', 'export-json', {ic: 'download'})}</div>
           <h4 class="p-subhead">Export history</h4>${exp.length ? `<ol class="p-trail">${exp.slice(-5).reverse().map(a => `<li><time class="mono">${esc(when(a.at))}</time><span>JSON bundle exported</span></li>`).join('')}</ol>` : '<p class="p-muted p-small">No exports for this case.</p>'}
           <p class="p-muted p-small">Word and other formats are not implemented.</p>
@@ -436,7 +436,7 @@
   const renderers={command:renderCommand,cases:renderCases,overview:renderOverview,evidence:renderEvidence,interviews:renderInterviews,comparison:renderComparison,timeline:renderTimeline,relationships:renderRelationships,coverage:renderCoverage,reviews:renderReviews,reports:renderReports,audit:renderAudit,admin:renderAdmin};
   function saveNavigation(){try{localStorage.setItem(navigationKey,JSON.stringify({caseId:moduleCaseId,view:activeModule,analysisView,finding:ui.finding,statement:ui.statement,filters:ui.filters}));}catch{}}
   function renderModule(view){
-    positions.set(moduleCaseId+'/'+activeModule,window.scrollY);
+    if(renderedKey)positions.set(renderedKey,window.scrollY);
     if(view==='casework')view='overview';if(view==='analysis')view=analysisView;
     if(W.analysisViews.includes(view))analysisView=view;
     if(!renderers[view])view='overview';
@@ -451,14 +451,14 @@
     }
     document.querySelectorAll('#moduleView [data-var-p]').forEach(el=>el.style.setProperty('--p',el.dataset.varP));document.querySelectorAll('#moduleView [data-var-x]').forEach(el=>el.style.setProperty('--x',el.dataset.varX));
     document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===W.route(view).workspace;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    attachCasePicker();icons();updateHeaderCase();saveNavigation();
+    attachCasePicker();icons();updateHeaderCase();saveNavigation();renderedKey=moduleCaseId+'/'+view;
     requestAnimationFrame(()=>window.scrollTo(0,positions.get(moduleCaseId+'/'+view)||0));
   }
   function selectLegacyCase(id){suppressCaseSelection=true;try{C.selectCase(id);}finally{suppressCaseSelection=false;}}
   function openCase(id=moduleCaseId,tab='overview',index=null){setCase(id);selectLegacyCase(id);if(index!==null)ui.finding[id]=index;renderModule(({findings:'reviews',statements:'interviews',timeline:'timeline',sources:'audit'})[tab]||'overview');}
   function openSource(statementId,segment){
     returnContext={caseId:moduleCaseId,view:activeModule,index:ui.finding[moduleCaseId]||0};ui.statement[moduleCaseId]=statementId;renderModule('interviews');
-    requestAnimationFrame(()=>{const node=$('iwseg-'+segment);if(node){node.classList.add('source-focus');node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'center'});}});
+    const node=$('iwseg-'+segment);if(node){node.classList.add('source-focus');node.tabIndex=-1;node.focus({preventScroll:true});requestAnimationFrame(()=>node.scrollIntoView({block:'center'}));}
   }
   C.navigate=(view,caseId)=>{if(caseId)setCase(caseId);renderModule(view);};
   C.showTab=tab=>openCase(moduleCaseId,tab);C.showStatement=id=>{ui.statement[moduleCaseId]=id;renderModule('interviews');};
@@ -485,7 +485,7 @@
   }
   function openCommand() {
     const navIcons = {overview:'folder-open',analysis:'columns-3',command: 'layout-dashboard', cases: 'briefcase-business', evidence: 'archive', interviews: 'mic-2', comparison: 'columns-3', timeline: 'milestone', relationships: 'share-2', coverage: 'table-2', reviews: 'clipboard-check', reports: 'file-output', audit: 'shield-check', admin: 'settings'};
-    const commands = [...views.map(v => [v, `Open ${viewNames[v]}`, navIcons[v]]), ['casework', 'Open case workspace', 'folder-open']];
+    const commands = [...[...views,...W.analysisViews].map(v => [v, `Open ${viewNames[v]}`, navIcons[v]]), ['casework', 'Open case workspace', 'folder-open']];
     const renderCommands = () => {
       const query = $('commandInput').value.trim().toLowerCase();
       const visible = commands.filter(command => `${command[0]} ${command[1]}`.toLowerCase().includes(query));
@@ -506,6 +506,7 @@
     setTimeout(done, 1500);
   }
   const actions = {
+    'typed-note':()=>{const dialog=$('typedEvidenceDialog');dialog.dataset.case=moduleCaseId;dialog.showModal();},
     'compare-case':()=>C.compareActiveCase?.(),
     'open-module': t => renderModule(t.dataset.module),
     'open-module-for-case': t => { setCase(t.dataset.case); selectLegacyCase(t.dataset.case); renderModule(t.dataset.module); },
@@ -517,11 +518,11 @@
     'lab-step': t => { ui.finding[moduleCaseId] = Math.max(0,(ui.finding[moduleCaseId] || 0) + Number(t.dataset.step)); renderModule(activeModule); },
     'open-source': t => openSource(t.dataset.statement, Number(t.dataset.segment)),
     'return-finding':()=>{if(!returnContext||returnContext.caseId!==moduleCaseId)return;ui.finding[moduleCaseId]=returnContext.index;renderModule(returnContext.view);},
-    'statement-comparisons':t=>{const i=findings(current()).findIndex(f=>f.refs.some(r=>r.statementId===t.dataset.statement));if(i>=0)ui.finding[moduleCaseId]=i;renderModule('comparison');},
+    'statement-comparisons':t=>{const i=findings(current()).findIndex(f=>f.refs.some(r=>r.statementId===t.dataset.statement));if(i<0){C.notify('No current comparisons reference this statement. Run analysis after processing additional sources.');return;}ui.finding[moduleCaseId]=i;renderModule('comparison');},
     'next-pending':()=>{const state=readState(),item=current(),list=findings(item),at=ui.finding[item.id]||0;const order=[...list.keys()].filter(i=>i>at).concat([...list.keys()].filter(i=>i<=at));const next=order.find(i=>statusFor(state,item,list[i])==='unreviewed');if(next===undefined){renderModule('reports');return;}ui.finding[item.id]=next;renderModule('reviews');},
-    'process-evidence':t=>{if(C.processEvidence)C.processEvidence(moduleCaseId,t.dataset.id);},
+    'process-evidence':t=>C.processEvidence?.(moduleCaseId,t.dataset.id),
     'preview-evidence':t=>{const file=C.evidenceFile(moduleCaseId,t.dataset.id);if(!file)return C.notify('Reattach the original file to preview it.');const url=URL.createObjectURL(file);const dialog=$('evidencePreview');$('evidencePreviewTitle').textContent=file.name;const area=$('evidencePreviewContent');area.replaceChildren();if(file.type.startsWith('audio/')||file.type.startsWith('video/')){const player=document.createElement(file.type.startsWith('audio/')?'audio':'video');player.controls=true;player.src=url;area.append(player);}else if(file.type.startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=file.name;area.append(img);}else if(/\.txt$/i.test(file.name)){file.text().then(text=>{area.textContent=text;});}else{const link=document.createElement('a');link.href=url;link.download=file.name;link.textContent='Download original for inspection';area.append(link);}dialog.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});dialog.showModal();},
-    'play-ref': t => { ui.statement[moduleCaseId] = t.dataset.statement; renderModule('interviews'); setTimeout(() => $('iwPlayer')?.play().catch(() => {}), 50); },
+    'play-ref':t=>{openSource(t.dataset.statement,Number(t.dataset.segment)||0);const p=$('iwPlayer');if(!p)return;const st=current().statements.find(s=>s.id===t.dataset.statement),start=st.segments[Number(t.dataset.segment)||0].start;const play=()=>{p.currentTime=start;p.play().catch(()=>{});};if(p.readyState)play();else p.addEventListener('loadedmetadata',play,{once:true});},
     'open-event': t => openSource(t.dataset.statement, Number(t.dataset.segment)),
     'open-statement': t => { ui.statement[moduleCaseId] = t.dataset.statement; renderModule('interviews'); },
     'open-case-statement': t => { ui.statement[moduleCaseId] = t.dataset.statement; renderModule('interviews'); },
@@ -535,15 +536,16 @@
     'attach-media': t => C.attachMedia(moduleCaseId, t.dataset.statement),
     'open-report': () => { C.openReport(moduleCaseId); },
     'print-report': () => printReport(),
+    'download-html':async()=>{const styles=await Promise.all(['/design/tokens.css','/design/product.css'].map(url=>fetch(url).then(r=>{if(!r.ok)throw new Error('Report styles unavailable');return r.text();})));const html='<!doctype html><html lang="en"><meta charset="utf-8"><title>TruStory case report</title><style>'+styles.join('\n')+'</style><body>'+reportDocument(readState(),current())+'</body></html>';const url=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');a.href=url;a.download='trustory-'+moduleCaseId+'-report.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},
     'export-json': () => C.exportCase(moduleCaseId),
     'attach': () => $('evidenceInput').click(),
-    'verify': () => C.notify('Fixture records carry placeholder identifiers, not file hashes. Recorded SHA-256 values are compared with attached files in the Interview Workstation.'),
+    'verify': () => C.notify('Fixture records carry placeholder identifiers, not file hashes. Recorded SHA-256 values are compared with attached files in the Statements & Interviews.'),
     'reset-demo': () => C.resetReviews(),
     'create-case': () => { if (!$('createCaseDialog').open) $('createCaseDialog').showModal(); },
     'import-case': () => $('importInput').click(),
     'open-settings': () => $('settingsDialog').showModal(),
     'open-about': () => $('aboutDialog').showModal(),
-    'open-cloud': () => $('cloudDialog').showModal(),
+    'open-cloud':()=>renderModule('evidence'),
     'admin-aws': async t => {
       t.disabled = true; $('adminAws').textContent = 'Checking…';
       try { const r = await fetch('/api/aws/status', {cache: 'no-store', signal: AbortSignal.timeout(15000)}); const s = await r.json(); $('adminAws').textContent = s.connected ? `Connected · ${s.role} · ${s.region}` : (s.message || 'Not connected'); }
@@ -556,13 +558,13 @@
     if (!target || target.disabled) return;
     if (target.tagName === 'A') return;
     const fn = actions[target.dataset.moduleAction];
-    if (fn) { event.preventDefault(); fn(target); }
+    if (fn) {event.preventDefault();try{const result=fn(target);if(result?.catch)result.catch(error=>C.notify(error.message||'The action could not complete.'));}catch(error){C.notify(error.message||'The action could not complete.');}}
   });
   $('moduleView').addEventListener('keydown', event => {
     const row = event.target.closest('tr[data-module-action]');
     if (row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); row.click(); return; }
   });
-  // j / k step through findings in the Comparison Lab (ignored while typing or with a dialog open).
+  // j / k step through findings in the Statement Comparison (ignored while typing or with a dialog open).
   document.addEventListener('keydown', event => {
     if (!['comparison','reviews'].includes(activeModule) || event.metaKey || event.ctrlKey || event.altKey || (event.key !== 'j' && event.key !== 'k')) return;
     if (event.target.closest?.('textarea, input, select, [contenteditable="true"]') || document.querySelector('dialog[open]')) return;
@@ -576,6 +578,7 @@
   $('contextCasePicker').addEventListener('change',event=>{setCase(event.target.value);returnContext=null;renderModule(activeModule);});
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => renderModule(button.dataset.view)));
   $('mobileModulePicker').addEventListener('change', event => { event.target.value === 'casework' ? openCase() : renderModule(event.target.value); });
+  document.querySelector('.wordmark').addEventListener('click',e=>{e.preventDefault();renderModule('command');});
   $('globalSearch').addEventListener('keydown', event => { if (event.key === 'Enter') openSearch(event.target.value); });
   $('commandButton').addEventListener('click', openCommand);
   document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openCommand(); } });
@@ -584,6 +587,7 @@
   const setCollapsed = on => { document.body.classList.toggle('nav-collapsed', on); collapse?.setAttribute('aria-pressed', String(on)); collapse?.setAttribute('aria-label', on ? 'Expand navigation' : 'Collapse navigation'); try { localStorage.setItem('trustory-nav-collapsed', on ? '1' : ''); } catch {} };
   collapse?.addEventListener('click', () => setCollapsed(!document.body.classList.contains('nav-collapsed')));
   try { if (localStorage.getItem('trustory-nav-collapsed') === '1') setCollapsed(true); } catch {}
+  $('typedEvidenceForm').addEventListener('submit',async event=>{event.preventDefault();const text=$('typedEvidenceText').value.trim();if(!text)return;const caseId=$('typedEvidenceDialog').dataset.case;try{await C.registerFiles(caseId,[new File([text],($('typedEvidenceName').value.trim()||'Typed note')+'.txt',{type:'text/plain'})]);$('typedEvidenceDialog').close();$('typedEvidenceText').value='';setCase(caseId);renderModule('evidence');}catch(error){C.notify(error.message);}});
   $('evidenceInput').addEventListener('change',async event=>{const files=[...event.target.files];event.target.value='';if(!files.length)return;const id=moduleCaseId;try{await C.registerFiles(id,files);setCase(id);renderModule('evidence');C.notify('Evidence registered. Process it to create statements.');}catch(error){C.notify(error.message);}});
   $('createCaseForm').addEventListener('submit', event => {
     event.preventDefault();

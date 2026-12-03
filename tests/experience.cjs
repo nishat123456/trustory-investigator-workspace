@@ -3,6 +3,7 @@
 //   PLAYWRIGHT_MODULE=/path/to/playwright-core CHROME_PATH=/path/to/chrome TRUSTORY_URL=http://127.0.0.1:4174 node tests/experience.cjs
 // Set TRUSTORY_LIVE=1 to also run the live extraction check (calls Amazon Textract once; a fraction of a cent).
 const assert = require('node:assert/strict');
+const fs=require('node:fs/promises');const path=require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.TRUSTORY_URL || 'http://127.0.0.1:4174';
 const results = [];
@@ -69,17 +70,18 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await page.mouse.move(960, 500); await page.mouse.wheel(0, 2400); await wait(600);
     check('page does not advance while the product is interactive', Math.abs((await page.evaluate(() => scrollY)) - savedY) < 2);
     const frame = page.frameLocator('#appFrame');
-    await frame.locator('[data-decision="0"]').selectOption('needs-context');
-    await frame.locator('[data-rationale="0"]').fill('Gate state differs between accounts A and B. Verify against an independent source.');
-    await frame.locator('[data-rationale="0"]').blur();
-    await frame.locator('#reportButton').click();
-    const report = await frame.locator('#reportContent').innerText();
+    await frame.locator('.p-decision').filter({hasText:'Needs context'}).click();
+    await frame.locator('#labRationale').fill('Gate state differs between accounts A and B. Verify against an independent source.');
+    await frame.locator('#labRationale').blur();
+    await frame.locator('.product-nav [data-view="reports"]').click();
+    const report = await frame.locator('#reportDoc').innerText();
     check('report generated inside the embedded product', /Needs context/.test(report) && /independent source/.test(report));
-    await frame.locator('#reportDialog [data-close], #reportDialog button:has-text("Close")').first().click().catch(() => {});
+    await fs.mkdir(path.join(__dirname,'../qa/workflow'),{recursive:true});await page.screenshot({path:path.join(__dirname,'../qa/workflow/journey-f-embedded.png')});
+
     const demoStore = await page.evaluate(() => localStorage.getItem('trustory-demo-workspace-v1'));
     check('demo review saved only in the isolated demo workspace', /needs-context/.test(demoStore || '') && (await page.evaluate(() => localStorage.getItem('trustory-review-v3'))) === before);
     const download = page.waitForEvent('download', {timeout: 5000}).catch(() => null);
-    await frame.locator('#exportButton').click();
+    await frame.locator('[data-module-action="export-json"]').click();
     const file = await download;
     check('JSON export downloads from the embedded product', file && /trustory-north-entrance-ten-review\.json/.test(file.suggestedFilename()), file?.suggestedFilename());
     await page.locator('#exitDemo').click(); await wait(1200);

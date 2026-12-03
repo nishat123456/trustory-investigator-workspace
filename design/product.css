@@ -438,7 +438,12 @@ body.motion-paused dialog[open] { animation: none; }
 [data-embed="1"] .nav-links .text-button, [data-embed="1"] #presentationButton, [data-embed="1"] .session-status { display: none; }
 
 /* Case workflow structure. Existing palette, typography and surface tokens are retained. */
-.case-workflow,.analysis-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin:0 0 18px;border-bottom:1px solid var(--ts-border)}
+.case-workflow,.analysis-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin:0 0 18px;border-bottom:1px solid var(--ts-rule)}
 .case-workflow .p-btn{display:block;text-align:left;flex:1;min-width:120px}.case-workflow small{display:block;font-weight:400;margin-top:4px}
-.analysis-tabs .p-btn{flex:0 1 auto}.app-case select{max-width:180px;border:1px solid var(--ts-border);background:var(--ts-surface);color:inherit;font:inherit;padding:3px;border-radius:4px}#headerStage{font-size:11px}.evidence-drop{border-style:dashed;cursor:pointer}#evidencePreviewContent img,#evidencePreviewContent video{max-width:100%}.p-inspector details{margin:14px 0}.p-inspector summary{cursor:pointer;font-weight:500}.mobile-case-switcher{position:relative;z-index:1}
+.analysis-tabs .p-btn{flex:0 1 auto}.app-case select{max-width:180px;border:1px solid var(--ts-rule);background:var(--ts-surface);color:inherit;font:inherit;padding:3px;border-radius:4px}#headerStage{font-size:11px}.evidence-drop{border-style:dashed;cursor:pointer}#evidencePreviewContent img,#evidencePreviewContent video{max-width:100%}.p-inspector details{margin:14px 0}.p-inspector summary{cursor:pointer;font-weight:500}.mobile-case-switcher{position:relative;z-index:1}
 @media(max-width:700px){.app-case select{max-width:110px}.case-workflow .p-btn{min-width:95px}.analysis-tabs{gap:4px}#headerStage{display:none}}
+/* Keep wide source tables inside the report sheet on narrow displays. */
+.p-doc{min-width:0;overflow-wrap:anywhere}.p-doc section{overflow-x:auto}.p-report-page{min-width:0}
+/* The case switcher occupies the existing header context slot, without duplicating its label. */
+.app-location{max-width:440px;flex:0 1 440px;align-items:center}.app-case{align-items:center;flex:1;overflow:visible}.app-case-label{display:none}#headerCase{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.app-case #contextCasePicker{background:var(--ts-nav-hover);color:inherit;border-color:var(--ts-nav-selected);max-width:220px;min-width:0;width:100%;height:30px;padding:3px 6px;flex:1}#headerStage{display:none}.site-nav .nav-links{flex-wrap:nowrap;white-space:nowrap;flex-shrink:0}.global-search{flex-shrink:1;min-width:100px}
+@media(max-width:1380px){.app-location{max-width:360px}.global-search{max-width:240px}.site-nav .session-status{display:none}}

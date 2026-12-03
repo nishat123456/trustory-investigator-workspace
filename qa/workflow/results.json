@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-03T02:55:10.622Z",
+  "results": [
+    {
+      "name": "ten hierarchical navigation entries",
+      "passed": true
+    },
+    {
+      "name": "no legacy panels visible",
+      "passed": true
+    },
+    {
+      "name": "A: new case has zero invented sources or findings",
+      "passed": true
+    },
+    {
+      "name": "A: files registered inside active investigation",
+      "passed": true
+    },
+    {
+      "name": "A: processing creates two statements without changing case",
+      "passed": true
+    },
+    {
+      "name": "A: extracted text is inspectable",
+      "passed": true
+    },
+    {
+      "name": "A: real Bedrock finds discrepancy from raw text",
+      "passed": true
+    },
+    {
+      "name": "A: report reflects decision rationale and draft readiness",
+      "passed": true
+    },
+    {
+      "name": "A: exports include case review and registered evidence",
+      "passed": true
+    },
+    {
+      "name": "B: case and workspace resume after reload",
+      "passed": true
+    },
+    {
+      "name": "C: source opens in consolidated statements",
+      "passed": true
+    },
+    {
+      "name": "C: same finding and rationale restored",
+      "passed": true
+    },
+    {
+      "name": "D: all four analysis perspectives preserve case",
+      "passed": true
+    },
+    {
+      "name": "E: other case has no leaked evidence",
+      "passed": true
+    },
+    {
+      "name": "E: other case has no leaked rationale",
+      "passed": true
+    },
+    {
+      "name": "E: returning restores original review",
+      "passed": true
+    },
+    {
+      "name": "G: offline case and review restored",
+      "passed": true
+    },
+    {
+      "name": "G: offline report works",
+      "passed": true
+    },
+    {
+      "name": "responsive 1920: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "responsive 1440: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "responsive 1024: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "responsive 390: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "responsive 320: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

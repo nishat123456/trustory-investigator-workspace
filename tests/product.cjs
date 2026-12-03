@@ -8,7 +8,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.TRUSTORY_URL || 'http://127.0.0.1:4174';
 const results = [];
 const check = (name, ok, detail = '') => { results.push({name, ok: !!ok}); console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail ? ` · ${detail}` : ''}`); };
-const view = (page, v) => page.evaluate(v => document.querySelector(`.product-nav [data-view="${v}"]`).click(), v);
+const view = (page, v) => page.evaluate(v => window.TruStory.navigate(v), v);
 
 (async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -25,25 +25,25 @@ const view = (page, v) => page.evaluate(v => document.querySelector(`.product-na
     check('all twelve modules render a workspace title', titles.length === 12 && titles.every(Boolean), titles.join(', '));
 
     // Comparison Lab decision is shared with the case workspace and the audit log.
-    await view(page, 'comparison');
+    await view(page, 'reviews');
     await page.locator('.p-decision', {hasText: 'Needs context'}).click();
     const decided = await page.evaluate(() => { const s = window.TruStory.state(); const item = s.cases.find(c => c.id === 'riverside-incident'); const f = window.TruStory.compareCase(item)[0]; return {d: s.reviews[item.id].decisions[f.id], audit: s.reviews[item.id].audit.at(-1).action}; });
     check('Comparison Lab decision is recorded through the shared state', decided.d === 'needs-context' && /^Decision:/.test(decided.audit), decided.audit);
     await page.locator('#labRationale').fill('Arrival times differ by thirty minutes; check the gate log.');
     await page.locator('#labRationale').blur();
-    await page.evaluate(() => document.querySelector('.product-nav [data-view="comparison"]').click());
-    await page.evaluate(() => { const m = document.getElementById('mobileModulePicker'); m.value = 'casework'; m.dispatchEvent(new Event('change')); });
+    await page.evaluate(() => window.TruStory.navigate('reviews'));
+    await page.evaluate(() => { const m = document.getElementById('mobileModulePicker'); m.value = 'reviews'; m.dispatchEvent(new Event('change')); });
     await page.waitForTimeout(200);
     const casework = await page.locator('#findingList [data-decision]').first().inputValue();
     check('case workspace shows the same decision', casework === 'needs-context');
     await page.reload({waitUntil: 'networkidle'});
-    await view(page, 'comparison');
+    await view(page, 'reviews');
     check('rationale persists across reload', /thirty minutes/.test(await page.locator('#labRationale').inputValue()));
     await view(page, 'reviews');
-    check('Review Center reflects the decision', (await page.locator('#reviewQueue').textContent()).includes('Needs context'));
+    check('Review Center reflects the decision', (await page.locator('.p-lab-list').textContent()).includes('Needs context'));
 
     // Keyboard: j moves to the next finding.
-    await view(page, 'comparison');
+    await view(page, 'reviews');
     await page.locator('.p-lab-main').click({position: {x: 5, y: 5}});
     await page.keyboard.press('j');
     check('j moves to the next finding', /F-002/.test(await page.locator('.p-lab-head').textContent()));
@@ -53,7 +53,7 @@ const view = (page, v) => page.evaluate(v => document.querySelector(`.product-na
     const tmp = path.join(os.tmpdir(), 'trustory-evidence-test.txt'); fs.writeFileSync(tmp, 'Synthetic supporting note for a regression test.');
     await page.setInputFiles('#evidenceInput', tmp);
     await page.waitForTimeout(400);
-    await view(page, 'comparison');
+    await view(page, 'reviews');
     await page.locator('.p-decision', {hasText: 'Dismissed'}).click();
     await page.reload({waitUntil: 'networkidle'});
     await view(page, 'evidence');

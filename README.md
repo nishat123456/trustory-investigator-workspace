@@ -40,3 +40,8 @@ The Python tests need FFmpeg; they do not download a model. Browser suites requi
 - [Data and model provenance](docs/DATA.md)
 - [Proof-of-concept scope and gaps](docs/REQUIREMENTS.md) (November 22 baseline)
 - [AWS boundaries](docs/AWS.md)
+
+
+## Investigation workflow
+
+The app is organized around an active investigation: Case Overview → Evidence and Processing → Statements → Analysis → Review Findings → Reports. Analysis contains comparison, timeline, relationships and coverage. New cases start empty. See [workflow reorganization and test evidence](docs/WORKFLOW-REORGANIZATION.md). The cinematic presentation remains at `/experience`.

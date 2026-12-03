@@ -34,19 +34,21 @@
     item.textContent = `${result.name} — ${result.engine}, ${result.segments.length} source sections extracted${result.segments.some(s=>s.needsReview) ? '; low-confidence OCR needs review' : ''}.`;
     $('cloudResults').append(item);
   }
+  C.processingBusy=()=>busy;
   C.processEvidence=async(caseId,recordId)=>{
     if(busy)return C.notify('Processing is already running. Wait for the current job.');
     const state=C.state(),records=state.localEvidence.filter(e=>e.caseId===caseId&&(recordId?e.id===recordId:e.status!=='Processed'));
     if(!records.length)return C.notify('No pending local evidence. Add files or inspect the available statements.');
     if(!navigator.onLine)return C.notify('Cloud processing requires a network. Existing statements and reviews remain available offline.');
     lock(true);
-    for(const record of records){
+    try{for(const record of records){
+      if(!C.state().localEvidence.some(e=>e.id===record.id&&e.caseId===caseId))continue;
       const file=C.evidenceFile(caseId,record.id);
       if(!file){C.updateEvidence(caseId,record.id,{status:'Failed',error:'Original file is not attached in this session. Reattach it with Add evidence, then retry.'});continue;}
       try{
         C.updateEvidence(caseId,record.id,{status:'Processing',error:''});
         const result=await job('extract',{name:file.name,data:await fileData(file),speakerLabels:true});
-        const current=C.state().cases.find(c=>c.id===caseId);if(!current)throw new Error('The target case is no longer available.');
+        const current=C.state().cases.find(c=>c.id===caseId);if(!current||!C.state().localEvidence.some(e=>e.id===record.id&&e.caseId===caseId))continue;
         const updated=structuredClone(current);delete updated.meta.awsComparison;
         updated.sources=updated.sources.filter(s=>s.id!==record.id);updated.statements=updated.statements.filter(s=>s.sourceId!==record.id);
         if(updated.statements.length>=10)throw new Error('This case already has ten statements. Export and use a separate case for additional sources.');
@@ -54,12 +56,13 @@
         updated.statements.push({id:record.id,label:file.name,speaker:'Verify speaker against source',type:result.engine,sourceId:record.id,segments:result.segments});
         updated.meta.draft=true;updated.meta.awsExtractedAt=new Date().toISOString();
         updated.meta.extractions=[...(updated.meta.extractions||[]).filter(x=>x.sourceId!==record.id),{sourceId:record.id,engine:result.engine,serviceJobId:result.jobId,sha256:result.sha256}];
-        C.importCloudCase(updated,'Evidence extracted into active investigation: '+file.name,{activate:C.state().activeId===caseId});
+        C.importCloudCase(updated,'Evidence extracted into active investigation: '+file.name,{activate:C.state().activeId===caseId,updateExisting:true});
         if(file.type.startsWith('audio/')||file.type.startsWith('video/'))C.attachProcessedMedia?.(caseId,record.id,file,result.sha256);
         C.updateEvidence(caseId,record.id,{status:'Processed',processing:result.engine,error:''});
-      }catch(error){C.updateEvidence(caseId,record.id,{status:'Failed',error:error.message});}
+      }catch(error){if(C.state().localEvidence.some(e=>e.id===record.id&&e.caseId===caseId))C.updateEvidence(caseId,record.id,{status:'Failed',error:error.message});}
     }
-    lock(false);C.notify('Processing finished. Inspect Statements & Interviews; retry any failed evidence.');
+    }finally{lock(false);}
+    C.notify('Processing finished. Inspect Statements & Interviews; retry any failed evidence.');
   };
   C.compareActiveCase=()=>{$('cloudCompare').click();};
   $('loadAwsDemo').addEventListener('click', async () => {
@@ -105,7 +108,7 @@
       const result = await job('compare',current);
       const latest=C.state().cases.find(c=>c.id===current.id);if(JSON.stringify(latest)!==JSON.stringify(current))throw new Error('The case changed during processing. Compare the updated case again.');
       const stillActive=C.state().activeId===current.id;
-      C.importCloudCase({...current,meta:{...current.meta,awsComparison:result}},undefined,{activate:stillActive});
+      C.importCloudCase({...current,meta:{...current.meta,awsComparison:result}},undefined,{activate:stillActive,updateExisting:true});
       if(stillActive)C.navigate?.('reviews',current.id);C.notify(`${result.findings.length} verified comparison suggestions ready for review.`);
       $('cloudResults').replaceChildren();
       for (const finding of result.findings) {

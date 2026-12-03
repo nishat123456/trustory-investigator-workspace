@@ -1,41 +1,4 @@
-const assert=require('node:assert/strict');
-const fs=require('node:fs/promises');
-const path=require('node:path');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-(async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
- try{
- const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
- const origin=process.env.TRUSTORY_URL || 'http://127.0.0.1:4174';
- const demo=path.resolve(process.env.TRUSTORY_DEMO_DIR || 'showcase-demo') + path.sep;
- await page.goto(origin,{waitUntil:'networkidle'});
- await page.locator('#importInput').setInputFiles(demo+'case.json');
- await page.waitForFunction(()=>document.querySelector('#caseTitle').textContent==='North entrance delivery');
- await page.locator('.case-item[data-case="synthetic-north-entrance"]').click();
- await page.locator('[data-tab="findings"]').click();
- assert.equal(await page.locator('.finding').count(),1);
- await page.locator('[data-reference]').first().click();
- await page.locator('#attachButton').click();
- await page.locator('#mediaInput').setInputFiles(demo+'account-b.mp4');
- await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('does not match'));
- await page.locator('#attachButton').click();
- await page.locator('#mediaInput').setInputFiles(demo+'account-a.mp4');
- await page.waitForFunction(()=>document.querySelector('#mediaArea video'));
- await page.locator('#returnComparison').click();
- await page.locator('[data-decision]').selectOption('needs-context');
- await page.locator('[data-rationale]').fill('Check a separate source for gate state.');
- await page.screenshot({path:demo+'comparison-backup.png'});
- await page.locator('#reportButton').click();
- assert.match(await page.locator('#reportContent').textContent(),/Check a separate source for gate state/);
- assert.equal(await page.locator('#reportContent blockquote').count(),2);
- await page.screenshot({path:demo+'report-backup.png'});
- await page.locator('#reportDialog [data-close]').click();
- const download=page.waitForEvent('download');await page.locator('#exportButton').click();
- await (await download).saveAs(demo+'example-review.json');
- const bundle=JSON.parse(await fs.readFile(demo+'example-review.json','utf8'));
- assert.equal(bundle.findings.length,1);
- assert.equal(bundle.attachments.length,1);
- assert.match(Object.values(bundle.review.rationales)[0],/separate source/);
- console.log('PASS: import, source link, wrong-media rejection, matching attachment, human review, report, export.');
- }finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1});
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');const{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true}),base=process.env.TRUSTORY_URL||'http://127.0.0.1:4193',demo=path.resolve(process.env.TRUSTORY_DEMO_DIR||'assets/aws-demo'),out=path.resolve('qa/workflow');await fs.mkdir(out,{recursive:true});
+ await page.goto(base,{waitUntil:'networkidle'});await page.locator('#importInput').setInputFiles(path.join(demo,'case.json'));await page.waitForFunction(()=>document.querySelector('#headerCase').textContent.includes('North entrance delivery'));await page.locator('.product-nav [data-view="reviews"]').click();assert.equal(await page.locator('.p-lab-item').count(),1);await page.getByRole('button',{name:'Open source',exact:true}).first().click();await page.getByRole('button',{name:'Attach recording',exact:true}).click();await page.locator('#mediaInput').setInputFiles(path.join(demo,'account-b.mp4'));await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('does not match'));await page.getByRole('button',{name:'Attach recording',exact:true}).click();await page.locator('#mediaInput').setInputFiles(path.join(demo,'account-a.mp4'));await page.waitForSelector('#iwPlayer');await page.getByRole('button',{name:'Return to finding review',exact:true}).click();await page.locator('.p-decision').filter({hasText:'Needs context'}).click();await page.locator('#labRationale').fill('Check a separate source for gate state.');await page.locator('#labRationale').blur();await page.screenshot({path:path.join(out,'recording-comparison.png')});await page.locator('.product-nav [data-view="reports"]').click();assert.match(await page.locator('#reportDoc').innerText(),/Check a separate source/);assert.equal(await page.locator('#reportDoc blockquote').count(),2);await page.screenshot({path:path.join(out,'recording-report.png')});const dw=page.waitForEvent('download');await page.locator('[data-module-action="export-json"]').click();const bundle=JSON.parse(await fs.readFile(await(await dw).path(),'utf8'));assert.equal(bundle.findings.length,1);assert.equal(bundle.attachments.length,1);assert.match(Object.values(bundle.review.rationales)[0],/separate source/);console.log('PASS recording import, source return, wrong-media rejection, matching media, review, report, export.');}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
