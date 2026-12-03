@@ -11,3 +11,9 @@ test('workflow stages derive from registered evidence, processing and review sta
 test('navigation nests all analysis capabilities and maps legacy links without a second UI',()=>{
  assert.deepEqual(W.analysisViews,['comparison','timeline','relationships','coverage']);assert.equal(W.route('casework').workspace,'overview');assert.equal(W.route('timeline').workspace,'analysis');assert.equal(W.route('timeline').analysis,'timeline');assert.equal(W.route('interviews').workspace,'interviews');
 });
+test('imported evidence metadata is bounded and scoped to its imported investigation',()=>{
+ const row={id:'e-1',caseId:'other-case',filename:'note.txt',displayName:'note.txt',size:4,sha256:'a'.repeat(64),status:'Registered'};
+ const result=W.restoreEvidence([row],'new-case');assert.equal(result[0].caseId,'new-case');assert.equal(result[0].filename,'note.txt');assert.equal(result[0].status,'Registered');
+ assert.throws(()=>W.restoreEvidence([{...row,id:'__proto__'}],'new-case'));
+ assert.throws(()=>W.restoreEvidence([{...row,size:30*1024*1024}],'new-case'));
+});
