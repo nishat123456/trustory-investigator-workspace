@@ -107,7 +107,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     check('cost model: Rev 75 × $1.99 = $149.25', Math.abs(cost.human - 149.25) < 1e-9);
     check('cost model: Transcribe 75 × $0.006 = $0.45', Math.abs(cost.transcription - .45) < 1e-9);
     check('cost model: staff 1.25 h × 5 × $37.86 = $236.625', Math.abs(cost.staff - 236.625) < 1e-9);
-    check('cost model: review 75 × 1.5 / 60 × $45.09 = $84.54', Math.abs(cost.review - 84.54375) < 1e-9);
+    check('cost model: review 75 × 1.5 / 60 × $34.15 (Mississippi mean) = $64.03', Math.abs(cost.review - 64.03125) < 1e-9);
 
     // Citations reachable from the narrative
     await page.keyboard.press('c'); await wait(300);

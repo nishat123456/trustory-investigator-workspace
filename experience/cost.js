@@ -37,4 +37,4 @@ export function costModel(input, bench) {
   };
 }
 
-export const defaults = {recordings: 3, minutes: 25, pages: 10, cases: 20, wage: 'wageUSmedian', review: 1.5, model: 'novaLite', staffRatio: 5, staffWage: 'wageSteno', rate: 'transcribe'};
+export const defaults = {recordings: 3, minutes: 25, pages: 10, cases: 20, wage: 'wageMS', review: 1.5, model: 'novaLite', staffRatio: 5, staffWage: 'wageSteno', rate: 'transcribe'};
