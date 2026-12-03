@@ -35,7 +35,7 @@
     $('cloudResults').append(item);
   }
   C.processingBusy=()=>busy;
-  C.processEvidence=async(caseId,recordId)=>{
+  C.processEvidence=async(caseId,recordId,options={})=>{
     if(busy)return C.notify('Processing is already running. Wait for the current job.');
     const state=C.state(),records=state.localEvidence.filter(e=>e.caseId===caseId&&(recordId?e.id===recordId:e.status!=='Processed'));
     if(!records.length)return C.notify('No pending local evidence. Add files or inspect the available statements.');
@@ -47,7 +47,7 @@
       if(!file){C.updateEvidence(caseId,record.id,{status:'Failed',error:'Original file is not attached in this session. Reattach it with Add evidence, then retry.'});continue;}
       try{
         C.updateEvidence(caseId,record.id,{status:'Processing',error:''});
-        const result=await job('extract',{name:file.name,data:await fileData(file),speakerLabels:true});
+        const result=await job('extract',{name:file.name,data:await fileData(file),speakerLabels:options.speakerLabels!==false,ocr:options.ocr===true});
         const current=C.state().cases.find(c=>c.id===caseId);if(!current||!C.state().localEvidence.some(e=>e.id===record.id&&e.caseId===caseId))continue;
         const updated=structuredClone(current);delete updated.meta.awsComparison;
         updated.sources=updated.sources.filter(s=>s.id!==record.id);updated.statements=updated.statements.filter(s=>s.sourceId!==record.id);

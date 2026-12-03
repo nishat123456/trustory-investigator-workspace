@@ -26,7 +26,7 @@
   const navigationKey=C.storageKey+'-navigation';
   let suppressCaseSelection = false;
   let searchResults = [];
-  const ui = {filters:{},finding: {}, statement: {}, evidence: null, caseRow: null, entity: null, audit: null, threshold: Number(localStorage.getItem('trustory-confidence-threshold')) || .9};
+  const ui = {processingOptions:{},filters:{},finding: {}, statement: {}, evidence: null, caseRow: null, entity: null, audit: null, threshold: Number(localStorage.getItem('trustory-confidence-threshold')) || .9};
 
   /* ---------- State helpers ---------- */
   const readState = () => C.state();
@@ -165,11 +165,12 @@
   function renderEvidence() {
     const state = readState(), item = current(state), records = evidenceRecords(state, item);
     if (!records.some(r => r.id === ui.evidence)) ui.evidence = records[0]?.id;
+    const options=ui.processingOptions[item.id]||{speakerLabels:true,ocr:false};
     const origins = [...new Set(records.map(r => r.origin))];
     $('moduleView').innerHTML = `${head('Evidence', `${records.length} records · add files locally, then explicitly process the selected evidence`, `${btn('Add evidence', 'attach', {variant:'primary',ic:'plus'})}${btn('Add typed note','typed-note',{ic:'file-text'})}${btn('Process pending evidence','process-evidence',{ic:'play'})}`)}
       <div class="p-toolbar"><label class="p-search">${icon('search')}<input id="evidenceSearch" type="search" placeholder="Search ID, name or type" aria-label="Search evidence"></label>
         <label class="p-field"><span>Origin</span><select id="evidenceFilter" aria-label="Filter by origin"><option value="all">All origins</option>${origins.map(o => `<option>${esc(o)}</option>`).join('')}</select></label></div>
-      <div id="evidenceDrop" class="p-section evidence-drop" tabindex="0" role="button" aria-label="Add evidence by dropping files or choosing files">Drop supported files here or choose Add evidence. Files stay local until you select Process. Reattach original files after a reload to process or preview.</div><p id="evidenceProcessingState" role="status"></p><div class="p-split"><div class="p-split-main"><table class="p-table" id="evidenceTable"><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Origin</th><th scope="col">Processing status</th><th scope="col" class="num">Size</th></tr></thead><tbody></tbody></table></div>
+      <div id="evidenceDrop" class="p-section evidence-drop" tabindex="0" role="button" aria-label="Add evidence by dropping files or choosing files">Drop supported files here or choose Add evidence. Files stay local until you select Process. Reattach original files after a reload to process or preview.</div><details class="p-section"><summary>Advanced processing options and sample recordings</summary><label><input id="evidenceSpeakerLabels" type="checkbox" ${options.speakerLabels?'checked':''}> Label anonymous speakers in recordings</label><label><input id="evidenceForceOcr" type="checkbox" ${options.ocr?'checked':''}> Read PDFs as scans with Textract</label><div class="p-inline-actions">${btn('Load AWS recording demo','load-recording-demo')}</div></details><p id="evidenceProcessingState" role="status"></p><div class="p-split"><div class="p-split-main"><table class="p-table" id="evidenceTable"><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Origin</th><th scope="col">Processing status</th><th scope="col" class="num">Size</th></tr></thead><tbody></tbody></table></div>
       <aside class="p-inspector" id="evidenceInspector" aria-label="Evidence details"></aside></div>`;
     const draw = () => {
       const q = $('evidenceSearch').value.toLowerCase(), f = $('evidenceFilter').value;
@@ -192,6 +193,7 @@
       }
       icons();
     };
+    ['evidenceSpeakerLabels','evidenceForceOcr'].forEach(id=>$(id).addEventListener('change',()=>{ui.processingOptions[item.id]={speakerLabels:$('evidenceSpeakerLabels').checked,ocr:$('evidenceForceOcr').checked};}));
     const drop=$('evidenceDrop');
     const register=async files=>{try{await C.registerFiles(item.id,[...files]);renderModule('evidence');C.notify('Evidence registered. Select Process to create text or transcripts.');}catch(error){C.notify(error.message);}};
     drop.addEventListener('click',()=>$('evidenceInput').click());drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('evidenceInput').click();}});
@@ -520,7 +522,8 @@
     'return-finding':()=>{if(!returnContext||returnContext.caseId!==moduleCaseId)return;ui.finding[moduleCaseId]=returnContext.index;renderModule(returnContext.view);},
     'statement-comparisons':t=>{const i=findings(current()).findIndex(f=>f.refs.some(r=>r.statementId===t.dataset.statement));if(i<0){C.notify('No current comparisons reference this statement. Run analysis after processing additional sources.');return;}ui.finding[moduleCaseId]=i;renderModule('comparison');},
     'next-pending':()=>{const state=readState(),item=current(),list=findings(item),at=ui.finding[item.id]||0;const order=[...list.keys()].filter(i=>i>at).concat([...list.keys()].filter(i=>i<=at));const next=order.find(i=>statusFor(state,item,list[i])==='unreviewed');if(next===undefined){renderModule('reports');return;}ui.finding[item.id]=next;renderModule('reviews');},
-    'process-evidence':t=>C.processEvidence?.(moduleCaseId,t.dataset.id),
+    'process-evidence':t=>C.processEvidence?.(moduleCaseId,t.dataset.id,ui.processingOptions[moduleCaseId]),
+    'load-recording-demo':()=>$('loadAwsDemo').click(),
     'preview-evidence':t=>{const file=C.evidenceFile(moduleCaseId,t.dataset.id);if(!file)return C.notify('Reattach the original file to preview it.');const url=URL.createObjectURL(file);const dialog=$('evidencePreview');$('evidencePreviewTitle').textContent=file.name;const area=$('evidencePreviewContent');area.replaceChildren();if(file.type.startsWith('audio/')||file.type.startsWith('video/')){const player=document.createElement(file.type.startsWith('audio/')?'audio':'video');player.controls=true;player.src=url;area.append(player);}else if(file.type.startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=file.name;area.append(img);}else if(/\.txt$/i.test(file.name)){file.text().then(text=>{area.textContent=text;});}else{const link=document.createElement('a');link.href=url;link.download=file.name;link.textContent='Download original for inspection';area.append(link);}dialog.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true});dialog.showModal();},
     'play-ref':t=>{openSource(t.dataset.statement,Number(t.dataset.segment)||0);const p=$('iwPlayer');if(!p)return;const st=current().statements.find(s=>s.id===t.dataset.statement),start=st.segments[Number(t.dataset.segment)||0].start;const play=()=>{p.currentTime=start;p.play().catch(()=>{});};if(p.readyState)play();else p.addEventListener('loadedmetadata',play,{once:true});},
     'open-event': t => openSource(t.dataset.statement, Number(t.dataset.segment)),
