@@ -23,7 +23,7 @@
       if (serialized.length > 200000) throw new Error('Case metadata is too large.');
       item.meta = JSON.parse(serialized);
     }
-    if (!Array.isArray(input.sources) || input.sources.length < 1 || input.sources.length > 20) throw new Error('Include 1-20 provenance sources.');
+    if (!Array.isArray(input.sources) || input.sources.length < (item.meta.draft === true ? 0 : 1) || input.sources.length > 20) throw new Error('Include 1-20 provenance sources.');
     for (const source of input.sources) {
       let url = '';
       if (source.url) {
@@ -35,7 +35,7 @@
     }
     const ids = new Set(item.sources.map(s => s.id));
     if (ids.size !== item.sources.length) throw new Error('Duplicate source IDs.');
-    if (!Array.isArray(input.statements) || input.statements.length < 2 || input.statements.length > 10) throw new Error('Include 2-10 statements.');
+    if (!Array.isArray(input.statements) || input.statements.length < (item.meta.draft === true ? 0 : 2) || input.statements.length > 10) throw new Error('Include 2-10 statements.');
     let claimCount = 0;
     for (const statement of input.statements) {
       if (!ids.has(statement.sourceId)) throw new Error('Statement references a missing source.');

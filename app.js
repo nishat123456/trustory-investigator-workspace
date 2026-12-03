@@ -16,7 +16,7 @@
   if (params.get('embed') === '1') document.documentElement.dataset.embed = '1';
   const bundled = window.TRUSTORY_CASES.map(C.validateCase);
   const defaultCase = bundled.find(item => item.id === 'riverside-incident') || bundled[0];
-  let cases = [...bundled], reviews = {}, activeId = defaultCase.id, selectedId = defaultCase.statements[0].id, activeTab = 'findings';
+  let cases = [...bundled], reviews = {}, activeId = defaultCase.id, selectedId = defaultCase.statements[0]?.id, activeTab = 'findings';
   let toastTimer, persistenceOkay = true, attachmentTarget = null, referenceContext = null, localEvidence = [];
   const media = new Map();
   function notify(message) {
@@ -25,35 +25,37 @@
   }
   C.notify = notify;
   C.getCurrentCase = () => current();
-  C.importCloudCase = (input, action) => {
+  C.importCloudCase = (input, action, {activate=true}={}) => {
     const item = C.validateCase(input);
     if (bundled.some(c => c.id === item.id)) item.id = `aws-${crypto.randomUUID()}`;
     for (const [key, attachment] of media) {
       if (!key.startsWith(item.id + '/')) continue;
       const statement = item.statements.find(s => key === `${item.id}/${s.id}`);
-      if (!statement || !statement.processing || attachment.sha256 !== statement.processing.inputSha256) {
+      const expected=statement?.processing?.inputSha256 || (item.meta.extractions||[]).find(x=>x.sourceId===statement?.sourceId)?.sha256;
+      if (!statement || !expected || attachment.sha256 !== expected) {
         URL.revokeObjectURL(attachment.url); media.delete(key);
       }
     }
     const index = cases.findIndex(c => c.id === item.id);
     if (index >= 0) cases[index] = item;
     else {if (cases.length >= 10) throw new Error('Case library is full. Export and remove a case before importing.'); cases.push(item);}
-    activeId = item.id; selectedId = item.statements[0].id; reviews[item.id] = C.validateReview(reviews[item.id],item);
+    if(activate){activeId = item.id; selectedId = item.statements[0]?.id;} reviews[item.id] = C.validateReview(reviews[item.id],item);
     reviews[item.id].audit.push({at:new Date().toISOString(),action:action || (item.meta.awsComparison ? 'AWS comparison imported with verified source excerpts' : 'Extracted sources imported')});
     persist(); render();
-    document.dispatchEvent(new CustomEvent('trustory:case-selected', {detail:{id:item.id}}));
+    document.dispatchEvent(new CustomEvent('trustory:case-selected', {detail:{id:activeId}}));
   };
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved) {
-      if (!Array.isArray(saved.imported) || saved.imported.length > 7) throw new Error('Invalid saved case library.');
+      if (!Array.isArray(saved.imported) || saved.imported.length > 10-bundled.length) throw new Error('Invalid saved case library.');
       const ids = new Set(cases.map(c=>c.id));
       for (const input of saved.imported) {
         const item=C.validateCase(input);
         if(ids.has(item.id)) throw new Error('Duplicate saved case ID.');
         ids.add(item.id); cases.push(item);
       }
+      if(cases.some(c=>c.id===saved.activeId)) activeId=saved.activeId;
       for(const c of cases) reviews[c.id]=C.validateReview(saved.reviews?.[c.id],c);
       if (Array.isArray(saved.localEvidence)) localEvidence = saved.localEvidence.filter(r => r && typeof r.id === 'string' && typeof r.caseId === 'string').slice(-100);
     }
@@ -67,7 +69,7 @@
     if(!persistenceOkay) { $('saveStatus').textContent='Memory only · export before leaving'; return; }
     try {
       // localEvidence is kept here too; previously the module view wrote it separately and the next save dropped it.
-      localStorage.setItem(storageKey,JSON.stringify({imported:cases.filter(c=>!bundled.some(b=>b.id===c.id)),reviews,localEvidence}));
+      localStorage.setItem(storageKey,JSON.stringify({imported:cases.filter(c=>!bundled.some(b=>b.id===c.id)),reviews,localEvidence,activeId}));
       $('saveStatus').textContent='Saved on this device';
       document.dispatchEvent(new CustomEvent('trustory:state'));
     } catch {
@@ -108,6 +110,7 @@
   function renderInspector() {
     const s=current().statements.find(x=>x.id===selectedId);
     const hasWords=s.segments.some(seg=>seg.words?.length);
+    if(!s) {$('statementInspector').innerHTML='<p class="media-note">No statements yet. Add and process evidence to create transcripts.</p>';return;}
     $('statementInspector').innerHTML=`<div class="inspector-header"><h4>${escape(s.label)}</h4><span class="inspector-type">SOURCE ${String.fromCharCode(65+current().statements.indexOf(s))}</span></div>${s.processing?'<p class="media-note">Automatic transcript. Verify it against playback. Speaker identity is not established.</p>':''}${hasWords?`<div class="confidence-control"><label for="confidenceThreshold">Flag words below <output id="thresholdValue">${Math.round(threshold*100)}%</output> recognition confidence</label><input id="confidenceThreshold" type="range" min="0.5" max="0.99" step="0.01" value="${threshold}"><p>Amazon Transcribe confidence describes how certain the transcriber is of each word. It does not measure whether the statement is accurate. <span id="lowWordCount"></span></p></div>`:''}<div class="transcript">${s.segments.map((seg,i)=>`<div class="segment" id="segment-${i}"><button type="button" data-seek="${i}" title="Inspect source time cue">${escape(seg.cue)}${seg.end!==undefined?'–'+C.formatTime(seg.end):''}</button><p>${seg.words?.length?seg.words.map((w,k)=>`<span class="word" data-word="${i}:${k}" data-start="${w.start}" data-end="${w.end}" data-confidence="${w.probability}" title="${escape(w.text)} · recognition confidence ${(w.probability*100).toFixed(1)}%">${escape(w.text)}</span>`).join(' '):escape(seg.text)}</p><small>${escape(seg.speaker || s.speaker)}${seg.confidence!==undefined ? ` · OCR line confidence ${(seg.confidence*100).toFixed(1)}%${seg.needsReview?' · needs review':''}` : ''}</small></div>`).join('')}</div><div class="media-toolbar"><button type="button" class="button subtle" id="attachButton">${icon('paperclip')}Attach local media</button></div><div id="mediaArea" class="media-area"></div><label class="review-label" for="reviewNotes">Reviewer notes</label><textarea class="review-notes" id="reviewNotes" maxlength="8000" placeholder="Add context for your review...">${escape(review().notes[s.id] || '')}</textarea>`;
     renderMedia();markConfidence();
     $('confidenceThreshold')?.addEventListener('input',event=>{threshold=Number(event.target.value);$('thresholdValue').textContent=`${Math.round(threshold*100)}%`;try{localStorage.setItem(thresholdKey,String(threshold));}catch{}markConfidence();});
@@ -213,11 +216,11 @@
   }
   $('caseList').addEventListener('click',event=>{
     const button=event.target.closest('[data-case]');if(!button) return;
-    activeId=button.dataset.case;selectedId=current().statements[0].id;referenceContext=null;$('findingFilter').value='all';render();
+    activeId=button.dataset.case;selectedId=current().statements[0]?.id;referenceContext=null;$('findingFilter').value='all';render();
   });
   $('caseSearch').addEventListener('input',renderCases);
   $('casePicker').addEventListener('change',event=>{
-    activeId=event.target.value;selectedId=current().statements[0].id;referenceContext=null;$('findingFilter').value='all';render();
+    activeId=event.target.value;selectedId=current().statements[0]?.id;referenceContext=null;$('findingFilter').value='all';render();
   });
   $('statementList').addEventListener('click',event=>{
     const button=event.target.closest('[data-statement]');if(!button) return;
@@ -237,7 +240,7 @@
   $('exportButton').addEventListener('click',()=>{
     audit('Case and review bundle exported');
     const attachments=current().statements.flatMap(s=>{const entry=media.get(`${activeId}/${s.id}`);return entry?[{statementId:s.id,name:entry.name,size:entry.size,type:entry.type,sha256:entry.sha256}]:[];});
-    const bundle={schemaVersion:1,exportedAt:new Date().toISOString(),case:current(),findings:C.compareCase(current()),review:review(),attachments,limitations:'Comparison provenance is recorded in case metadata. Automatic transcripts can contain errors. No authenticity result or credibility score. Media bytes excluded; local history is editable.'};
+    const bundle={schemaVersion:1,exportedAt:new Date().toISOString(),case:current(),findings:C.compareCase(current()),review:review(),registeredEvidence:localEvidence.filter(e=>e.caseId===activeId),attachments,limitations:'Comparison provenance is recorded in case metadata. Automatic transcripts can contain errors. No authenticity result or credibility score. Media bytes excluded; local history is editable.'};
     const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
     const link=document.createElement('a');link.href=url;link.download=`trustory-${activeId}-review.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Case bundle exported. Media files are not included.');
   });
@@ -264,7 +267,7 @@
       if(existing && old && (Object.keys(old.notes).length || Object.keys(old.rationales).length || Object.keys(old.decisions).length) && payload.review && !window.confirm('Replace the saved review for this case with the imported review?'))return;
       if(!existing)cases.push(item);
       if(payload.review)reviews[item.id]=C.validateReview(payload.review,item);
-      activeId=item.id;selectedId=item.statements[0].id;referenceContext=null;activeTab='findings';$('findingFilter').value='all';audit(`Imported case JSON: ${file.name}`);render();notify('Case imported and validated. No file was uploaded.');
+      activeId=item.id;selectedId=item.statements[0]?.id;referenceContext=null;activeTab='findings';$('findingFilter').value='all';audit(`Imported case JSON: ${file.name}`);render();notify('Case imported and validated. No file was uploaded.');
     }catch(error){notify(`Import failed: ${error.message}`);}
   });
   $('mediaInput').addEventListener('change',async event=>{
@@ -300,7 +303,7 @@
   $('clearButton').addEventListener('click',()=>{$('settingsDialog').close();$('confirmDialog').showModal();});
   $('confirmClearButton').addEventListener('click',()=>{
     try{localStorage.removeItem(storageKey);persistenceOkay=true;}catch{persistenceOkay=false;}
-    media.forEach(entry=>URL.revokeObjectURL(entry.url));media.clear();cases=[...bundled];reviews={};localEvidence=[];activeId=defaultCase.id;selectedId=defaultCase.statements[0].id;referenceContext=null;activeTab='findings';$('caseSearch').value='';$('confirmDialog').close();render();notify(persistenceOkay?'Local reviews cleared.':'Memory cleared, but browser storage could not be cleared.');
+    media.forEach(entry=>URL.revokeObjectURL(entry.url));media.clear();cases=[...bundled];reviews={};localEvidence=[];activeId=defaultCase.id;selectedId=defaultCase.statements[0]?.id;referenceContext=null;activeTab='findings';$('caseSearch').value='';$('confirmDialog').close();render();notify(persistenceOkay?'Local reviews cleared.':'Memory cleared, but browser storage could not be cleared.');
   });
   $('presentationButton').addEventListener('click',()=>{
     const on=document.body.classList.toggle('presentation');$('presentationButton').setAttribute('aria-pressed',String(on));$('presentationButton').setAttribute('aria-label',on?'Exit focus mode':'Focus mode');$('presentationButton').title=on?'Exit focus mode':'Focus mode';
@@ -325,10 +328,24 @@
   // and write through these functions, which validate, audit and persist exactly like the casework view.
   const reviewFor = caseId => { const item = cases.find(c => c.id === caseId); if (!item) throw new Error('Unknown case.'); return reviews[caseId] || (reviews[caseId] = C.validateReview(null, item)); };
   const pushAudit = (caseId, action) => { const r = reviewFor(caseId); r.audit.push({at: new Date().toISOString(), action}); r.audit = r.audit.slice(-200); };
+  const evidenceFiles=new Map();
+  C.evidenceFile=(caseId,id)=>evidenceFiles.get(`${caseId}/${id}`)||null;
+  C.registerFiles=async(caseId,files)=>{
+    if(!cases.some(c=>c.id===caseId))throw new Error('Unknown case.');
+    for(const file of files){
+      if(file.size>25*1024*1024)throw new Error(`${file.name} exceeds 25 MB.`);
+      const sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      let record=localEvidence.find(e=>e.caseId===caseId&&e.sha256===sha256);
+      if(!record){record={id:`e-${crypto.randomUUID()}`,caseId,displayName:file.name,filename:file.name,sourceType:file.type||'Local file',fileType:file.type,size:file.size,sha256,status:'Registered',processing:'Not processed',uploadedAt:new Date().toISOString()};C.addEvidence(record);}
+      evidenceFiles.set(`${caseId}/${record.id}`,file);
+    }
+    document.dispatchEvent(new CustomEvent('trustory:evidence',{detail:{caseId}}));
+  };
+  C.updateEvidence=(caseId,id,patch)=>{const e=localEvidence.find(e=>e.id===id&&e.caseId===caseId);if(!e)throw new Error('Unknown evidence.');Object.assign(e,patch);pushAudit(caseId,`Evidence ${e.filename}: ${e.status}`);persist();document.dispatchEvent(new CustomEvent('trustory:evidence',{detail:{caseId}}));};
   C.storageKey = storageKey;
   C.isDemoWorkspace = demoWorkspace;
   C.state = () => ({cases, reviews, activeId, localEvidence, persistenceOkay});
-  C.selectCase = id => { if (!cases.some(c => c.id === id) || id === activeId) return; activeId = id; selectedId = current().statements[0].id; referenceContext = null; render(); };
+  C.selectCase = id => { if (!cases.some(c => c.id === id) || id === activeId) return; activeId = id; selectedId = current().statements[0]?.id; referenceContext = null; render(); };
   C.decide = (caseId, findingId, value) => {
     const item = cases.find(c => c.id === caseId), finding = C.compareCase(item).find(f => f.id === findingId);
     if (!finding || !C.decisions.includes(value)) throw new Error('Unknown finding or decision.');
@@ -348,6 +365,7 @@
     if (commit) pushAudit(caseId, `Notes updated: ${statementId}`);
     persist();
   };
+  C.attachProcessedMedia=(caseId,statementId,file,sha256)=>{const key=`${caseId}/${statementId}`,previous=media.get(key);if(previous)URL.revokeObjectURL(previous.url);media.set(key,{url:URL.createObjectURL(file),name:file.name,size:file.size,type:file.type,sha256});document.dispatchEvent(new CustomEvent('trustory:media',{detail:{caseId}}));};
   C.media = (caseId, statementId) => media.get(`${caseId}/${statementId}`) || null;
   C.attachMedia = (caseId, statementId) => { attachmentTarget = {caseId, statementId}; $('mediaInput').click(); };
   C.addEvidence = record => { localEvidence.push(record); localEvidence = localEvidence.slice(-100); pushAudit(record.caseId, `Local evidence registered: ${record.filename}; ${record.size} bytes; SHA-256 ${record.sha256}`); persist(); };
@@ -368,7 +386,7 @@
       reviews[item.id].audit.push({at:new Date().toISOString(),action:`Replay case loaded: genuine responses captured ${bundle.capturedAt} on synthetic evidence. Not a live AWS run.`});
       persist();
     }
-    activeId=item.id; selectedId=item.statements[0].id; render();
+    activeId=item.id; selectedId=item.statements[0]?.id; render();
     // Bundled synthetic recordings are attached only when their bytes match the transcript's recorded SHA-256.
     for (const entry of bundle.items) {
       const statement=item.statements.find(st=>st.id===entry.id);
