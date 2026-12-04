@@ -50,7 +50,7 @@ export const scenes = [
         const wave = ctx.data.waves[row.id];
         let node;
         if (wave) { node = el('div', {class: 'artifact wave'}); node.append(waveform(wave.peaks, {height: 64})); }
-        else if (/E0[89]|E10/.test(row.id)) { node = el('figure', {class: 'artifact image'}); node.append(el('img', {src: `/assets/demo/previews/${row.id}.webp`, alt: '', loading: 'lazy'})); }
+        else if (/E0[89]|E10/.test(row.id)) { node = el('figure', {class: 'artifact image'}); node.append(el('img', {src: `/assets/demo/previews/${row.id}.webp`, alt: '', loading: 'lazy', width: 270, height: 340})); }
         else { node = el('div', {class: 'artifact sheet'}); node.append(el('p', {}, ctx.data.statement(row.id).segments[1]?.text.slice(0, 150) + '…')); }
         node.append(el('span', {class: 'tag'}, `${row.id} · ${row.kind}${row.duration ? ` · ${row.duration.toFixed(1)} s` : ''}`));
         node.style.left = `${x}%`; node.style.top = `${y}%`;

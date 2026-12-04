@@ -194,7 +194,7 @@ function exitDemo() {
   state.demo = false;
   scrollToY(state.savedY, true);
   if (!state.paused) state.lenis?.start();
-  $('#enterDemo').focus({preventScroll: true});
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 }
 function resetDemo() {
   if (!confirm('Reset the isolated demo workspace? Reviews made during rehearsal in the demo case are cleared. Saved reviews in the normal workspace are not touched.')) return;

@@ -113,7 +113,7 @@
       ${window.TruStoryCharts.render(state.cases,state.reviews,C.compareCase)}
       <div class="p-cols p-cols-main">
         <section class="p-section"><div class="p-section-head"><h3>Awaiting review</h3>${btn('Open Review Findings', 'open-module', {variant: 'quiet', attrs: 'data-module="reviews"'})}</div>
-          ${pending.length ? `<table class="p-table"><thead><tr><th scope="col">Finding</th><th scope="col">Case</th><th scope="col">Event · property</th><th scope="col">Status</th></tr></thead><tbody>${pending.slice(0, 8).map(r => `<tr class="p-row-link" tabindex="0" data-module-action="open-lab" data-case="${esc(r.c.id)}" data-index="${r.i}"><td class="mono">${fid(r.i)}</td><td>${esc(r.c.title)}</td><td>${esc(r.f.event)} · ${esc(r.f.property)}</td><td>${status(r.s)}</td></tr>`).join('')}</tbody></table>${pending.length > 8 ? `<p class="p-table-foot">${pending.length - 8} more in the Review Findings</p>` : ''}` : empty('Nothing awaiting review', 'Every finding in the local library has a reviewer decision.')}
+          ${pending.length ? `<table class="p-table"><thead><tr><th scope="col">Finding</th><th scope="col">Case</th><th scope="col">Event · property</th><th scope="col">Status</th></tr></thead><tbody>${pending.slice(0, 8).map(r => `<tr class="p-row-link" tabindex="0" data-module-action="open-lab" data-case="${esc(r.c.id)}" data-index="${r.i}"><td class="mono">${fid(r.i)}</td><td>${esc(r.c.title)}</td><td>${esc(r.f.event)} · ${esc(r.f.property)}</td><td>${status(r.s)}</td></tr>`).join('')}</tbody></table>${pending.length > 8 ? `<p class="p-table-foot">${pending.length - 8} more in Review Findings</p>` : ''}` : empty('Nothing awaiting review', 'Every finding in the local library has a reviewer decision.')}
         </section>
         <aside class="p-section">
           <div class="p-section-head"><h3>${esc(item.title)}</h3><span class="mono p-muted">${esc(caseCode(state, item))}</span></div>
@@ -263,9 +263,11 @@
     const statementOf = ref => item.statements.find(x => x.id === ref.statementId);
     const keyOf = ref => String.fromCharCode(65 + item.statements.findIndex(x => x.id === ref.statementId));
     const trail = (rv.audit || []).filter(a => a.action.includes(`${f.event} / ${f.property}`)).slice(-6).reverse();
+    const formatAudit = action => action.replace(`: ${f.event} / ${f.property}`, '').replace(/ -> ([a-z-]+)$/, (_, slug) => ` → ${labels[slug] || slug}`);
     const pane = (ref) => {
       const st = statementOf(ref), seg = st.segments[ref.segmentIndex], prev = st.segments[ref.segmentIndex - 1], next = st.segments[ref.segmentIndex + 1];
-      return `<section class="p-cmp-pane" aria-label="${esc(st.label)}"><header><span class="p-source-key">${keyOf(ref)}</span><div><strong>${esc(st.label)}</strong><small>${esc(seg.speaker || st.speaker)} · <span class="mono">${esc(seg.cue)}</span> · segment ${ref.segmentIndex + 1} of ${st.segments.length}</small></div></header>
+      const spk = seg.speaker || st.speaker;
+      return `<section class="p-cmp-pane" aria-label="${esc(st.label)}"><header><span class="p-source-key">${keyOf(ref)}</span><div><strong>${esc(st.label)}</strong><small>${seg.cue.includes(spk) ? '' : `${esc(spk)} · `}<span class="mono">${esc(seg.cue)}</span> · segment ${ref.segmentIndex + 1} of ${st.segments.length}</small></div></header>
         ${prev ? `<p class="p-context"><span class="mono">${esc(prev.cue)}</span> ${esc(prev.text)}</p>` : ''}
         <blockquote class="p-quote">${mark(seg.text, ref.value)}</blockquote>
         ${next ? `<p class="p-context"><span class="mono">${esc(next.cue)}</span> ${esc(next.text)}</p>` : ''}
@@ -275,7 +277,7 @@
       <div class="p-lab">
         <nav class="p-lab-list" aria-label="Findings">
           <label class="p-field p-field-block"><span>Show</span><select id="labFilter" aria-label="Filter findings"><option value="all">All findings (${list.length})</option><option value="reviewed" ${filter==='reviewed'?'selected':''}>Reviewed</option>${Object.keys(labels).map(k => `<option value="${k}" ${filter === k ? 'selected' : ''}>${labels[k]} (${counts[k]})</option>`).join('')}</select></label>
-          <ol>${list.map((x, i) => { const xs = statusFor(state, item, x); return (filter !== 'all' && (filter==='reviewed'?xs==='unreviewed':xs!==filter)) ? '' : `<li><button type="button" class="p-lab-item ${i === index ? 'is-selected' : ''}" data-module-action="lab-select" data-index="${i}" aria-current="${i === index}"><span class="mono">${fid(i)}</span><strong>${esc(x.event)}</strong><small>${esc(x.property)}</small>${status(xs)}</button></li>`; }).join('')}</ol>
+          <ol>${list.map((x, i) => { const xs = statusFor(state, item, x); const pair = x.refs.map(r => keyOf(r)).join(' ↔ '); return (filter !== 'all' && (filter==='reviewed'?xs==='unreviewed':xs!==filter)) ? '' : `<li><button type="button" class="p-lab-item ${i === index ? 'is-selected' : ''}" data-module-action="lab-select" data-index="${i}" aria-current="${i === index}"><span class="mono">${fid(i)} · ${pair}</span><strong>${esc(x.event)}</strong><small>${esc(x.property)}</small>${status(xs)}</button></li>`; }).join('')}</ol>
         </nav>
         <section class="p-lab-main" aria-label="Finding ${fid(index)}">
           <header class="p-lab-head"><div><p class="mono p-muted">${fid(index)} · ${index + 1} of ${list.length}</p><h3>${esc(f.event)}</h3><p>${esc(f.property)}</p></div><div class="p-lab-nav">${btn('Previous', 'lab-step', {variant: 'quiet', ic: 'chevron-left', attrs: `data-step="-1" ${index === 0 ? 'disabled' : ''}`})}${btn('Next', 'lab-step', {variant: 'quiet', ic: 'chevron-right', attrs: `data-step="1" ${index === list.length - 1 ? 'disabled' : ''}`})}</div></header>
@@ -289,7 +291,7 @@
           <textarea id="labRationale" class="p-textarea" rows="5" maxlength="8000" placeholder="Why this decision, and what should be checked next">${esc(rv.rationales?.[f.id] || '')}</textarea>
           <p class="p-muted p-small" id="labSaved" role="status">${rv.rationales?.[f.id] ? 'Saved in this browser' : ''}</p>
           <h4 class="p-subhead">History for this finding</h4>
-          ${trail.length ? `<ol class="p-trail">${trail.map(a => `<li><time class="mono">${esc(when(a.at))}</time><span>${esc(a.action.replace(`: ${f.event} / ${f.property}`, ''))}</span></li>`).join('')}</ol>` : '<p class="p-muted p-small">No recorded actions yet.</p>'}
+          ${trail.length ? `<ol class="p-trail">${trail.map(a => `<li><time class="mono">${esc(when(a.at))}</time><span>${esc(formatAudit(a.action))}</span></li>`).join('')}</ol>` : '<p class="p-muted p-small">No recorded actions yet.</p>'}
         </aside>
       </div>`;
     if(activeModule!=='reviews'){$('moduleView').querySelector('.p-lab-review').innerHTML=`<h3>Human review</h3><p>Inspect the sources, then record a decision and rationale in Review Findings.</p>${btn('Review this finding','open-module',{variant:'primary',attrs:'data-module="reviews"'})}`;}
@@ -347,9 +349,10 @@
     const state = readState(), item = current(state), list = findings(item);
     const topics = meta(item).coverageTopics || [...new Set(item.statements.flatMap(s => s.segments.flatMap(g => g.claims.map(c => c.property))))];
     const cell = (topic, st) => {
-      const needle = topic.toLowerCase().replace(' time', '');
-      const claims = st.segments.flatMap(g => g.claims).filter(c => `${c.event} ${c.property}`.toLowerCase().includes(needle));
-      const differs = list.some(f => `${f.event} ${f.property}`.toLowerCase().includes(needle) && f.refs.some(r => r.statementId === st.id));
+      const words = topic.toLowerCase().replace(' time', '').split(/\s+/).filter(Boolean);
+      const matches = str => { const low = str.toLowerCase(); return words.every(w => low.includes(w)); };
+      const claims = st.segments.flatMap(g => g.claims).filter(c => matches(`${c.event} ${c.property}`));
+      const differs = list.some(f => matches(`${f.event} ${f.property}`) && f.refs.some(r => r.statementId === st.id));
       return {claims, differs};
     };
     $('moduleView').innerHTML = `${head('Source Coverage', `${topics.length} topics × ${item.statements.length} statements · based on annotated claims`)}
@@ -495,7 +498,7 @@
     const renderCommands = () => {
       const query = $('commandInput').value.trim().toLowerCase();
       const visible = commands.filter(command => `${command[0]} ${command[1]}`.toLowerCase().includes(query));
-      $('commandResults').innerHTML = visible.length ? visible.map(command => { const index = commands.indexOf(command); return `<button type="button" class="command-result" data-command-id="${esc(command[0])}">${icon(command[2])}<span>${esc(command[1])}</span><kbd>${index < 9 ? index + 1 : ''}</kbd></button>`; }).join('') : '<div class="empty-state"><h3>No matching commands</h3><p>Try a module name such as timeline, evidence or review.</p></div>';
+      $('commandResults').innerHTML = visible.length ? visible.map(command => { const index = commands.indexOf(command); return `<button type="button" class="command-result" data-command-id="${esc(command[0])}">${icon(command[2])}<span>${esc(command[1])}</span>${index < 9 ? `<kbd>${index + 1}</kbd>` : ''}</button>`; }).join('') : '<div class="empty-state"><h3>No matching commands</h3><p>Try a module name such as timeline, evidence or review.</p></div>';
       icons();
     };
     $('commandInput').value = ''; $('commandInput').oninput = renderCommands;

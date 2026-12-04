@@ -174,8 +174,7 @@ body.demo .s09-frame iframe { pointer-events: auto; }
 .s09-frame.full { position: fixed !important; inset: 0 0 56px 0 !important; width: 100vw !important; height: calc(100vh - 56px) !important; right: auto !important; bottom: auto !important; z-index: 94; }
 .s09-cover { position: absolute; inset: auto auto 24px 24px; display: block; }
 .s09-cover .act { background: var(--ts-fg); color: var(--ts-surface); border-color: var(--ts-fg); box-shadow: var(--ts-shadow-near); }
-body.demo .s09-cover { position: absolute; inset: auto auto 24px 24px; display: block; }
-.s09-cover .act { background: var(--ts-fg); color: var(--ts-surface); border-color: var(--ts-fg); box-shadow: var(--ts-shadow-near); }
+body.demo .s09-cover { display: none; }
 .s09-steps { position: absolute; left: var(--ts-gutter); bottom: var(--ts-gutter); max-width: 14vw; display: grid; gap: 8px; color: var(--ts-fg-soft); counter-reset: st; }
 .s09-steps li::before { counter-increment: st; content: counter(st) "  "; color: var(--ts-fg-muted); }
 
@@ -366,3 +365,21 @@ html.compact .s11-columns { position: relative; }
 .s11-columns h3 { font-size: var(--ts-step-0); }
 .s11-columns { bottom: 5vh; }
 .station { line-height: 1.25; }
+
+/* Projection & 1440x900 layout polish */
+.s01-note { right: -12vw; top: 2vh; width: min(50vw, 920px); }
+.s01-title { bottom: 18vh; z-index: 2; font-size: clamp(4rem, 10.5vw, 11rem); white-space: nowrap; }
+.s01-line { bottom: 7.5vh; z-index: 2; max-width: 48ch; }
+.artifact .tag { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.artifact.wave { width: clamp(200px, 20vw, 330px); }
+.s05 .pin { padding-top: clamp(24px, 3.5vh, 48px); padding-bottom: 44px; }
+.register td { padding-top: 9px; padding-bottom: 9px; }
+.s07 .pin { padding-top: clamp(24px, 3.5vh, 48px); gap: var(--ts-space-4); }
+.s07-text { font-size: clamp(1.85rem, 2.75vw, 3.1rem); line-height: 1.36; max-width: 28ch; }
+.s07-text .w sup { top: -.78em; font-size: .36em; line-height: 1; }
+.s10 .pin { padding: clamp(20px, 2.8vh, 40px) var(--ts-gutter); gap: 12px var(--ts-gutter); }
+.s10-inputs { gap: 5px; }
+.s10-inputs label { gap: 2px; }
+.s10-inputs input, .s10-inputs select { padding: 4px 6px; font-size: var(--ts-step--1); }
+.bar { height: 42px; }
+.s10-chart { gap: 14px; }
