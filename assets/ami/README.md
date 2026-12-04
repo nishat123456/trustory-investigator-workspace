@@ -1,14 +1,13 @@
 # AMI human-speech examples for TruStory
 
-Six edited WAV clips from three meetings, each in headset (IHM) and distant-microphone (SDM) conditions. Each clip includes a human reference TXT, previously captured AWS transcript JSON and a TruStory case JSON. These are six recording conditions from three meetings, not six independent cases.
+Six edited WAV clips from three meetings, each in headset (IHM) and distant-microphone (SDM) conditions. Each clip includes a human reference TXT. Three case JSON files contain the paired headset/distant-microphone AWS transcripts, original hashes and service job identifiers. These are six recording conditions from three meetings, not six independent cases.
 
 ## Use
-1. In TruStory, import one *-case.json using case import. This loads captured automatic text without a new AWS call.
-2. Open Statements & Interviews and attach the matching WAV for playback. Source hashes are stored in case metadata.
-3. Compare heard speech and word confidence with the separate *-reference.txt. References are not supplied to the model as evidence.
-4. To test fresh transcription, create an empty case, add the WAV under Evidence and explicitly Process it. This submits a paid Transcribe job under the configured Hub account.
+1. Start the app and open All Cases. AMI EN2002a, EN2002b and EN2002c load automatically when the ten-case library has room. Direct link: `/?case=ami-EN2002a`.
+2. Open Statements & Interviews. Matching WAV audio attaches automatically after checking its hash against transcript provenance. Open the separate human reference links to inspect the aggregate reference text.
+3. Select Prepare fresh AMI transcription to create an empty case with two registered WAV files. Select Process in Evidence to submit a new paid Transcribe job. No cloud job starts just by opening a sample or preparing the fresh case.
 
-No paid jobs were run to create this package. Captured transcripts are existing outputs, not fresh results. No new WER or speaker/timestamp accuracy claim is made. Case imports were schema-validated; a browser import/playback test is still pending.
+Chrome verification on December 3: all three cases appear; audio decodes and playback advances; reload reattaches audio; preparing a fresh case supplies no transcript, registers two audio files and makes zero AWS submissions. No fresh AWS jobs or new accuracy measurements were run for this integration.
 
 ## Source and licence
 AMI Meeting Corpus, University of Edinburgh and AMI Consortium.
