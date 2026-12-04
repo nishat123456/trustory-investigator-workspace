@@ -8,10 +8,10 @@ const run = promisify(execFile);
 const {createProcessor, ProcessingError} = require('./aws-processing');
 const crypto = require('node:crypto');
 const root = __dirname;
-const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'workflow.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/aws-demo/case.json', 'assets/aws-demo/account-a.mp4', 'assets/aws-demo/account-b.mp4', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
+const allowed = new Set(['index.html', 'styles.css', 'app.js', 'modules.js', 'cloud.js', 'core.js', 'workflow.js', 'ami.js', 'data/cases.js', 'vendor/lucide.min.js', 'assets/aws-demo/case.json', 'assets/aws-demo/account-a.mp4', 'assets/aws-demo/account-b.mp4', 'assets/favicon.svg', 'assets/product-comparison.webp', 'assets/product-mobile.webp', 'manifest.webmanifest', 'sw.js', 'presentation.html', 'presentation.css', 'presentation.js', 'showcase.html', 'showcase.css', 'showcase.js']);
 // Presentation and demo assets are enumerated once from fixed directories, so requests can only reach
 // files that existed at startup with an expected extension (no path traversal, no dotfiles).
-const assetDirs = ['experience', 'design', 'vendor/gsap', 'vendor/lenis', 'assets/fonts', 'assets/demo'];
+const assetDirs = ['experience', 'design', 'vendor/gsap', 'vendor/lenis', 'assets/fonts', 'assets/demo', 'assets/ami'];
 const assetExt = /\.(html|css|js|json|woff2|webp|png|mp4|wav|mp3|m4a|txt|docx|pdf)$/;
 for (const dir of assetDirs) {
   try {

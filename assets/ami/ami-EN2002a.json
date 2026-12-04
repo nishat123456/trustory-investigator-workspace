@@ -1,0 +1,5464 @@
+{
+  "id": "ami-EN2002a",
+  "title": "AMI EN2002a \u2014 human meeting audio",
+  "kind": "Public human-speech transcription test",
+  "summary": "Public AMI meeting speech in headset and distant-microphone conditions. Edited clips with inserted silence; times refer to the edited audio. Captured Amazon Transcribe output, not a fresh run. The same speech is recorded twice: these are not conflicting witness accounts.",
+  "sources": [
+    {
+      "id": "ihm-EN2002a",
+      "title": "ihm-EN2002a.wav",
+      "detail": "AMI Meeting Corpus, University of Edinburgh. https://groups.inf.ed.ac.uk/ami/corpus/ CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: utterances selected and concatenated with silence.",
+      "url": "https://groups.inf.ed.ac.uk/ami/corpus/"
+    },
+    {
+      "id": "sdm-EN2002a",
+      "title": "sdm-EN2002a.wav",
+      "detail": "AMI Meeting Corpus, University of Edinburgh. https://groups.inf.ed.ac.uk/ami/corpus/ CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: utterances selected and concatenated with silence.",
+      "url": "https://groups.inf.ed.ac.uk/ami/corpus/"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ihm-EN2002a",
+      "label": "ihm-EN2002a.wav",
+      "speaker": "Anonymous automatic speaker labels; verify against audio",
+      "type": "Amazon Transcribe captured output",
+      "sourceId": "ihm-EN2002a",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 3.91,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "Like we have it, we're doing it, but what, how does it help the browsing?",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.209,
+              "text": "Like",
+              "probability": 0.985
+            },
+            {
+              "start": 0.209,
+              "end": 0.33,
+              "text": "we",
+              "probability": 0.997
+            },
+            {
+              "start": 0.33,
+              "end": 0.49,
+              "text": "have",
+              "probability": 0.998
+            },
+            {
+              "start": 0.49,
+              "end": 0.709,
+              "text": "it,",
+              "probability": 0.997
+            },
+            {
+              "start": 0.93,
+              "end": 1.09,
+              "text": "we're",
+              "probability": 0.986
+            },
+            {
+              "start": 1.09,
+              "end": 1.289,
+              "text": "doing",
+              "probability": 0.999
+            },
+            {
+              "start": 1.289,
+              "end": 1.529,
+              "text": "it,",
+              "probability": 0.998
+            },
+            {
+              "start": 1.73,
+              "end": 1.97,
+              "text": "but",
+              "probability": 0.996
+            },
+            {
+              "start": 1.97,
+              "end": 2.369,
+              "text": "what,",
+              "probability": 0.997
+            },
+            {
+              "start": 2.65,
+              "end": 2.73,
+              "text": "how",
+              "probability": 0.799
+            },
+            {
+              "start": 2.73,
+              "end": 2.89,
+              "text": "does",
+              "probability": 0.997
+            },
+            {
+              "start": 2.89,
+              "end": 3.009,
+              "text": "it",
+              "probability": 0.996
+            },
+            {
+              "start": 3.009,
+              "end": 3.13,
+              "text": "help",
+              "probability": 0.999
+            },
+            {
+              "start": 3.13,
+              "end": 3.21,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 3.21,
+              "end": 3.91,
+              "text": "browsing?",
+              "probability": 0.997
+            }
+          ]
+        },
+        {
+          "start": 4.449,
+          "end": 14.17,
+          "speaker": "spk_1",
+          "cue": "00:04 \u00b7 spk_1",
+          "text": "I don't know about that. I mean, it's the speaker characterization is a bit like you said. We don't, we're not actually sure what the user wants with it, but it's interesting, so why not give it to him.",
+          "claims": [],
+          "words": [
+            {
+              "start": 4.449,
+              "end": 4.57,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 4.57,
+              "end": 4.69,
+              "text": "don't",
+              "probability": 0.646
+            },
+            {
+              "start": 4.69,
+              "end": 4.849,
+              "text": "know",
+              "probability": 0.89
+            },
+            {
+              "start": 4.849,
+              "end": 5.01,
+              "text": "about",
+              "probability": 0.998
+            },
+            {
+              "start": 5.01,
+              "end": 5.429,
+              "text": "that.",
+              "probability": 0.999
+            },
+            {
+              "start": 5.889,
+              "end": 6.01,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 6.01,
+              "end": 6.09,
+              "text": "mean,",
+              "probability": 0.999
+            },
+            {
+              "start": 6.17,
+              "end": 6.61,
+              "text": "it's",
+              "probability": 0.839
+            },
+            {
+              "start": 6.61,
+              "end": 6.849,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 6.849,
+              "end": 7.119,
+              "text": "speaker",
+              "probability": 0.999
+            },
+            {
+              "start": 7.119,
+              "end": 7.67,
+              "text": "characterization",
+              "probability": 0.992
+            },
+            {
+              "start": 7.67,
+              "end": 7.849,
+              "text": "is",
+              "probability": 0.984
+            },
+            {
+              "start": 7.849,
+              "end": 7.889,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 7.889,
+              "end": 8.05,
+              "text": "bit",
+              "probability": 0.999
+            },
+            {
+              "start": 8.05,
+              "end": 8.189,
+              "text": "like",
+              "probability": 0.999
+            },
+            {
+              "start": 8.189,
+              "end": 8.38,
+              "text": "you",
+              "probability": 0.996
+            },
+            {
+              "start": 8.38,
+              "end": 8.72,
+              "text": "said.",
+              "probability": 0.999
+            },
+            {
+              "start": 8.97,
+              "end": 9.09,
+              "text": "We",
+              "probability": 0.97
+            },
+            {
+              "start": 9.09,
+              "end": 9.319,
+              "text": "don't,",
+              "probability": 0.991
+            },
+            {
+              "start": 9.409,
+              "end": 9.569,
+              "text": "we're",
+              "probability": 0.98
+            },
+            {
+              "start": 9.569,
+              "end": 9.659,
+              "text": "not",
+              "probability": 0.998
+            },
+            {
+              "start": 9.659,
+              "end": 9.97,
+              "text": "actually",
+              "probability": 0.997
+            },
+            {
+              "start": 9.97,
+              "end": 10.25,
+              "text": "sure",
+              "probability": 0.999
+            },
+            {
+              "start": 10.25,
+              "end": 10.449,
+              "text": "what",
+              "probability": 0.999
+            },
+            {
+              "start": 10.449,
+              "end": 10.569,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 10.569,
+              "end": 10.81,
+              "text": "user",
+              "probability": 0.999
+            },
+            {
+              "start": 10.81,
+              "end": 11.13,
+              "text": "wants",
+              "probability": 0.999
+            },
+            {
+              "start": 11.13,
+              "end": 11.25,
+              "text": "with",
+              "probability": 0.997
+            },
+            {
+              "start": 11.25,
+              "end": 11.409,
+              "text": "it,",
+              "probability": 0.999
+            },
+            {
+              "start": 11.489,
+              "end": 11.81,
+              "text": "but",
+              "probability": 0.997
+            },
+            {
+              "start": 11.81,
+              "end": 12.479,
+              "text": "it's",
+              "probability": 0.991
+            },
+            {
+              "start": 12.479,
+              "end": 12.609,
+              "text": "interesting,",
+              "probability": 0.999
+            },
+            {
+              "start": 12.689,
+              "end": 12.85,
+              "text": "so",
+              "probability": 0.983
+            },
+            {
+              "start": 12.85,
+              "end": 13.01,
+              "text": "why",
+              "probability": 0.999
+            },
+            {
+              "start": 13.01,
+              "end": 13.13,
+              "text": "not",
+              "probability": 0.999
+            },
+            {
+              "start": 13.13,
+              "end": 13.289,
+              "text": "give",
+              "probability": 0.999
+            },
+            {
+              "start": 13.289,
+              "end": 13.449,
+              "text": "it",
+              "probability": 0.999
+            },
+            {
+              "start": 13.449,
+              "end": 13.689,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 13.689,
+              "end": 14.17,
+              "text": "him.",
+              "probability": 0.998
+            }
+          ]
+        },
+        {
+          "start": 14.449,
+          "end": 25.489,
+          "speaker": "spk_2",
+          "cue": "00:14 \u00b7 spk_2",
+          "text": "I mean, I guess maybe we could have that as another thing of like, well, if you get the speaker characteration that someone's talks a lot in a certain topic.",
+          "claims": [],
+          "words": [
+            {
+              "start": 14.449,
+              "end": 14.569,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 14.569,
+              "end": 14.72,
+              "text": "mean,",
+              "probability": 0.999
+            },
+            {
+              "start": 15.01,
+              "end": 15.13,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 15.13,
+              "end": 15.64,
+              "text": "guess",
+              "probability": 0.999
+            },
+            {
+              "start": 15.64,
+              "end": 16.049,
+              "text": "maybe",
+              "probability": 0.999
+            },
+            {
+              "start": 16.049,
+              "end": 16.239,
+              "text": "we",
+              "probability": 0.997
+            },
+            {
+              "start": 16.239,
+              "end": 16.649,
+              "text": "could",
+              "probability": 0.999
+            },
+            {
+              "start": 16.649,
+              "end": 16.85,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 16.85,
+              "end": 17.049,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 17.049,
+              "end": 17.37,
+              "text": "as",
+              "probability": 0.997
+            },
+            {
+              "start": 17.37,
+              "end": 17.889,
+              "text": "another",
+              "probability": 0.997
+            },
+            {
+              "start": 17.889,
+              "end": 18.049,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 18.049,
+              "end": 18.389,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 18.569,
+              "end": 19.09,
+              "text": "like,",
+              "probability": 0.999
+            },
+            {
+              "start": 19.409,
+              "end": 19.569,
+              "text": "well,",
+              "probability": 0.998
+            },
+            {
+              "start": 19.649,
+              "end": 19.77,
+              "text": "if",
+              "probability": 0.999
+            },
+            {
+              "start": 19.77,
+              "end": 20.17,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 20.17,
+              "end": 20.319,
+              "text": "get",
+              "probability": 0.999
+            },
+            {
+              "start": 20.319,
+              "end": 20.45,
+              "text": "the",
+              "probability": 0.993
+            },
+            {
+              "start": 20.45,
+              "end": 20.85,
+              "text": "speaker",
+              "probability": 0.993
+            },
+            {
+              "start": 20.85,
+              "end": 21.67,
+              "text": "characteration",
+              "probability": 0.988
+            },
+            {
+              "start": 21.67,
+              "end": 22.03,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 22.29,
+              "end": 22.85,
+              "text": "someone's",
+              "probability": 0.37
+            },
+            {
+              "start": 22.85,
+              "end": 23.11,
+              "text": "talks",
+              "probability": 0.997
+            },
+            {
+              "start": 23.11,
+              "end": 23.17,
+              "text": "a",
+              "probability": 0.999
+            },
+            {
+              "start": 23.17,
+              "end": 23.45,
+              "text": "lot",
+              "probability": 0.999
+            },
+            {
+              "start": 23.45,
+              "end": 24.049,
+              "text": "in",
+              "probability": 0.997
+            },
+            {
+              "start": 24.049,
+              "end": 24.729,
+              "text": "a",
+              "probability": 0.993
+            },
+            {
+              "start": 24.729,
+              "end": 25.049,
+              "text": "certain",
+              "probability": 0.999
+            },
+            {
+              "start": 25.049,
+              "end": 25.489,
+              "text": "topic.",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 26.19,
+          "end": 40.069,
+          "speaker": "spk_1",
+          "cue": "00:26 \u00b7 spk_1",
+          "text": "I mean we're not even there yet. We have to first define what what happens when you click on a user. Yeah, there's a second thing about the topics, the topic window. And when then we have the interlinking by right click basically.",
+          "claims": [],
+          "words": [
+            {
+              "start": 26.19,
+              "end": 26.43,
+              "text": "I",
+              "probability": 0.997
+            },
+            {
+              "start": 26.43,
+              "end": 26.59,
+              "text": "mean",
+              "probability": 0.998
+            },
+            {
+              "start": 26.59,
+              "end": 26.709,
+              "text": "we're",
+              "probability": 0.995
+            },
+            {
+              "start": 26.709,
+              "end": 26.829,
+              "text": "not",
+              "probability": 0.999
+            },
+            {
+              "start": 26.829,
+              "end": 27.11,
+              "text": "even",
+              "probability": 0.999
+            },
+            {
+              "start": 27.11,
+              "end": 27.389,
+              "text": "there",
+              "probability": 0.998
+            },
+            {
+              "start": 27.389,
+              "end": 27.709,
+              "text": "yet.",
+              "probability": 0.995
+            },
+            {
+              "start": 28.18,
+              "end": 28.309,
+              "text": "We",
+              "probability": 0.41
+            },
+            {
+              "start": 28.309,
+              "end": 28.459,
+              "text": "have",
+              "probability": 0.998
+            },
+            {
+              "start": 28.459,
+              "end": 28.549,
+              "text": "to",
+              "probability": 0.998
+            },
+            {
+              "start": 28.549,
+              "end": 28.79,
+              "text": "first",
+              "probability": 0.999
+            },
+            {
+              "start": 28.79,
+              "end": 29.17,
+              "text": "define",
+              "probability": 0.996
+            },
+            {
+              "start": 29.17,
+              "end": 29.37,
+              "text": "what",
+              "probability": 0.988
+            },
+            {
+              "start": 29.42,
+              "end": 29.59,
+              "text": "what",
+              "probability": 0.895
+            },
+            {
+              "start": 29.59,
+              "end": 29.909,
+              "text": "happens",
+              "probability": 0.999
+            },
+            {
+              "start": 29.909,
+              "end": 29.989,
+              "text": "when",
+              "probability": 0.999
+            },
+            {
+              "start": 29.989,
+              "end": 30.069,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 30.069,
+              "end": 30.309,
+              "text": "click",
+              "probability": 0.999
+            },
+            {
+              "start": 30.309,
+              "end": 30.469,
+              "text": "on",
+              "probability": 0.999
+            },
+            {
+              "start": 30.469,
+              "end": 30.579,
+              "text": "a",
+              "probability": 0.997
+            },
+            {
+              "start": 30.579,
+              "end": 31.04,
+              "text": "user.",
+              "probability": 0.999
+            },
+            {
+              "start": 31.379,
+              "end": 31.469,
+              "text": "Yeah,",
+              "probability": 0.939
+            },
+            {
+              "start": 31.59,
+              "end": 31.75,
+              "text": "there's",
+              "probability": 0.96
+            },
+            {
+              "start": 31.75,
+              "end": 31.87,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 31.87,
+              "end": 32.15,
+              "text": "second",
+              "probability": 0.875
+            },
+            {
+              "start": 32.15,
+              "end": 32.349,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 32.349,
+              "end": 32.56,
+              "text": "about",
+              "probability": 0.999
+            },
+            {
+              "start": 32.56,
+              "end": 32.75,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 32.75,
+              "end": 33.439,
+              "text": "topics,",
+              "probability": 0.993
+            },
+            {
+              "start": 33.63,
+              "end": 33.79,
+              "text": "the",
+              "probability": 0.96
+            },
+            {
+              "start": 33.79,
+              "end": 34.189,
+              "text": "topic",
+              "probability": 0.997
+            },
+            {
+              "start": 34.189,
+              "end": 34.81,
+              "text": "window.",
+              "probability": 0.999
+            },
+            {
+              "start": 36.59,
+              "end": 36.75,
+              "text": "And",
+              "probability": 0.996
+            },
+            {
+              "start": 36.75,
+              "end": 36.959,
+              "text": "when",
+              "probability": 0.996
+            },
+            {
+              "start": 36.959,
+              "end": 37.15,
+              "text": "then",
+              "probability": 0.997
+            },
+            {
+              "start": 37.15,
+              "end": 37.27,
+              "text": "we",
+              "probability": 0.999
+            },
+            {
+              "start": 37.27,
+              "end": 37.389,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 37.389,
+              "end": 37.509,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 37.509,
+              "end": 38.389,
+              "text": "interlinking",
+              "probability": 0.996
+            },
+            {
+              "start": 38.389,
+              "end": 38.939,
+              "text": "by",
+              "probability": 0.999
+            },
+            {
+              "start": 38.939,
+              "end": 39.069,
+              "text": "right",
+              "probability": 0.999
+            },
+            {
+              "start": 39.069,
+              "end": 39.47,
+              "text": "click",
+              "probability": 0.996
+            },
+            {
+              "start": 39.47,
+              "end": 40.069,
+              "text": "basically.",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 40.349,
+          "end": 51.97,
+          "speaker": "spk_0",
+          "cue": "00:40 \u00b7 spk_0",
+          "text": "Actually, yeah, like, um, another common thing like if we have it so it's set up that, um, if you double click and it goes to a default thing on the menu, either whatever we decide the default to be, whether it's in all meetings or just in one meeting.",
+          "claims": [],
+          "words": [
+            {
+              "start": 40.349,
+              "end": 40.669,
+              "text": "Actually,",
+              "probability": 0.996
+            },
+            {
+              "start": 40.909,
+              "end": 41.069,
+              "text": "yeah,",
+              "probability": 0.997
+            },
+            {
+              "start": 41.229,
+              "end": 41.369,
+              "text": "like,",
+              "probability": 0.997
+            },
+            {
+              "start": 41.43,
+              "end": 41.7,
+              "text": "um,",
+              "probability": 0.996
+            },
+            {
+              "start": 41.75,
+              "end": 41.99,
+              "text": "another",
+              "probability": 0.999
+            },
+            {
+              "start": 41.99,
+              "end": 42.209,
+              "text": "common",
+              "probability": 0.998
+            },
+            {
+              "start": 42.209,
+              "end": 42.529,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 42.79,
+              "end": 42.95,
+              "text": "like",
+              "probability": 0.996
+            },
+            {
+              "start": 42.95,
+              "end": 43.069,
+              "text": "if",
+              "probability": 0.998
+            },
+            {
+              "start": 43.069,
+              "end": 43.209,
+              "text": "we",
+              "probability": 0.998
+            },
+            {
+              "start": 43.209,
+              "end": 43.31,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 43.31,
+              "end": 43.56,
+              "text": "it",
+              "probability": 0.997
+            },
+            {
+              "start": 43.56,
+              "end": 43.63,
+              "text": "so",
+              "probability": 0.891
+            },
+            {
+              "start": 43.63,
+              "end": 43.79,
+              "text": "it's",
+              "probability": 0.75
+            },
+            {
+              "start": 43.79,
+              "end": 43.909,
+              "text": "set",
+              "probability": 0.999
+            },
+            {
+              "start": 43.909,
+              "end": 44.11,
+              "text": "up",
+              "probability": 0.996
+            },
+            {
+              "start": 44.11,
+              "end": 44.299,
+              "text": "that,",
+              "probability": 0.995
+            },
+            {
+              "start": 44.349,
+              "end": 44.689,
+              "text": "um,",
+              "probability": 0.996
+            },
+            {
+              "start": 44.75,
+              "end": 44.869,
+              "text": "if",
+              "probability": 0.999
+            },
+            {
+              "start": 44.869,
+              "end": 45.029,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 45.029,
+              "end": 45.189,
+              "text": "double",
+              "probability": 0.999
+            },
+            {
+              "start": 45.189,
+              "end": 45.43,
+              "text": "click",
+              "probability": 0.998
+            },
+            {
+              "start": 45.43,
+              "end": 45.549,
+              "text": "and",
+              "probability": 0.999
+            },
+            {
+              "start": 45.549,
+              "end": 45.63,
+              "text": "it",
+              "probability": 0.999
+            },
+            {
+              "start": 45.63,
+              "end": 45.83,
+              "text": "goes",
+              "probability": 0.999
+            },
+            {
+              "start": 45.83,
+              "end": 45.909,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 45.909,
+              "end": 45.99,
+              "text": "a",
+              "probability": 0.999
+            },
+            {
+              "start": 45.99,
+              "end": 46.389,
+              "text": "default",
+              "probability": 0.999
+            },
+            {
+              "start": 46.389,
+              "end": 46.509,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 46.509,
+              "end": 46.59,
+              "text": "on",
+              "probability": 0.999
+            },
+            {
+              "start": 46.59,
+              "end": 46.7,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 46.7,
+              "end": 46.97,
+              "text": "menu,",
+              "probability": 0.999
+            },
+            {
+              "start": 47.63,
+              "end": 48.169,
+              "text": "either",
+              "probability": 0.996
+            },
+            {
+              "start": 48.169,
+              "end": 48.43,
+              "text": "whatever",
+              "probability": 0.996
+            },
+            {
+              "start": 48.43,
+              "end": 48.79,
+              "text": "we",
+              "probability": 0.998
+            },
+            {
+              "start": 48.79,
+              "end": 49.13,
+              "text": "decide",
+              "probability": 0.998
+            },
+            {
+              "start": 49.13,
+              "end": 49.259,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 49.259,
+              "end": 49.56,
+              "text": "default",
+              "probability": 0.999
+            },
+            {
+              "start": 49.56,
+              "end": 49.659,
+              "text": "to",
+              "probability": 0.996
+            },
+            {
+              "start": 49.659,
+              "end": 49.75,
+              "text": "be,",
+              "probability": 0.999
+            },
+            {
+              "start": 49.79,
+              "end": 49.99,
+              "text": "whether",
+              "probability": 0.999
+            },
+            {
+              "start": 49.99,
+              "end": 50.15,
+              "text": "it's",
+              "probability": 0.998
+            },
+            {
+              "start": 50.15,
+              "end": 50.299,
+              "text": "in",
+              "probability": 0.999
+            },
+            {
+              "start": 50.299,
+              "end": 50.509,
+              "text": "all",
+              "probability": 0.999
+            },
+            {
+              "start": 50.509,
+              "end": 50.909,
+              "text": "meetings",
+              "probability": 0.999
+            },
+            {
+              "start": 50.909,
+              "end": 51.069,
+              "text": "or",
+              "probability": 0.999
+            },
+            {
+              "start": 51.069,
+              "end": 51.22,
+              "text": "just",
+              "probability": 0.999
+            },
+            {
+              "start": 51.22,
+              "end": 51.31,
+              "text": "in",
+              "probability": 0.999
+            },
+            {
+              "start": 51.31,
+              "end": 51.549,
+              "text": "one",
+              "probability": 0.999
+            },
+            {
+              "start": 51.549,
+              "end": 51.97,
+              "text": "meeting.",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 52.56,
+          "end": 54.11,
+          "speaker": "spk_3",
+          "cue": "00:52 \u00b7 spk_3",
+          "text": "I don't quite understand. I mean",
+          "claims": [],
+          "words": [
+            {
+              "start": 52.56,
+              "end": 52.709,
+              "text": "I",
+              "probability": 0.997
+            },
+            {
+              "start": 52.709,
+              "end": 52.99,
+              "text": "don't",
+              "probability": 0.969
+            },
+            {
+              "start": 52.99,
+              "end": 53.31,
+              "text": "quite",
+              "probability": 0.996
+            },
+            {
+              "start": 53.31,
+              "end": 53.659,
+              "text": "understand.",
+              "probability": 0.997
+            },
+            {
+              "start": 53.869,
+              "end": 53.99,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 53.99,
+              "end": 54.11,
+              "text": "mean",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 54.11,
+          "end": 55.349,
+          "speaker": "spk_1",
+          "cue": "00:54 \u00b7 spk_1",
+          "text": "if you can think of something that",
+          "claims": [],
+          "words": [
+            {
+              "start": 54.11,
+              "end": 54.189,
+              "text": "if",
+              "probability": 0.999
+            },
+            {
+              "start": 54.189,
+              "end": 54.349,
+              "text": "you",
+              "probability": 0.996
+            },
+            {
+              "start": 54.349,
+              "end": 54.49,
+              "text": "can",
+              "probability": 0.999
+            },
+            {
+              "start": 54.49,
+              "end": 54.59,
+              "text": "think",
+              "probability": 0.999
+            },
+            {
+              "start": 54.59,
+              "end": 54.75,
+              "text": "of",
+              "probability": 0.999
+            },
+            {
+              "start": 54.75,
+              "end": 55.069,
+              "text": "something",
+              "probability": 0.999
+            },
+            {
+              "start": 55.069,
+              "end": 55.349,
+              "text": "that",
+              "probability": 0.973
+            }
+          ]
+        },
+        {
+          "start": 55.689,
+          "end": 59.959,
+          "speaker": "spk_2",
+          "cue": "00:55 \u00b7 spk_2",
+          "text": "I guess it depends on the, yeah, what you're clicking on.",
+          "claims": [],
+          "words": [
+            {
+              "start": 55.689,
+              "end": 55.849,
+              "text": "I",
+              "probability": 0.955
+            },
+            {
+              "start": 55.849,
+              "end": 56,
+              "text": "guess",
+              "probability": 0.991
+            },
+            {
+              "start": 56,
+              "end": 56.279,
+              "text": "it",
+              "probability": 0.992
+            },
+            {
+              "start": 56.279,
+              "end": 56.56,
+              "text": "depends",
+              "probability": 0.993
+            },
+            {
+              "start": 56.56,
+              "end": 57.06,
+              "text": "on",
+              "probability": 0.997
+            },
+            {
+              "start": 57.65,
+              "end": 58.22,
+              "text": "the,",
+              "probability": 0.996
+            },
+            {
+              "start": 58.49,
+              "end": 58.72,
+              "text": "yeah,",
+              "probability": 0.996
+            },
+            {
+              "start": 58.88,
+              "end": 59.119,
+              "text": "what",
+              "probability": 0.997
+            },
+            {
+              "start": 59.119,
+              "end": 59.279,
+              "text": "you're",
+              "probability": 0.992
+            },
+            {
+              "start": 59.279,
+              "end": 59.68,
+              "text": "clicking",
+              "probability": 0.997
+            },
+            {
+              "start": 59.68,
+              "end": 59.959,
+              "text": "on.",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 60.79,
+          "end": 61.58,
+          "speaker": "spk_1",
+          "cue": "01:00 \u00b7 spk_1",
+          "text": "Do we wanna use them",
+          "claims": [],
+          "words": [
+            {
+              "start": 60.79,
+              "end": 60.939,
+              "text": "Do",
+              "probability": 0.995
+            },
+            {
+              "start": 60.939,
+              "end": 61.06,
+              "text": "we",
+              "probability": 0.995
+            },
+            {
+              "start": 61.06,
+              "end": 61.299,
+              "text": "wanna",
+              "probability": 0.991
+            },
+            {
+              "start": 61.299,
+              "end": 61.459,
+              "text": "use",
+              "probability": 0.997
+            },
+            {
+              "start": 61.459,
+              "end": 61.58,
+              "text": "them",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 61.58,
+          "end": 70.62,
+          "speaker": "spk_3",
+          "cue": "01:01 \u00b7 spk_3",
+          "text": "or not? We don't know yet, do we? I don't think. Do you mean single channel? Yeah. Somebody's talking over somebody else or something, the footprint will be",
+          "claims": [],
+          "words": [
+            {
+              "start": 61.58,
+              "end": 61.7,
+              "text": "or",
+              "probability": 0.997
+            },
+            {
+              "start": 61.7,
+              "end": 62.02,
+              "text": "not?",
+              "probability": 0.996
+            },
+            {
+              "start": 62.259,
+              "end": 62.38,
+              "text": "We",
+              "probability": 0.996
+            },
+            {
+              "start": 62.38,
+              "end": 62.569,
+              "text": "don't",
+              "probability": 0.993
+            },
+            {
+              "start": 62.569,
+              "end": 62.7,
+              "text": "know",
+              "probability": 0.998
+            },
+            {
+              "start": 62.7,
+              "end": 62.819,
+              "text": "yet,",
+              "probability": 0.999
+            },
+            {
+              "start": 62.909,
+              "end": 63.06,
+              "text": "do",
+              "probability": 0.996
+            },
+            {
+              "start": 63.06,
+              "end": 63.18,
+              "text": "we?",
+              "probability": 0.997
+            },
+            {
+              "start": 63.279,
+              "end": 63.419,
+              "text": "I",
+              "probability": 0.989
+            },
+            {
+              "start": 63.419,
+              "end": 63.58,
+              "text": "don't",
+              "probability": 0.966
+            },
+            {
+              "start": 63.58,
+              "end": 63.959,
+              "text": "think.",
+              "probability": 0.996
+            },
+            {
+              "start": 64.459,
+              "end": 64.5,
+              "text": "Do",
+              "probability": 0.596
+            },
+            {
+              "start": 64.5,
+              "end": 64.66,
+              "text": "you",
+              "probability": 0.995
+            },
+            {
+              "start": 64.66,
+              "end": 64.94,
+              "text": "mean",
+              "probability": 0.998
+            },
+            {
+              "start": 64.94,
+              "end": 65.26,
+              "text": "single",
+              "probability": 0.998
+            },
+            {
+              "start": 65.26,
+              "end": 65.779,
+              "text": "channel?",
+              "probability": 0.999
+            },
+            {
+              "start": 66.709,
+              "end": 66.72,
+              "text": "Yeah.",
+              "probability": 0.136
+            },
+            {
+              "start": 67.379,
+              "end": 67.62,
+              "text": "Somebody's",
+              "probability": 0.786
+            },
+            {
+              "start": 67.62,
+              "end": 67.86,
+              "text": "talking",
+              "probability": 0.999
+            },
+            {
+              "start": 67.86,
+              "end": 68.139,
+              "text": "over",
+              "probability": 0.999
+            },
+            {
+              "start": 68.139,
+              "end": 68.459,
+              "text": "somebody",
+              "probability": 0.999
+            },
+            {
+              "start": 68.459,
+              "end": 68.86,
+              "text": "else",
+              "probability": 0.999
+            },
+            {
+              "start": 68.86,
+              "end": 69.019,
+              "text": "or",
+              "probability": 0.999
+            },
+            {
+              "start": 69.019,
+              "end": 69.459,
+              "text": "something,",
+              "probability": 0.999
+            },
+            {
+              "start": 69.779,
+              "end": 69.94,
+              "text": "the",
+              "probability": 0.978
+            },
+            {
+              "start": 69.94,
+              "end": 70.26,
+              "text": "footprint",
+              "probability": 0.998
+            },
+            {
+              "start": 70.26,
+              "end": 70.419,
+              "text": "will",
+              "probability": 0.996
+            },
+            {
+              "start": 70.419,
+              "end": 70.62,
+              "text": "be",
+              "probability": 0.998
+            }
+          ]
+        },
+        {
+          "start": 70.62,
+          "end": 74.839,
+          "speaker": "spk_1",
+          "cue": "01:10 \u00b7 spk_1",
+          "text": "bigger. Yeah, what do people think in general about the Windows cluttering that you mentioned?",
+          "claims": [],
+          "words": [
+            {
+              "start": 70.62,
+              "end": 71.05,
+              "text": "bigger.",
+              "probability": 0.993
+            },
+            {
+              "start": 71.339,
+              "end": 71.419,
+              "text": "Yeah,",
+              "probability": 0.998
+            },
+            {
+              "start": 71.779,
+              "end": 71.9,
+              "text": "what",
+              "probability": 0.996
+            },
+            {
+              "start": 71.9,
+              "end": 72.089,
+              "text": "do",
+              "probability": 0.996
+            },
+            {
+              "start": 72.089,
+              "end": 72.379,
+              "text": "people",
+              "probability": 0.999
+            },
+            {
+              "start": 72.379,
+              "end": 72.5,
+              "text": "think",
+              "probability": 0.999
+            },
+            {
+              "start": 72.5,
+              "end": 72.66,
+              "text": "in",
+              "probability": 0.999
+            },
+            {
+              "start": 72.66,
+              "end": 72.98,
+              "text": "general",
+              "probability": 1
+            },
+            {
+              "start": 72.98,
+              "end": 73.139,
+              "text": "about",
+              "probability": 0.999
+            },
+            {
+              "start": 73.139,
+              "end": 73.26,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 73.26,
+              "end": 73.61,
+              "text": "Windows",
+              "probability": 0.767
+            },
+            {
+              "start": 73.61,
+              "end": 74.059,
+              "text": "cluttering",
+              "probability": 0.999
+            },
+            {
+              "start": 74.059,
+              "end": 74.18,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 74.18,
+              "end": 74.459,
+              "text": "you",
+              "probability": 0.915
+            },
+            {
+              "start": 74.459,
+              "end": 74.839,
+              "text": "mentioned?",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 75.72,
+          "end": 79.98,
+          "speaker": "spk_0",
+          "cue": "01:15 \u00b7 spk_0",
+          "text": "Although the thing is typically though is someone can have 5 windows open at the same time, probably not.",
+          "claims": [],
+          "words": [
+            {
+              "start": 75.72,
+              "end": 76.059,
+              "text": "Although",
+              "probability": 0.957
+            },
+            {
+              "start": 76.059,
+              "end": 76.199,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 76.199,
+              "end": 76.339,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 76.339,
+              "end": 76.519,
+              "text": "is",
+              "probability": 0.997
+            },
+            {
+              "start": 76.519,
+              "end": 76.879,
+              "text": "typically",
+              "probability": 0.997
+            },
+            {
+              "start": 76.879,
+              "end": 77,
+              "text": "though",
+              "probability": 0.997
+            },
+            {
+              "start": 77,
+              "end": 77.12,
+              "text": "is",
+              "probability": 0.675
+            },
+            {
+              "start": 77.12,
+              "end": 77.4,
+              "text": "someone",
+              "probability": 0.997
+            },
+            {
+              "start": 77.4,
+              "end": 77.519,
+              "text": "can",
+              "probability": 0.659
+            },
+            {
+              "start": 77.519,
+              "end": 77.68,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 77.68,
+              "end": 77.959,
+              "text": "5",
+              "probability": 0.992
+            },
+            {
+              "start": 77.959,
+              "end": 78.239,
+              "text": "windows",
+              "probability": 0.999
+            },
+            {
+              "start": 78.239,
+              "end": 78.44,
+              "text": "open",
+              "probability": 0.999
+            },
+            {
+              "start": 78.44,
+              "end": 78.519,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 78.519,
+              "end": 78.639,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 78.639,
+              "end": 78.86,
+              "text": "same",
+              "probability": 0.999
+            },
+            {
+              "start": 78.86,
+              "end": 79.089,
+              "text": "time,",
+              "probability": 0.999
+            },
+            {
+              "start": 79.239,
+              "end": 79.519,
+              "text": "probably",
+              "probability": 0.995
+            },
+            {
+              "start": 79.519,
+              "end": 79.98,
+              "text": "not.",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 80.779,
+          "end": 84.75,
+          "speaker": "spk_3",
+          "cue": "01:20 \u00b7 spk_3",
+          "text": "But I don't know. It's a bit of a cripple Java's Windowing toolkit.",
+          "claims": [],
+          "words": [
+            {
+              "start": 80.779,
+              "end": 80.8,
+              "text": "But",
+              "probability": 0.843
+            },
+            {
+              "start": 80.8,
+              "end": 80.919,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 80.919,
+              "end": 81.069,
+              "text": "don't",
+              "probability": 0.989
+            },
+            {
+              "start": 81.069,
+              "end": 81.339,
+              "text": "know.",
+              "probability": 0.996
+            },
+            {
+              "start": 82.69,
+              "end": 82.849,
+              "text": "It's",
+              "probability": 0.991
+            },
+            {
+              "start": 82.849,
+              "end": 82.9,
+              "text": "a",
+              "probability": 0.998
+            },
+            {
+              "start": 82.9,
+              "end": 83.01,
+              "text": "bit",
+              "probability": 0.999
+            },
+            {
+              "start": 83.01,
+              "end": 83.089,
+              "text": "of",
+              "probability": 0.999
+            },
+            {
+              "start": 83.089,
+              "end": 83.129,
+              "text": "a",
+              "probability": 0.997
+            },
+            {
+              "start": 83.129,
+              "end": 83.61,
+              "text": "cripple",
+              "probability": 0.989
+            },
+            {
+              "start": 83.61,
+              "end": 83.97,
+              "text": "Java's",
+              "probability": 0.986
+            },
+            {
+              "start": 83.97,
+              "end": 84.37,
+              "text": "Windowing",
+              "probability": 0.412
+            },
+            {
+              "start": 84.37,
+              "end": 84.75,
+              "text": "toolkit.",
+              "probability": 0.603
+            }
+          ]
+        },
+        {
+          "start": 85.529,
+          "end": 86.569,
+          "speaker": "spk_1",
+          "cue": "01:25 \u00b7 spk_1",
+          "text": "OK. Yeah,",
+          "claims": [],
+          "words": [
+            {
+              "start": 85.529,
+              "end": 85.54,
+              "text": "OK.",
+              "probability": 0.159
+            },
+            {
+              "start": 86.489,
+              "end": 86.569,
+              "text": "Yeah,",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 86.65,
+          "end": 91.33,
+          "speaker": "spk_0",
+          "cue": "01:26 \u00b7 spk_0",
+          "text": "or even just have buttons on it, toggle buttons or something on the toolbar for that window,",
+          "claims": [],
+          "words": [
+            {
+              "start": 86.65,
+              "end": 86.809,
+              "text": "or",
+              "probability": 0.996
+            },
+            {
+              "start": 86.809,
+              "end": 87.01,
+              "text": "even",
+              "probability": 0.998
+            },
+            {
+              "start": 87.01,
+              "end": 87.129,
+              "text": "just",
+              "probability": 0.998
+            },
+            {
+              "start": 87.129,
+              "end": 87.33,
+              "text": "have",
+              "probability": 0.709
+            },
+            {
+              "start": 87.33,
+              "end": 87.65,
+              "text": "buttons",
+              "probability": 0.994
+            },
+            {
+              "start": 87.65,
+              "end": 87.769,
+              "text": "on",
+              "probability": 0.997
+            },
+            {
+              "start": 87.769,
+              "end": 87.889,
+              "text": "it,",
+              "probability": 0.996
+            },
+            {
+              "start": 88.089,
+              "end": 88.4,
+              "text": "toggle",
+              "probability": 0.993
+            },
+            {
+              "start": 88.4,
+              "end": 88.69,
+              "text": "buttons",
+              "probability": 0.998
+            },
+            {
+              "start": 88.69,
+              "end": 88.839,
+              "text": "or",
+              "probability": 0.999
+            },
+            {
+              "start": 88.839,
+              "end": 89.069,
+              "text": "something",
+              "probability": 0.999
+            },
+            {
+              "start": 89.069,
+              "end": 89.169,
+              "text": "on",
+              "probability": 0.998
+            },
+            {
+              "start": 89.169,
+              "end": 89.489,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 89.809,
+              "end": 90.459,
+              "text": "toolbar",
+              "probability": 0.918
+            },
+            {
+              "start": 90.69,
+              "end": 90.769,
+              "text": "for",
+              "probability": 0.996
+            },
+            {
+              "start": 90.769,
+              "end": 90.94,
+              "text": "that",
+              "probability": 0.997
+            },
+            {
+              "start": 90.94,
+              "end": 91.33,
+              "text": "window,",
+              "probability": 0.997
+            }
+          ]
+        },
+        {
+          "start": 91.65,
+          "end": 97.8,
+          "speaker": "spk_3",
+          "cue": "01:31 \u00b7 spk_3",
+          "text": "which is quite good, cause otherwise Photoshop has a lot of Windows. If you ever use Photoshop, it's got loads. OK, well that's alright",
+          "claims": [],
+          "words": [
+            {
+              "start": 91.65,
+              "end": 91.769,
+              "text": "which",
+              "probability": 0.996
+            },
+            {
+              "start": 91.769,
+              "end": 91.97,
+              "text": "is",
+              "probability": 0.996
+            },
+            {
+              "start": 91.97,
+              "end": 92.12,
+              "text": "quite",
+              "probability": 0.995
+            },
+            {
+              "start": 92.12,
+              "end": 92.389,
+              "text": "good,",
+              "probability": 0.98
+            },
+            {
+              "start": 92.93,
+              "end": 93.01,
+              "text": "cause",
+              "probability": 0.909
+            },
+            {
+              "start": 93.01,
+              "end": 93.519,
+              "text": "otherwise",
+              "probability": 0.992
+            },
+            {
+              "start": 93.519,
+              "end": 94.059,
+              "text": "Photoshop",
+              "probability": 0.995
+            },
+            {
+              "start": 94.059,
+              "end": 94.169,
+              "text": "has",
+              "probability": 0.999
+            },
+            {
+              "start": 94.169,
+              "end": 94.25,
+              "text": "a",
+              "probability": 0.999
+            },
+            {
+              "start": 94.25,
+              "end": 94.37,
+              "text": "lot",
+              "probability": 0.999
+            },
+            {
+              "start": 94.37,
+              "end": 94.449,
+              "text": "of",
+              "probability": 0.998
+            },
+            {
+              "start": 94.449,
+              "end": 94.989,
+              "text": "Windows.",
+              "probability": 0.254
+            },
+            {
+              "start": 95,
+              "end": 95.05,
+              "text": "If",
+              "probability": 0.636
+            },
+            {
+              "start": 95.05,
+              "end": 95.169,
+              "text": "you",
+              "probability": 0.998
+            },
+            {
+              "start": 95.169,
+              "end": 95.33,
+              "text": "ever",
+              "probability": 0.996
+            },
+            {
+              "start": 95.33,
+              "end": 95.48,
+              "text": "use",
+              "probability": 0.975
+            },
+            {
+              "start": 95.48,
+              "end": 95.849,
+              "text": "Photoshop,",
+              "probability": 0.993
+            },
+            {
+              "start": 95.86,
+              "end": 96,
+              "text": "it's",
+              "probability": 0.885
+            },
+            {
+              "start": 96,
+              "end": 96.129,
+              "text": "got",
+              "probability": 0.997
+            },
+            {
+              "start": 96.129,
+              "end": 96.589,
+              "text": "loads.",
+              "probability": 0.995
+            },
+            {
+              "start": 96.849,
+              "end": 97.01,
+              "text": "OK,",
+              "probability": 0.996
+            },
+            {
+              "start": 97.129,
+              "end": 97.209,
+              "text": "well",
+              "probability": 0.989
+            },
+            {
+              "start": 97.209,
+              "end": 97.41,
+              "text": "that's",
+              "probability": 0.96
+            },
+            {
+              "start": 97.41,
+              "end": 97.8,
+              "text": "alright",
+              "probability": 0.957
+            }
+          ]
+        },
+        {
+          "start": 97.8,
+          "end": 110.519,
+          "speaker": "spk_1",
+          "cue": "01:37 \u00b7 spk_1",
+          "text": "then. Yeah, do you wanna do that with summaries? Put the summaries in in the same window and finally the prototype he spoke about. What kind of prototype could we",
+          "claims": [],
+          "words": [
+            {
+              "start": 97.8,
+              "end": 98.089,
+              "text": "then.",
+              "probability": 0.639
+            },
+            {
+              "start": 98.8,
+              "end": 99.01,
+              "text": "Yeah,",
+              "probability": 0.997
+            },
+            {
+              "start": 99.11,
+              "end": 99.169,
+              "text": "do",
+              "probability": 0.996
+            },
+            {
+              "start": 99.169,
+              "end": 99.319,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 99.319,
+              "end": 99.529,
+              "text": "wanna",
+              "probability": 0.987
+            },
+            {
+              "start": 99.529,
+              "end": 99.65,
+              "text": "do",
+              "probability": 0.999
+            },
+            {
+              "start": 99.65,
+              "end": 99.8,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 99.8,
+              "end": 99.889,
+              "text": "with",
+              "probability": 0.999
+            },
+            {
+              "start": 99.889,
+              "end": 100.319,
+              "text": "summaries?",
+              "probability": 0.171
+            },
+            {
+              "start": 101.86,
+              "end": 102.029,
+              "text": "Put",
+              "probability": 0.862
+            },
+            {
+              "start": 102.029,
+              "end": 102.11,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 102.11,
+              "end": 102.55,
+              "text": "summaries",
+              "probability": 0.986
+            },
+            {
+              "start": 102.55,
+              "end": 103.19,
+              "text": "in",
+              "probability": 0.984
+            },
+            {
+              "start": 103.47,
+              "end": 103.589,
+              "text": "in",
+              "probability": 0.99
+            },
+            {
+              "start": 103.589,
+              "end": 103.75,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 103.75,
+              "end": 103.949,
+              "text": "same",
+              "probability": 0.997
+            },
+            {
+              "start": 103.949,
+              "end": 104.43,
+              "text": "window",
+              "probability": 0.996
+            },
+            {
+              "start": 104.669,
+              "end": 105.11,
+              "text": "and",
+              "probability": 0.908
+            },
+            {
+              "start": 105.11,
+              "end": 105.889,
+              "text": "finally",
+              "probability": 0.997
+            },
+            {
+              "start": 105.889,
+              "end": 106.15,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 106.15,
+              "end": 106.91,
+              "text": "prototype",
+              "probability": 0.996
+            },
+            {
+              "start": 106.91,
+              "end": 107.23,
+              "text": "he",
+              "probability": 0.996
+            },
+            {
+              "start": 107.23,
+              "end": 107.629,
+              "text": "spoke",
+              "probability": 0.999
+            },
+            {
+              "start": 107.629,
+              "end": 107.93,
+              "text": "about.",
+              "probability": 0.999
+            },
+            {
+              "start": 108.76,
+              "end": 109.04,
+              "text": "What",
+              "probability": 0.996
+            },
+            {
+              "start": 109.04,
+              "end": 109.199,
+              "text": "kind",
+              "probability": 0.999
+            },
+            {
+              "start": 109.199,
+              "end": 109.36,
+              "text": "of",
+              "probability": 0.999
+            },
+            {
+              "start": 109.36,
+              "end": 109.959,
+              "text": "prototype",
+              "probability": 0.999
+            },
+            {
+              "start": 109.959,
+              "end": 110.08,
+              "text": "could",
+              "probability": 0.999
+            },
+            {
+              "start": 110.08,
+              "end": 110.519,
+              "text": "we",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 110.519,
+          "end": 112.68,
+          "speaker": "spk_0",
+          "cue": "01:50 \u00b7 spk_0",
+          "text": "produce? Do",
+          "claims": [],
+          "words": [
+            {
+              "start": 110.519,
+              "end": 111.019,
+              "text": "produce?",
+              "probability": 0.999
+            },
+            {
+              "start": 112.559,
+              "end": 112.68,
+              "text": "Do",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 112.68,
+          "end": 116.699,
+          "speaker": "spk_1",
+          "cue": "01:52 \u00b7 spk_1",
+          "text": "we wanna aim for something? I'm, I'm pretty much getting there anyway, to be honest,",
+          "claims": [],
+          "words": [
+            {
+              "start": 112.68,
+              "end": 112.8,
+              "text": "we",
+              "probability": 0.999
+            },
+            {
+              "start": 112.8,
+              "end": 113,
+              "text": "wanna",
+              "probability": 0.972
+            },
+            {
+              "start": 113,
+              "end": 113.239,
+              "text": "aim",
+              "probability": 0.999
+            },
+            {
+              "start": 113.239,
+              "end": 113.4,
+              "text": "for",
+              "probability": 0.999
+            },
+            {
+              "start": 113.4,
+              "end": 113.919,
+              "text": "something?",
+              "probability": 0.999
+            },
+            {
+              "start": 114.239,
+              "end": 114.47,
+              "text": "I'm,",
+              "probability": 0.99
+            },
+            {
+              "start": 114.519,
+              "end": 114.76,
+              "text": "I'm",
+              "probability": 0.996
+            },
+            {
+              "start": 114.76,
+              "end": 114.959,
+              "text": "pretty",
+              "probability": 1
+            },
+            {
+              "start": 114.959,
+              "end": 115.199,
+              "text": "much",
+              "probability": 0.999
+            },
+            {
+              "start": 115.199,
+              "end": 115.44,
+              "text": "getting",
+              "probability": 0.999
+            },
+            {
+              "start": 115.44,
+              "end": 115.83,
+              "text": "there",
+              "probability": 0.999
+            },
+            {
+              "start": 115.83,
+              "end": 116,
+              "text": "anyway,",
+              "probability": 0.999
+            },
+            {
+              "start": 116.199,
+              "end": 116.309,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 116.309,
+              "end": 116.4,
+              "text": "be",
+              "probability": 0.999
+            },
+            {
+              "start": 116.4,
+              "end": 116.699,
+              "text": "honest,",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 117.36,
+          "end": 121.309,
+          "speaker": "spk_2",
+          "cue": "01:57 \u00b7 spk_2",
+          "text": "just so see the integration works sort of between the different company.",
+          "claims": [],
+          "words": [
+            {
+              "start": 117.36,
+              "end": 117.639,
+              "text": "just",
+              "probability": 0.891
+            },
+            {
+              "start": 117.639,
+              "end": 118.16,
+              "text": "so",
+              "probability": 0.996
+            },
+            {
+              "start": 118.16,
+              "end": 118.319,
+              "text": "see",
+              "probability": 0.997
+            },
+            {
+              "start": 118.319,
+              "end": 118.43,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 118.43,
+              "end": 119,
+              "text": "integration",
+              "probability": 0.998
+            },
+            {
+              "start": 119,
+              "end": 119.559,
+              "text": "works",
+              "probability": 0.995
+            },
+            {
+              "start": 119.559,
+              "end": 119.72,
+              "text": "sort",
+              "probability": 0.998
+            },
+            {
+              "start": 119.72,
+              "end": 120.11,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 120.11,
+              "end": 120.339,
+              "text": "between",
+              "probability": 0.999
+            },
+            {
+              "start": 120.339,
+              "end": 120.72,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 120.72,
+              "end": 121,
+              "text": "different",
+              "probability": 0.999
+            },
+            {
+              "start": 121,
+              "end": 121.309,
+              "text": "company.",
+              "probability": 0.743
+            }
+          ]
+        },
+        {
+          "start": 121.75,
+          "end": 124.48,
+          "speaker": "spk_3",
+          "cue": "02:01 \u00b7 spk_3",
+          "text": "Seeing it seeing it sort of start to do stuff rather than just",
+          "claims": [],
+          "words": [
+            {
+              "start": 121.75,
+              "end": 121.919,
+              "text": "Seeing",
+              "probability": 0.885
+            },
+            {
+              "start": 121.919,
+              "end": 122.199,
+              "text": "it",
+              "probability": 0.996
+            },
+            {
+              "start": 122.199,
+              "end": 122.4,
+              "text": "seeing",
+              "probability": 0.993
+            },
+            {
+              "start": 122.4,
+              "end": 122.58,
+              "text": "it",
+              "probability": 0.997
+            },
+            {
+              "start": 122.58,
+              "end": 122.72,
+              "text": "sort",
+              "probability": 0.998
+            },
+            {
+              "start": 122.72,
+              "end": 122.93,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 122.93,
+              "end": 123.12,
+              "text": "start",
+              "probability": 0.999
+            },
+            {
+              "start": 123.12,
+              "end": 123.239,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 123.239,
+              "end": 123.489,
+              "text": "do",
+              "probability": 0.998
+            },
+            {
+              "start": 123.489,
+              "end": 123.76,
+              "text": "stuff",
+              "probability": 0.999
+            },
+            {
+              "start": 123.76,
+              "end": 124.05,
+              "text": "rather",
+              "probability": 0.999
+            },
+            {
+              "start": 124.05,
+              "end": 124.239,
+              "text": "than",
+              "probability": 0.999
+            },
+            {
+              "start": 124.239,
+              "end": 124.48,
+              "text": "just",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 124.48,
+          "end": 125.68,
+          "speaker": "spk_1",
+          "cue": "02:04 \u00b7 spk_1",
+          "text": "be. Oh right, I",
+          "claims": [],
+          "words": [
+            {
+              "start": 124.48,
+              "end": 124.8,
+              "text": "be.",
+              "probability": 0.997
+            },
+            {
+              "start": 125.12,
+              "end": 125.319,
+              "text": "Oh",
+              "probability": 0.979
+            },
+            {
+              "start": 125.319,
+              "end": 125.44,
+              "text": "right,",
+              "probability": 0.941
+            },
+            {
+              "start": 125.519,
+              "end": 125.68,
+              "text": "I",
+              "probability": 0.997
+            }
+          ]
+        },
+        {
+          "start": 125.68,
+          "end": 127.58,
+          "speaker": "spk_3",
+          "cue": "02:05 \u00b7 spk_3",
+          "text": "see. A prototype of the GUI.",
+          "claims": [],
+          "words": [
+            {
+              "start": 125.68,
+              "end": 126.12,
+              "text": "see.",
+              "probability": 0.998
+            },
+            {
+              "start": 126.36,
+              "end": 126.519,
+              "text": "A",
+              "probability": 0.916
+            },
+            {
+              "start": 126.519,
+              "end": 126.959,
+              "text": "prototype",
+              "probability": 0.913
+            },
+            {
+              "start": 126.959,
+              "end": 127.08,
+              "text": "of",
+              "probability": 0.9
+            },
+            {
+              "start": 127.08,
+              "end": 127.199,
+              "text": "the",
+              "probability": 0.995
+            },
+            {
+              "start": 127.199,
+              "end": 127.58,
+              "text": "GUI.",
+              "probability": 0.289
+            }
+          ]
+        },
+        {
+          "start": 128.009,
+          "end": 134.1,
+          "speaker": "spk_2",
+          "cue": "02:08 \u00b7 spk_2",
+          "text": "Well, if I guess I mean that was probably our intention, but we might not have written it down.",
+          "claims": [],
+          "words": [
+            {
+              "start": 128.009,
+              "end": 128.119,
+              "text": "Well,",
+              "probability": 0.996
+            },
+            {
+              "start": 128.179,
+              "end": 128.46,
+              "text": "if",
+              "probability": 0.996
+            },
+            {
+              "start": 128.46,
+              "end": 128.88,
+              "text": "I",
+              "probability": 0.997
+            },
+            {
+              "start": 128.88,
+              "end": 129.429,
+              "text": "guess",
+              "probability": 0.999
+            },
+            {
+              "start": 129.429,
+              "end": 129.839,
+              "text": "I",
+              "probability": 0.998
+            },
+            {
+              "start": 129.839,
+              "end": 130.22,
+              "text": "mean",
+              "probability": 0.999
+            },
+            {
+              "start": 130.57,
+              "end": 130.679,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 130.679,
+              "end": 130.88,
+              "text": "was",
+              "probability": 0.999
+            },
+            {
+              "start": 130.88,
+              "end": 131.24,
+              "text": "probably",
+              "probability": 0.999
+            },
+            {
+              "start": 131.24,
+              "end": 131.479,
+              "text": "our",
+              "probability": 0.999
+            },
+            {
+              "start": 131.479,
+              "end": 131.919,
+              "text": "intention,",
+              "probability": 1
+            },
+            {
+              "start": 132,
+              "end": 132.199,
+              "text": "but",
+              "probability": 0.998
+            },
+            {
+              "start": 132.199,
+              "end": 132.759,
+              "text": "we",
+              "probability": 0.999
+            },
+            {
+              "start": 132.759,
+              "end": 133,
+              "text": "might",
+              "probability": 0.999
+            },
+            {
+              "start": 133,
+              "end": 133.169,
+              "text": "not",
+              "probability": 0.999
+            },
+            {
+              "start": 133.169,
+              "end": 133.399,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 133.399,
+              "end": 133.66,
+              "text": "written",
+              "probability": 0.999
+            },
+            {
+              "start": 133.66,
+              "end": 133.839,
+              "text": "it",
+              "probability": 0.999
+            },
+            {
+              "start": 133.839,
+              "end": 134.1,
+              "text": "down.",
+              "probability": 0.999
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdm-EN2002a",
+      "label": "sdm-EN2002a.wav",
+      "speaker": "Anonymous automatic speaker labels; verify against audio",
+      "type": "Amazon Transcribe captured output",
+      "sourceId": "sdm-EN2002a",
+      "segments": [
+        {
+          "start": 0.019,
+          "end": 3.65,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "Like, we have it, we're doing it, but what, how does it help the browsing?",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.019,
+              "end": 0.2,
+              "text": "Like,",
+              "probability": 0.99
+            },
+            {
+              "start": 0.209,
+              "end": 0.33,
+              "text": "we",
+              "probability": 0.997
+            },
+            {
+              "start": 0.33,
+              "end": 0.49,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 0.49,
+              "end": 0.72,
+              "text": "it,",
+              "probability": 0.998
+            },
+            {
+              "start": 0.93,
+              "end": 1.09,
+              "text": "we're",
+              "probability": 0.921
+            },
+            {
+              "start": 1.09,
+              "end": 1.33,
+              "text": "doing",
+              "probability": 0.999
+            },
+            {
+              "start": 1.33,
+              "end": 1.529,
+              "text": "it,",
+              "probability": 0.997
+            },
+            {
+              "start": 1.769,
+              "end": 1.97,
+              "text": "but",
+              "probability": 0.947
+            },
+            {
+              "start": 1.97,
+              "end": 2.349,
+              "text": "what,",
+              "probability": 0.995
+            },
+            {
+              "start": 2.65,
+              "end": 2.769,
+              "text": "how",
+              "probability": 0.979
+            },
+            {
+              "start": 2.769,
+              "end": 2.89,
+              "text": "does",
+              "probability": 0.996
+            },
+            {
+              "start": 2.89,
+              "end": 3.009,
+              "text": "it",
+              "probability": 0.984
+            },
+            {
+              "start": 3.009,
+              "end": 3.13,
+              "text": "help",
+              "probability": 0.997
+            },
+            {
+              "start": 3.13,
+              "end": 3.21,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 3.21,
+              "end": 3.65,
+              "text": "browsing?",
+              "probability": 0.995
+            }
+          ]
+        },
+        {
+          "start": 4.51,
+          "end": 14.14,
+          "speaker": "spk_1",
+          "cue": "00:04 \u00b7 spk_1",
+          "text": "I don't know about that. I mean, it's the speaker characterization is a bit like you said. We don't, we're not actually sure what the user wants with it, but it's interesting, so why not give it to him?",
+          "claims": [],
+          "words": [
+            {
+              "start": 4.51,
+              "end": 4.59,
+              "text": "I",
+              "probability": 0.997
+            },
+            {
+              "start": 4.59,
+              "end": 4.71,
+              "text": "don't",
+              "probability": 0.669
+            },
+            {
+              "start": 4.71,
+              "end": 4.829,
+              "text": "know",
+              "probability": 0.887
+            },
+            {
+              "start": 4.829,
+              "end": 5.03,
+              "text": "about",
+              "probability": 0.998
+            },
+            {
+              "start": 5.03,
+              "end": 5.409,
+              "text": "that.",
+              "probability": 0.997
+            },
+            {
+              "start": 5.909,
+              "end": 6.03,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 6.03,
+              "end": 6.099,
+              "text": "mean,",
+              "probability": 0.999
+            },
+            {
+              "start": 6.15,
+              "end": 6.63,
+              "text": "it's",
+              "probability": 0.988
+            },
+            {
+              "start": 6.63,
+              "end": 6.829,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 6.829,
+              "end": 7.11,
+              "text": "speaker",
+              "probability": 0.998
+            },
+            {
+              "start": 7.11,
+              "end": 7.65,
+              "text": "characterization",
+              "probability": 0.987
+            },
+            {
+              "start": 7.65,
+              "end": 7.829,
+              "text": "is",
+              "probability": 0.687
+            },
+            {
+              "start": 7.829,
+              "end": 7.9,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 7.9,
+              "end": 8.06,
+              "text": "bit",
+              "probability": 0.998
+            },
+            {
+              "start": 8.06,
+              "end": 8.22,
+              "text": "like",
+              "probability": 0.999
+            },
+            {
+              "start": 8.22,
+              "end": 8.39,
+              "text": "you",
+              "probability": 0.982
+            },
+            {
+              "start": 8.39,
+              "end": 8.619,
+              "text": "said.",
+              "probability": 0.997
+            },
+            {
+              "start": 8.989,
+              "end": 9.069,
+              "text": "We",
+              "probability": 0.542
+            },
+            {
+              "start": 9.069,
+              "end": 9.31,
+              "text": "don't,",
+              "probability": 0.989
+            },
+            {
+              "start": 9.42,
+              "end": 9.55,
+              "text": "we're",
+              "probability": 0.99
+            },
+            {
+              "start": 9.55,
+              "end": 9.67,
+              "text": "not",
+              "probability": 0.997
+            },
+            {
+              "start": 9.67,
+              "end": 9.989,
+              "text": "actually",
+              "probability": 0.996
+            },
+            {
+              "start": 9.989,
+              "end": 10.3,
+              "text": "sure",
+              "probability": 0.999
+            },
+            {
+              "start": 10.3,
+              "end": 10.47,
+              "text": "what",
+              "probability": 0.999
+            },
+            {
+              "start": 10.47,
+              "end": 10.579,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 10.579,
+              "end": 10.829,
+              "text": "user",
+              "probability": 0.995
+            },
+            {
+              "start": 10.829,
+              "end": 11.149,
+              "text": "wants",
+              "probability": 0.997
+            },
+            {
+              "start": 11.149,
+              "end": 11.27,
+              "text": "with",
+              "probability": 0.981
+            },
+            {
+              "start": 11.27,
+              "end": 11.43,
+              "text": "it,",
+              "probability": 0.996
+            },
+            {
+              "start": 11.51,
+              "end": 11.829,
+              "text": "but",
+              "probability": 0.996
+            },
+            {
+              "start": 11.829,
+              "end": 12.46,
+              "text": "it's",
+              "probability": 0.989
+            },
+            {
+              "start": 12.46,
+              "end": 12.59,
+              "text": "interesting,",
+              "probability": 0.999
+            },
+            {
+              "start": 12.71,
+              "end": 12.869,
+              "text": "so",
+              "probability": 0.988
+            },
+            {
+              "start": 12.869,
+              "end": 12.989,
+              "text": "why",
+              "probability": 0.997
+            },
+            {
+              "start": 12.989,
+              "end": 13.149,
+              "text": "not",
+              "probability": 0.996
+            },
+            {
+              "start": 13.149,
+              "end": 13.3,
+              "text": "give",
+              "probability": 0.999
+            },
+            {
+              "start": 13.3,
+              "end": 13.47,
+              "text": "it",
+              "probability": 0.998
+            },
+            {
+              "start": 13.47,
+              "end": 13.699,
+              "text": "to",
+              "probability": 0.998
+            },
+            {
+              "start": 13.699,
+              "end": 14.14,
+              "text": "him?",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 14.47,
+          "end": 25.61,
+          "speaker": "spk_2",
+          "cue": "00:14 \u00b7 spk_2",
+          "text": "I mean, I guess maybe we could have that as another thing of like, well, if you get the speaker characteration that someone talks a lot in a certain topic.",
+          "claims": [],
+          "words": [
+            {
+              "start": 14.47,
+              "end": 14.59,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 14.59,
+              "end": 14.739,
+              "text": "mean,",
+              "probability": 0.999
+            },
+            {
+              "start": 15.029,
+              "end": 15.149,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 15.149,
+              "end": 15.569,
+              "text": "guess",
+              "probability": 0.999
+            },
+            {
+              "start": 15.75,
+              "end": 16.069,
+              "text": "maybe",
+              "probability": 0.999
+            },
+            {
+              "start": 16.069,
+              "end": 16.229,
+              "text": "we",
+              "probability": 0.997
+            },
+            {
+              "start": 16.229,
+              "end": 16.45,
+              "text": "could",
+              "probability": 0.999
+            },
+            {
+              "start": 16.45,
+              "end": 16.87,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 16.87,
+              "end": 17.069,
+              "text": "that",
+              "probability": 0.997
+            },
+            {
+              "start": 17.069,
+              "end": 17.35,
+              "text": "as",
+              "probability": 0.996
+            },
+            {
+              "start": 17.35,
+              "end": 17.899,
+              "text": "another",
+              "probability": 0.988
+            },
+            {
+              "start": 17.899,
+              "end": 18.03,
+              "text": "thing",
+              "probability": 0.998
+            },
+            {
+              "start": 18.03,
+              "end": 18.42,
+              "text": "of",
+              "probability": 0.996
+            },
+            {
+              "start": 18.629,
+              "end": 19.1,
+              "text": "like,",
+              "probability": 0.997
+            },
+            {
+              "start": 19.43,
+              "end": 19.59,
+              "text": "well,",
+              "probability": 0.996
+            },
+            {
+              "start": 19.629,
+              "end": 19.79,
+              "text": "if",
+              "probability": 0.999
+            },
+            {
+              "start": 19.79,
+              "end": 20.19,
+              "text": "you",
+              "probability": 0.996
+            },
+            {
+              "start": 20.19,
+              "end": 20.34,
+              "text": "get",
+              "probability": 0.997
+            },
+            {
+              "start": 20.34,
+              "end": 20.43,
+              "text": "the",
+              "probability": 0.345
+            },
+            {
+              "start": 20.43,
+              "end": 20.87,
+              "text": "speaker",
+              "probability": 0.692
+            },
+            {
+              "start": 20.87,
+              "end": 21.649,
+              "text": "characteration",
+              "probability": 0.975
+            },
+            {
+              "start": 21.649,
+              "end": 22.03,
+              "text": "that",
+              "probability": 0.998
+            },
+            {
+              "start": 22.27,
+              "end": 22.549,
+              "text": "someone",
+              "probability": 0.999
+            },
+            {
+              "start": 22.549,
+              "end": 23.11,
+              "text": "talks",
+              "probability": 0.998
+            },
+            {
+              "start": 23.11,
+              "end": 23.19,
+              "text": "a",
+              "probability": 0.998
+            },
+            {
+              "start": 23.19,
+              "end": 23.469,
+              "text": "lot",
+              "probability": 0.999
+            },
+            {
+              "start": 23.469,
+              "end": 24.069,
+              "text": "in",
+              "probability": 0.997
+            },
+            {
+              "start": 24.069,
+              "end": 24.729,
+              "text": "a",
+              "probability": 0.987
+            },
+            {
+              "start": 24.729,
+              "end": 25.069,
+              "text": "certain",
+              "probability": 0.999
+            },
+            {
+              "start": 25.069,
+              "end": 25.61,
+              "text": "topic.",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 26.399,
+          "end": 39.4,
+          "speaker": "spk_1",
+          "cue": "00:26 \u00b7 spk_1",
+          "text": "I mean we're not even there yet. We have to first define what what happens when you click on a user. Yeah, there's a second thing about the topics, the topic window. And when then we have the interlinking by right click.",
+          "claims": [],
+          "words": [
+            {
+              "start": 26.399,
+              "end": 26.479,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 26.479,
+              "end": 26.6,
+              "text": "mean",
+              "probability": 0.996
+            },
+            {
+              "start": 26.6,
+              "end": 26.719,
+              "text": "we're",
+              "probability": 0.992
+            },
+            {
+              "start": 26.719,
+              "end": 26.84,
+              "text": "not",
+              "probability": 0.997
+            },
+            {
+              "start": 26.84,
+              "end": 27.079,
+              "text": "even",
+              "probability": 0.997
+            },
+            {
+              "start": 27.079,
+              "end": 27.399,
+              "text": "there",
+              "probability": 0.996
+            },
+            {
+              "start": 27.399,
+              "end": 27.559,
+              "text": "yet.",
+              "probability": 0.529
+            },
+            {
+              "start": 28.2,
+              "end": 28.319,
+              "text": "We",
+              "probability": 0.138
+            },
+            {
+              "start": 28.319,
+              "end": 28.44,
+              "text": "have",
+              "probability": 0.996
+            },
+            {
+              "start": 28.44,
+              "end": 28.559,
+              "text": "to",
+              "probability": 0.997
+            },
+            {
+              "start": 28.559,
+              "end": 28.799,
+              "text": "first",
+              "probability": 0.997
+            },
+            {
+              "start": 28.799,
+              "end": 29.159,
+              "text": "define",
+              "probability": 0.993
+            },
+            {
+              "start": 29.159,
+              "end": 29.42,
+              "text": "what",
+              "probability": 0.992
+            },
+            {
+              "start": 29.469,
+              "end": 29.6,
+              "text": "what",
+              "probability": 0.924
+            },
+            {
+              "start": 29.6,
+              "end": 29.92,
+              "text": "happens",
+              "probability": 0.998
+            },
+            {
+              "start": 29.92,
+              "end": 30,
+              "text": "when",
+              "probability": 0.999
+            },
+            {
+              "start": 30,
+              "end": 30.079,
+              "text": "you",
+              "probability": 0.998
+            },
+            {
+              "start": 30.079,
+              "end": 30.319,
+              "text": "click",
+              "probability": 0.997
+            },
+            {
+              "start": 30.319,
+              "end": 30.479,
+              "text": "on",
+              "probability": 0.998
+            },
+            {
+              "start": 30.479,
+              "end": 30.559,
+              "text": "a",
+              "probability": 0.993
+            },
+            {
+              "start": 30.559,
+              "end": 30.989,
+              "text": "user.",
+              "probability": 0.994
+            },
+            {
+              "start": 31.389,
+              "end": 31.479,
+              "text": "Yeah,",
+              "probability": 0.515
+            },
+            {
+              "start": 31.59,
+              "end": 31.76,
+              "text": "there's",
+              "probability": 0.987
+            },
+            {
+              "start": 31.76,
+              "end": 31.879,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 31.879,
+              "end": 32.119,
+              "text": "second",
+              "probability": 0.98
+            },
+            {
+              "start": 32.119,
+              "end": 32.36,
+              "text": "thing",
+              "probability": 0.999
+            },
+            {
+              "start": 32.36,
+              "end": 32.56,
+              "text": "about",
+              "probability": 0.999
+            },
+            {
+              "start": 32.56,
+              "end": 32.759,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 32.759,
+              "end": 33.4,
+              "text": "topics,",
+              "probability": 0.996
+            },
+            {
+              "start": 33.669,
+              "end": 33.799,
+              "text": "the",
+              "probability": 0.92
+            },
+            {
+              "start": 33.799,
+              "end": 34.2,
+              "text": "topic",
+              "probability": 0.998
+            },
+            {
+              "start": 34.2,
+              "end": 34.84,
+              "text": "window.",
+              "probability": 0.999
+            },
+            {
+              "start": 36.599,
+              "end": 36.759,
+              "text": "And",
+              "probability": 0.996
+            },
+            {
+              "start": 36.759,
+              "end": 36.939,
+              "text": "when",
+              "probability": 0.972
+            },
+            {
+              "start": 36.939,
+              "end": 37.159,
+              "text": "then",
+              "probability": 0.996
+            },
+            {
+              "start": 37.159,
+              "end": 37.279,
+              "text": "we",
+              "probability": 0.998
+            },
+            {
+              "start": 37.279,
+              "end": 37.4,
+              "text": "have",
+              "probability": 0.999
+            },
+            {
+              "start": 37.4,
+              "end": 37.52,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 37.52,
+              "end": 38.4,
+              "text": "interlinking",
+              "probability": 0.994
+            },
+            {
+              "start": 38.4,
+              "end": 38.919,
+              "text": "by",
+              "probability": 0.998
+            },
+            {
+              "start": 38.919,
+              "end": 39.08,
+              "text": "right",
+              "probability": 0.997
+            },
+            {
+              "start": 39.08,
+              "end": 39.4,
+              "text": "click.",
+              "probability": 0.987
+            }
+          ]
+        },
+        {
+          "start": 40.349,
+          "end": 51.97,
+          "speaker": "spk_0",
+          "cue": "00:40 \u00b7 spk_0",
+          "text": "Actually, yeah, like, uh, another common thing like we have it so set up that, um, if you double click and it goes to a default thing on the menu, either whatever we decide the default to be, whether it's in all meetings or just in one meeting",
+          "claims": [],
+          "words": [
+            {
+              "start": 40.349,
+              "end": 40.709,
+              "text": "Actually,",
+              "probability": 0.996
+            },
+            {
+              "start": 40.909,
+              "end": 41.069,
+              "text": "yeah,",
+              "probability": 0.996
+            },
+            {
+              "start": 41.229,
+              "end": 41.389,
+              "text": "like,",
+              "probability": 0.989
+            },
+            {
+              "start": 41.43,
+              "end": 41.779,
+              "text": "uh,",
+              "probability": 0.966
+            },
+            {
+              "start": 41.79,
+              "end": 41.99,
+              "text": "another",
+              "probability": 0.997
+            },
+            {
+              "start": 41.99,
+              "end": 42.229,
+              "text": "common",
+              "probability": 0.996
+            },
+            {
+              "start": 42.229,
+              "end": 42.509,
+              "text": "thing",
+              "probability": 0.997
+            },
+            {
+              "start": 42.79,
+              "end": 43.069,
+              "text": "like",
+              "probability": 0.996
+            },
+            {
+              "start": 43.069,
+              "end": 43.189,
+              "text": "we",
+              "probability": 0.996
+            },
+            {
+              "start": 43.189,
+              "end": 43.349,
+              "text": "have",
+              "probability": 0.998
+            },
+            {
+              "start": 43.349,
+              "end": 43.59,
+              "text": "it",
+              "probability": 0.996
+            },
+            {
+              "start": 43.59,
+              "end": 43.81,
+              "text": "so",
+              "probability": 0.962
+            },
+            {
+              "start": 43.81,
+              "end": 43.95,
+              "text": "set",
+              "probability": 0.999
+            },
+            {
+              "start": 43.95,
+              "end": 44.11,
+              "text": "up",
+              "probability": 0.996
+            },
+            {
+              "start": 44.11,
+              "end": 44.29,
+              "text": "that,",
+              "probability": 0.966
+            },
+            {
+              "start": 44.349,
+              "end": 44.619,
+              "text": "um,",
+              "probability": 0.925
+            },
+            {
+              "start": 44.75,
+              "end": 44.869,
+              "text": "if",
+              "probability": 0.997
+            },
+            {
+              "start": 44.869,
+              "end": 45.029,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 45.029,
+              "end": 45.189,
+              "text": "double",
+              "probability": 0.999
+            },
+            {
+              "start": 45.189,
+              "end": 45.459,
+              "text": "click",
+              "probability": 0.978
+            },
+            {
+              "start": 45.459,
+              "end": 45.549,
+              "text": "and",
+              "probability": 0.997
+            },
+            {
+              "start": 45.549,
+              "end": 45.63,
+              "text": "it",
+              "probability": 0.997
+            },
+            {
+              "start": 45.63,
+              "end": 45.83,
+              "text": "goes",
+              "probability": 0.999
+            },
+            {
+              "start": 45.83,
+              "end": 45.909,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 45.909,
+              "end": 46.06,
+              "text": "a",
+              "probability": 0.997
+            },
+            {
+              "start": 46.06,
+              "end": 46.43,
+              "text": "default",
+              "probability": 0.998
+            },
+            {
+              "start": 46.43,
+              "end": 46.509,
+              "text": "thing",
+              "probability": 0.997
+            },
+            {
+              "start": 46.509,
+              "end": 46.63,
+              "text": "on",
+              "probability": 0.997
+            },
+            {
+              "start": 46.63,
+              "end": 46.709,
+              "text": "the",
+              "probability": 0.913
+            },
+            {
+              "start": 46.709,
+              "end": 47.119,
+              "text": "menu,",
+              "probability": 0.993
+            },
+            {
+              "start": 47.669,
+              "end": 47.97,
+              "text": "either",
+              "probability": 0.996
+            },
+            {
+              "start": 48.209,
+              "end": 48.43,
+              "text": "whatever",
+              "probability": 0.996
+            },
+            {
+              "start": 48.43,
+              "end": 48.79,
+              "text": "we",
+              "probability": 0.996
+            },
+            {
+              "start": 48.79,
+              "end": 49.15,
+              "text": "decide",
+              "probability": 0.998
+            },
+            {
+              "start": 49.15,
+              "end": 49.259,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 49.259,
+              "end": 49.569,
+              "text": "default",
+              "probability": 0.998
+            },
+            {
+              "start": 49.569,
+              "end": 49.669,
+              "text": "to",
+              "probability": 0.996
+            },
+            {
+              "start": 49.669,
+              "end": 49.75,
+              "text": "be,",
+              "probability": 0.996
+            },
+            {
+              "start": 49.83,
+              "end": 49.99,
+              "text": "whether",
+              "probability": 0.998
+            },
+            {
+              "start": 49.99,
+              "end": 50.15,
+              "text": "it's",
+              "probability": 0.998
+            },
+            {
+              "start": 50.15,
+              "end": 50.31,
+              "text": "in",
+              "probability": 0.999
+            },
+            {
+              "start": 50.31,
+              "end": 50.54,
+              "text": "all",
+              "probability": 0.999
+            },
+            {
+              "start": 50.54,
+              "end": 50.909,
+              "text": "meetings",
+              "probability": 0.999
+            },
+            {
+              "start": 50.909,
+              "end": 51.069,
+              "text": "or",
+              "probability": 0.999
+            },
+            {
+              "start": 51.069,
+              "end": 51.22,
+              "text": "just",
+              "probability": 0.999
+            },
+            {
+              "start": 51.22,
+              "end": 51.349,
+              "text": "in",
+              "probability": 0.997
+            },
+            {
+              "start": 51.349,
+              "end": 51.549,
+              "text": "one",
+              "probability": 0.999
+            },
+            {
+              "start": 51.549,
+              "end": 51.97,
+              "text": "meeting",
+              "probability": 0.999
+            }
+          ]
+        },
+        {
+          "start": 52.74,
+          "end": 55,
+          "speaker": "spk_3",
+          "cue": "00:52 \u00b7 spk_3",
+          "text": "and then call then. If you can think of something.",
+          "claims": [],
+          "words": [
+            {
+              "start": 52.74,
+              "end": 52.75,
+              "text": "and",
+              "probability": 0.661
+            },
+            {
+              "start": 52.75,
+              "end": 53.18,
+              "text": "then",
+              "probability": 0.817
+            },
+            {
+              "start": 53.18,
+              "end": 53.2,
+              "text": "call",
+              "probability": 0.362
+            },
+            {
+              "start": 53.2,
+              "end": 53.59,
+              "text": "then.",
+              "probability": 0.762
+            },
+            {
+              "start": 54.2,
+              "end": 54.279,
+              "text": "If",
+              "probability": 0.617
+            },
+            {
+              "start": 54.279,
+              "end": 54.349,
+              "text": "you",
+              "probability": 0.848
+            },
+            {
+              "start": 54.349,
+              "end": 54.509,
+              "text": "can",
+              "probability": 0.996
+            },
+            {
+              "start": 54.509,
+              "end": 54.599,
+              "text": "think",
+              "probability": 0.997
+            },
+            {
+              "start": 54.599,
+              "end": 54.75,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 54.75,
+              "end": 55,
+              "text": "something.",
+              "probability": 0.997
+            }
+          ]
+        },
+        {
+          "start": 56.27,
+          "end": 59.659,
+          "speaker": "spk_2",
+          "cue": "00:56 \u00b7 spk_2",
+          "text": "Put some these. What you're clicking?",
+          "claims": [],
+          "words": [
+            {
+              "start": 56.27,
+              "end": 56.29,
+              "text": "Put",
+              "probability": 0.014
+            },
+            {
+              "start": 56.29,
+              "end": 56.299,
+              "text": "some",
+              "probability": 0.991
+            },
+            {
+              "start": 58.009,
+              "end": 58.02,
+              "text": "these.",
+              "probability": 0.375
+            },
+            {
+              "start": 58.9,
+              "end": 59.13,
+              "text": "What",
+              "probability": 0.918
+            },
+            {
+              "start": 59.13,
+              "end": 59.279,
+              "text": "you're",
+              "probability": 0.153
+            },
+            {
+              "start": 59.279,
+              "end": 59.659,
+              "text": "clicking?",
+              "probability": 0.018
+            }
+          ]
+        },
+        {
+          "start": 60.799,
+          "end": 61.72,
+          "speaker": "spk_1",
+          "cue": "01:00 \u00b7 spk_1",
+          "text": "Do we want to use them or",
+          "claims": [],
+          "words": [
+            {
+              "start": 60.799,
+              "end": 60.959,
+              "text": "Do",
+              "probability": 0.989
+            },
+            {
+              "start": 60.959,
+              "end": 61.08,
+              "text": "we",
+              "probability": 0.974
+            },
+            {
+              "start": 61.08,
+              "end": 61.2,
+              "text": "want",
+              "probability": 0.421
+            },
+            {
+              "start": 61.2,
+              "end": 61.319,
+              "text": "to",
+              "probability": 0.482
+            },
+            {
+              "start": 61.319,
+              "end": 61.459,
+              "text": "use",
+              "probability": 0.993
+            },
+            {
+              "start": 61.459,
+              "end": 61.599,
+              "text": "them",
+              "probability": 0.996
+            },
+            {
+              "start": 61.599,
+              "end": 61.72,
+              "text": "or",
+              "probability": 0.988
+            }
+          ]
+        },
+        {
+          "start": 61.72,
+          "end": 69.319,
+          "speaker": "spk_3",
+          "cue": "01:01 \u00b7 spk_3",
+          "text": "not? We don't know yet, do we? Do you mean single channel? Do we want them. Somebody's talking over somebody else or something.",
+          "claims": [],
+          "words": [
+            {
+              "start": 61.72,
+              "end": 61.959,
+              "text": "not?",
+              "probability": 0.974
+            },
+            {
+              "start": 62.279,
+              "end": 62.4,
+              "text": "We",
+              "probability": 0.977
+            },
+            {
+              "start": 62.4,
+              "end": 62.56,
+              "text": "don't",
+              "probability": 0.989
+            },
+            {
+              "start": 62.56,
+              "end": 62.72,
+              "text": "know",
+              "probability": 0.996
+            },
+            {
+              "start": 62.72,
+              "end": 62.83,
+              "text": "yet,",
+              "probability": 0.996
+            },
+            {
+              "start": 62.919,
+              "end": 63.069,
+              "text": "do",
+              "probability": 0.985
+            },
+            {
+              "start": 63.069,
+              "end": 63.18,
+              "text": "we?",
+              "probability": 0.993
+            },
+            {
+              "start": 64.48,
+              "end": 64.519,
+              "text": "Do",
+              "probability": 0.811
+            },
+            {
+              "start": 64.519,
+              "end": 64.68,
+              "text": "you",
+              "probability": 0.984
+            },
+            {
+              "start": 64.68,
+              "end": 64.959,
+              "text": "mean",
+              "probability": 0.996
+            },
+            {
+              "start": 64.959,
+              "end": 65.279,
+              "text": "single",
+              "probability": 0.996
+            },
+            {
+              "start": 65.279,
+              "end": 65.68,
+              "text": "channel?",
+              "probability": 0.996
+            },
+            {
+              "start": 66.15,
+              "end": 66.16,
+              "text": "Do",
+              "probability": 0.272
+            },
+            {
+              "start": 66.16,
+              "end": 66.319,
+              "text": "we",
+              "probability": 0.734
+            },
+            {
+              "start": 66.319,
+              "end": 66.489,
+              "text": "want",
+              "probability": 0.956
+            },
+            {
+              "start": 66.489,
+              "end": 66.669,
+              "text": "them.",
+              "probability": 0.903
+            },
+            {
+              "start": 67.36,
+              "end": 67.639,
+              "text": "Somebody's",
+              "probability": 0.823
+            },
+            {
+              "start": 67.639,
+              "end": 67.879,
+              "text": "talking",
+              "probability": 0.996
+            },
+            {
+              "start": 67.879,
+              "end": 68.16,
+              "text": "over",
+              "probability": 0.996
+            },
+            {
+              "start": 68.16,
+              "end": 68.459,
+              "text": "somebody",
+              "probability": 0.996
+            },
+            {
+              "start": 68.459,
+              "end": 68.879,
+              "text": "else",
+              "probability": 0.997
+            },
+            {
+              "start": 68.879,
+              "end": 69,
+              "text": "or",
+              "probability": 0.996
+            },
+            {
+              "start": 69,
+              "end": 69.319,
+              "text": "something.",
+              "probability": 0.996
+            }
+          ]
+        },
+        {
+          "start": 71.339,
+          "end": 74.839,
+          "speaker": "spk_1",
+          "cue": "01:11 \u00b7 spk_1",
+          "text": "Yeah, what do people think in general about the windows cluttering that you've mentioned?",
+          "claims": [],
+          "words": [
+            {
+              "start": 71.339,
+              "end": 71.459,
+              "text": "Yeah,",
+              "probability": 0.996
+            },
+            {
+              "start": 71.779,
+              "end": 71.94,
+              "text": "what",
+              "probability": 0.996
+            },
+            {
+              "start": 71.94,
+              "end": 72.099,
+              "text": "do",
+              "probability": 0.996
+            },
+            {
+              "start": 72.099,
+              "end": 72.379,
+              "text": "people",
+              "probability": 0.999
+            },
+            {
+              "start": 72.379,
+              "end": 72.5,
+              "text": "think",
+              "probability": 0.997
+            },
+            {
+              "start": 72.5,
+              "end": 72.66,
+              "text": "in",
+              "probability": 0.997
+            },
+            {
+              "start": 72.66,
+              "end": 72.98,
+              "text": "general",
+              "probability": 0.999
+            },
+            {
+              "start": 72.98,
+              "end": 73.139,
+              "text": "about",
+              "probability": 0.997
+            },
+            {
+              "start": 73.139,
+              "end": 73.3,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 73.3,
+              "end": 73.61,
+              "text": "windows",
+              "probability": 0.993
+            },
+            {
+              "start": 73.61,
+              "end": 74.059,
+              "text": "cluttering",
+              "probability": 0.997
+            },
+            {
+              "start": 74.059,
+              "end": 74.18,
+              "text": "that",
+              "probability": 0.998
+            },
+            {
+              "start": 74.18,
+              "end": 74.459,
+              "text": "you've",
+              "probability": 0.988
+            },
+            {
+              "start": 74.459,
+              "end": 74.839,
+              "text": "mentioned?",
+              "probability": 0.998
+            }
+          ]
+        },
+        {
+          "start": 75.639,
+          "end": 79.639,
+          "speaker": "spk_0",
+          "cue": "01:15 \u00b7 spk_0",
+          "text": "Well, the thing is typically though, is someone gonna have 5 windows open at the same time, probably not.",
+          "claims": [],
+          "words": [
+            {
+              "start": 75.639,
+              "end": 75.65,
+              "text": "Well,",
+              "probability": 0.834
+            },
+            {
+              "start": 76.11,
+              "end": 76.239,
+              "text": "the",
+              "probability": 0.821
+            },
+            {
+              "start": 76.239,
+              "end": 76.349,
+              "text": "thing",
+              "probability": 0.996
+            },
+            {
+              "start": 76.349,
+              "end": 76.519,
+              "text": "is",
+              "probability": 0.996
+            },
+            {
+              "start": 76.519,
+              "end": 76.879,
+              "text": "typically",
+              "probability": 0.994
+            },
+            {
+              "start": 76.879,
+              "end": 76.949,
+              "text": "though,",
+              "probability": 0.996
+            },
+            {
+              "start": 77,
+              "end": 77.12,
+              "text": "is",
+              "probability": 0.858
+            },
+            {
+              "start": 77.12,
+              "end": 77.4,
+              "text": "someone",
+              "probability": 0.996
+            },
+            {
+              "start": 77.4,
+              "end": 77.519,
+              "text": "gonna",
+              "probability": 0.451
+            },
+            {
+              "start": 77.519,
+              "end": 77.68,
+              "text": "have",
+              "probability": 0.997
+            },
+            {
+              "start": 77.68,
+              "end": 77.959,
+              "text": "5",
+              "probability": 0.98
+            },
+            {
+              "start": 77.959,
+              "end": 78.269,
+              "text": "windows",
+              "probability": 0.996
+            },
+            {
+              "start": 78.269,
+              "end": 78.44,
+              "text": "open",
+              "probability": 0.998
+            },
+            {
+              "start": 78.44,
+              "end": 78.519,
+              "text": "at",
+              "probability": 0.997
+            },
+            {
+              "start": 78.519,
+              "end": 78.639,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 78.639,
+              "end": 78.879,
+              "text": "same",
+              "probability": 0.997
+            },
+            {
+              "start": 78.879,
+              "end": 79.08,
+              "text": "time,",
+              "probability": 0.997
+            },
+            {
+              "start": 79.239,
+              "end": 79.48,
+              "text": "probably",
+              "probability": 0.739
+            },
+            {
+              "start": 79.48,
+              "end": 79.639,
+              "text": "not.",
+              "probability": 0.957
+            }
+          ]
+        },
+        {
+          "start": 80.779,
+          "end": 84.769,
+          "speaker": "spk_3",
+          "cue": "01:20 \u00b7 spk_3",
+          "text": "I don't know. It's a bit of a cripple Java's Winding toolkit.",
+          "claims": [],
+          "words": [
+            {
+              "start": 80.779,
+              "end": 80.949,
+              "text": "I",
+              "probability": 0.755
+            },
+            {
+              "start": 80.949,
+              "end": 81.089,
+              "text": "don't",
+              "probability": 0.112
+            },
+            {
+              "start": 81.089,
+              "end": 81.099,
+              "text": "know.",
+              "probability": 0.125
+            },
+            {
+              "start": 82.69,
+              "end": 82.849,
+              "text": "It's",
+              "probability": 0.988
+            },
+            {
+              "start": 82.849,
+              "end": 82.93,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 82.93,
+              "end": 83.01,
+              "text": "bit",
+              "probability": 0.997
+            },
+            {
+              "start": 83.01,
+              "end": 83.089,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 83.089,
+              "end": 83.129,
+              "text": "a",
+              "probability": 0.996
+            },
+            {
+              "start": 83.129,
+              "end": 83.61,
+              "text": "cripple",
+              "probability": 0.949
+            },
+            {
+              "start": 83.61,
+              "end": 84.05,
+              "text": "Java's",
+              "probability": 0.966
+            },
+            {
+              "start": 84.05,
+              "end": 84.37,
+              "text": "Winding",
+              "probability": 0.525
+            },
+            {
+              "start": 84.37,
+              "end": 84.769,
+              "text": "toolkit.",
+              "probability": 0.718
+            }
+          ]
+        },
+        {
+          "start": 85.26,
+          "end": 86.61,
+          "speaker": "spk_1",
+          "cue": "01:25 \u00b7 spk_1",
+          "text": "OK. Yeah,",
+          "claims": [],
+          "words": [
+            {
+              "start": 85.26,
+              "end": 85.269,
+              "text": "OK.",
+              "probability": 0.147
+            },
+            {
+              "start": 86.529,
+              "end": 86.61,
+              "text": "Yeah,",
+              "probability": 0.994
+            }
+          ]
+        },
+        {
+          "start": 86.69,
+          "end": 90.93,
+          "speaker": "spk_0",
+          "cue": "01:26 \u00b7 spk_0",
+          "text": "or even just have buttons on it, toggle buttons or something on the toolbar for that.",
+          "claims": [],
+          "words": [
+            {
+              "start": 86.69,
+              "end": 86.809,
+              "text": "or",
+              "probability": 0.861
+            },
+            {
+              "start": 86.809,
+              "end": 87.01,
+              "text": "even",
+              "probability": 0.996
+            },
+            {
+              "start": 87.01,
+              "end": 87.129,
+              "text": "just",
+              "probability": 0.997
+            },
+            {
+              "start": 87.129,
+              "end": 87.33,
+              "text": "have",
+              "probability": 0.991
+            },
+            {
+              "start": 87.33,
+              "end": 87.65,
+              "text": "buttons",
+              "probability": 0.995
+            },
+            {
+              "start": 87.65,
+              "end": 87.8,
+              "text": "on",
+              "probability": 0.997
+            },
+            {
+              "start": 87.8,
+              "end": 87.889,
+              "text": "it,",
+              "probability": 0.996
+            },
+            {
+              "start": 88.089,
+              "end": 88.4,
+              "text": "toggle",
+              "probability": 0.986
+            },
+            {
+              "start": 88.4,
+              "end": 88.69,
+              "text": "buttons",
+              "probability": 0.994
+            },
+            {
+              "start": 88.69,
+              "end": 88.839,
+              "text": "or",
+              "probability": 0.997
+            },
+            {
+              "start": 88.839,
+              "end": 89.08,
+              "text": "something",
+              "probability": 0.997
+            },
+            {
+              "start": 89.08,
+              "end": 89.209,
+              "text": "on",
+              "probability": 0.952
+            },
+            {
+              "start": 89.209,
+              "end": 89.41,
+              "text": "the",
+              "probability": 0.869
+            },
+            {
+              "start": 89.839,
+              "end": 90.51,
+              "text": "toolbar",
+              "probability": 0.94
+            },
+            {
+              "start": 90.779,
+              "end": 90.79,
+              "text": "for",
+              "probability": 0.618
+            },
+            {
+              "start": 90.79,
+              "end": 90.93,
+              "text": "that.",
+              "probability": 0.802
+            }
+          ]
+        },
+        {
+          "start": 91.66,
+          "end": 97.68,
+          "speaker": "spk_3",
+          "cue": "01:31 \u00b7 spk_3",
+          "text": "Which is quite good. So otherwise Photoshop has a lot of Windows. If you ever use Photoshop, it's got loads. OK, well that's all right.",
+          "claims": [],
+          "words": [
+            {
+              "start": 91.66,
+              "end": 91.79,
+              "text": "Which",
+              "probability": 0.952
+            },
+            {
+              "start": 91.79,
+              "end": 91.98,
+              "text": "is",
+              "probability": 0.97
+            },
+            {
+              "start": 91.98,
+              "end": 91.989,
+              "text": "quite",
+              "probability": 0.536
+            },
+            {
+              "start": 91.989,
+              "end": 92,
+              "text": "good.",
+              "probability": 0.661
+            },
+            {
+              "start": 93.54,
+              "end": 93.55,
+              "text": "So",
+              "probability": 0.152
+            },
+            {
+              "start": 93.55,
+              "end": 93.569,
+              "text": "otherwise",
+              "probability": 0.801
+            },
+            {
+              "start": 93.569,
+              "end": 94.069,
+              "text": "Photoshop",
+              "probability": 0.984
+            },
+            {
+              "start": 94.069,
+              "end": 94.15,
+              "text": "has",
+              "probability": 0.997
+            },
+            {
+              "start": 94.15,
+              "end": 94.269,
+              "text": "a",
+              "probability": 0.997
+            },
+            {
+              "start": 94.269,
+              "end": 94.349,
+              "text": "lot",
+              "probability": 0.996
+            },
+            {
+              "start": 94.349,
+              "end": 94.47,
+              "text": "of",
+              "probability": 0.996
+            },
+            {
+              "start": 94.47,
+              "end": 94.879,
+              "text": "Windows.",
+              "probability": 0.234
+            },
+            {
+              "start": 95.029,
+              "end": 95.05,
+              "text": "If",
+              "probability": 0.642
+            },
+            {
+              "start": 95.05,
+              "end": 95.15,
+              "text": "you",
+              "probability": 0.996
+            },
+            {
+              "start": 95.15,
+              "end": 95.33,
+              "text": "ever",
+              "probability": 0.983
+            },
+            {
+              "start": 95.33,
+              "end": 95.5,
+              "text": "use",
+              "probability": 0.79
+            },
+            {
+              "start": 95.5,
+              "end": 95.849,
+              "text": "Photoshop,",
+              "probability": 0.976
+            },
+            {
+              "start": 95.86,
+              "end": 95.989,
+              "text": "it's",
+              "probability": 0.611
+            },
+            {
+              "start": 95.989,
+              "end": 96.139,
+              "text": "got",
+              "probability": 0.996
+            },
+            {
+              "start": 96.139,
+              "end": 96.58,
+              "text": "loads.",
+              "probability": 0.988
+            },
+            {
+              "start": 96.83,
+              "end": 97.029,
+              "text": "OK,",
+              "probability": 0.966
+            },
+            {
+              "start": 97.11,
+              "end": 97.19,
+              "text": "well",
+              "probability": 0.917
+            },
+            {
+              "start": 97.19,
+              "end": 97.419,
+              "text": "that's",
+              "probability": 0.985
+            },
+            {
+              "start": 97.419,
+              "end": 97.47,
+              "text": "all",
+              "probability": 0.397
+            },
+            {
+              "start": 97.47,
+              "end": 97.68,
+              "text": "right.",
+              "probability": 0.461
+            }
+          ]
+        },
+        {
+          "start": 98.819,
+          "end": 116,
+          "speaker": "spk_1",
+          "cue": "01:38 \u00b7 spk_1",
+          "text": "Yeah, do you want to do that with some reason? Put the summaries in, in the same window. And finally, the prototype piece of paper. What kind of prototype could we produce? Do we want to aim for something? I'm, I'm pretty much getting there anyway.",
+          "claims": [],
+          "words": [
+            {
+              "start": 98.819,
+              "end": 98.98,
+              "text": "Yeah,",
+              "probability": 0.997
+            },
+            {
+              "start": 99.099,
+              "end": 99.18,
+              "text": "do",
+              "probability": 0.828
+            },
+            {
+              "start": 99.18,
+              "end": 99.3,
+              "text": "you",
+              "probability": 0.999
+            },
+            {
+              "start": 99.3,
+              "end": 99.419,
+              "text": "want",
+              "probability": 0.868
+            },
+            {
+              "start": 99.419,
+              "end": 99.54,
+              "text": "to",
+              "probability": 0.76
+            },
+            {
+              "start": 99.54,
+              "end": 99.66,
+              "text": "do",
+              "probability": 0.999
+            },
+            {
+              "start": 99.66,
+              "end": 99.809,
+              "text": "that",
+              "probability": 0.999
+            },
+            {
+              "start": 99.809,
+              "end": 99.94,
+              "text": "with",
+              "probability": 0.993
+            },
+            {
+              "start": 99.94,
+              "end": 100.139,
+              "text": "some",
+              "probability": 0.998
+            },
+            {
+              "start": 100.139,
+              "end": 100.54,
+              "text": "reason?",
+              "probability": 0.999
+            },
+            {
+              "start": 101.9,
+              "end": 102.059,
+              "text": "Put",
+              "probability": 0.992
+            },
+            {
+              "start": 102.059,
+              "end": 102.139,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 102.139,
+              "end": 102.54,
+              "text": "summaries",
+              "probability": 0.984
+            },
+            {
+              "start": 102.54,
+              "end": 103.16,
+              "text": "in,",
+              "probability": 0.996
+            },
+            {
+              "start": 103.5,
+              "end": 103.62,
+              "text": "in",
+              "probability": 0.996
+            },
+            {
+              "start": 103.62,
+              "end": 103.739,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 103.739,
+              "end": 103.97,
+              "text": "same",
+              "probability": 0.997
+            },
+            {
+              "start": 103.97,
+              "end": 104.08,
+              "text": "window.",
+              "probability": 0.996
+            },
+            {
+              "start": 104.699,
+              "end": 105.099,
+              "text": "And",
+              "probability": 0.621
+            },
+            {
+              "start": 105.099,
+              "end": 105.889,
+              "text": "finally,",
+              "probability": 0.995
+            },
+            {
+              "start": 105.9,
+              "end": 106.139,
+              "text": "the",
+              "probability": 0.995
+            },
+            {
+              "start": 106.139,
+              "end": 106.94,
+              "text": "prototype",
+              "probability": 0.99
+            },
+            {
+              "start": 106.94,
+              "end": 107.139,
+              "text": "piece",
+              "probability": 0.907
+            },
+            {
+              "start": 107.139,
+              "end": 107.25,
+              "text": "of",
+              "probability": 0.842
+            },
+            {
+              "start": 107.25,
+              "end": 107.5,
+              "text": "paper.",
+              "probability": 0.975
+            },
+            {
+              "start": 108.8,
+              "end": 109.04,
+              "text": "What",
+              "probability": 0.996
+            },
+            {
+              "start": 109.04,
+              "end": 109.199,
+              "text": "kind",
+              "probability": 0.997
+            },
+            {
+              "start": 109.199,
+              "end": 109.36,
+              "text": "of",
+              "probability": 0.997
+            },
+            {
+              "start": 109.36,
+              "end": 109.959,
+              "text": "prototype",
+              "probability": 0.993
+            },
+            {
+              "start": 109.959,
+              "end": 110.08,
+              "text": "could",
+              "probability": 0.997
+            },
+            {
+              "start": 110.08,
+              "end": 110.519,
+              "text": "we",
+              "probability": 0.984
+            },
+            {
+              "start": 110.519,
+              "end": 111,
+              "text": "produce?",
+              "probability": 0.997
+            },
+            {
+              "start": 112.599,
+              "end": 112.72,
+              "text": "Do",
+              "probability": 0.976
+            },
+            {
+              "start": 112.72,
+              "end": 112.839,
+              "text": "we",
+              "probability": 0.996
+            },
+            {
+              "start": 112.839,
+              "end": 112.959,
+              "text": "want",
+              "probability": 0.66
+            },
+            {
+              "start": 112.959,
+              "end": 113.019,
+              "text": "to",
+              "probability": 0.63
+            },
+            {
+              "start": 113.019,
+              "end": 113.239,
+              "text": "aim",
+              "probability": 0.992
+            },
+            {
+              "start": 113.239,
+              "end": 113.389,
+              "text": "for",
+              "probability": 0.996
+            },
+            {
+              "start": 113.389,
+              "end": 113.519,
+              "text": "something?",
+              "probability": 0.984
+            },
+            {
+              "start": 114.25,
+              "end": 114.459,
+              "text": "I'm,",
+              "probability": 0.989
+            },
+            {
+              "start": 114.54,
+              "end": 114.779,
+              "text": "I'm",
+              "probability": 0.991
+            },
+            {
+              "start": 114.779,
+              "end": 115.01,
+              "text": "pretty",
+              "probability": 0.999
+            },
+            {
+              "start": 115.01,
+              "end": 115.22,
+              "text": "much",
+              "probability": 0.999
+            },
+            {
+              "start": 115.22,
+              "end": 115.459,
+              "text": "getting",
+              "probability": 0.996
+            },
+            {
+              "start": 115.459,
+              "end": 115.819,
+              "text": "there",
+              "probability": 0.996
+            },
+            {
+              "start": 115.819,
+              "end": 116,
+              "text": "anyway.",
+              "probability": 0.997
+            }
+          ]
+        },
+        {
+          "start": 117.339,
+          "end": 120.51,
+          "speaker": "spk_2",
+          "cue": "01:57 \u00b7 spk_2",
+          "text": "Just so see the integration works sort of between the.",
+          "claims": [],
+          "words": [
+            {
+              "start": 117.339,
+              "end": 117.639,
+              "text": "Just",
+              "probability": 0.99
+            },
+            {
+              "start": 117.639,
+              "end": 118.16,
+              "text": "so",
+              "probability": 0.992
+            },
+            {
+              "start": 118.16,
+              "end": 118.319,
+              "text": "see",
+              "probability": 0.997
+            },
+            {
+              "start": 118.319,
+              "end": 118.4,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 118.4,
+              "end": 119.019,
+              "text": "integration",
+              "probability": 0.992
+            },
+            {
+              "start": 119.019,
+              "end": 119.599,
+              "text": "works",
+              "probability": 0.879
+            },
+            {
+              "start": 119.599,
+              "end": 119.72,
+              "text": "sort",
+              "probability": 0.969
+            },
+            {
+              "start": 119.72,
+              "end": 120.08,
+              "text": "of",
+              "probability": 0.964
+            },
+            {
+              "start": 120.08,
+              "end": 120.339,
+              "text": "between",
+              "probability": 0.996
+            },
+            {
+              "start": 120.339,
+              "end": 120.51,
+              "text": "the.",
+              "probability": 0.992
+            }
+          ]
+        },
+        {
+          "start": 121.75,
+          "end": 125.33,
+          "speaker": "spk_3",
+          "cue": "02:01 \u00b7 spk_3",
+          "text": "Seeing it, seeing it sort of start to do stuff rather than just. Oh,",
+          "claims": [],
+          "words": [
+            {
+              "start": 121.75,
+              "end": 121.91,
+              "text": "Seeing",
+              "probability": 0.896
+            },
+            {
+              "start": 121.91,
+              "end": 122.089,
+              "text": "it,",
+              "probability": 0.916
+            },
+            {
+              "start": 122.23,
+              "end": 122.389,
+              "text": "seeing",
+              "probability": 0.943
+            },
+            {
+              "start": 122.389,
+              "end": 122.589,
+              "text": "it",
+              "probability": 0.996
+            },
+            {
+              "start": 122.589,
+              "end": 122.709,
+              "text": "sort",
+              "probability": 0.978
+            },
+            {
+              "start": 122.709,
+              "end": 122.949,
+              "text": "of",
+              "probability": 0.971
+            },
+            {
+              "start": 122.949,
+              "end": 123.11,
+              "text": "start",
+              "probability": 0.996
+            },
+            {
+              "start": 123.11,
+              "end": 123.269,
+              "text": "to",
+              "probability": 0.989
+            },
+            {
+              "start": 123.269,
+              "end": 123.51,
+              "text": "do",
+              "probability": 0.994
+            },
+            {
+              "start": 123.51,
+              "end": 123.769,
+              "text": "stuff",
+              "probability": 0.996
+            },
+            {
+              "start": 123.769,
+              "end": 124.029,
+              "text": "rather",
+              "probability": 0.996
+            },
+            {
+              "start": 124.029,
+              "end": 124.209,
+              "text": "than",
+              "probability": 0.996
+            },
+            {
+              "start": 124.209,
+              "end": 124.47,
+              "text": "just.",
+              "probability": 0.992
+            },
+            {
+              "start": 125.16,
+              "end": 125.33,
+              "text": "Oh,",
+              "probability": 0.93
+            }
+          ]
+        },
+        {
+          "start": 125.4,
+          "end": 125.68,
+          "speaker": "spk_2",
+          "cue": "02:05 \u00b7 spk_2",
+          "text": "I",
+          "claims": [],
+          "words": [
+            {
+              "start": 125.4,
+              "end": 125.68,
+              "text": "I",
+              "probability": 0.79
+            }
+          ]
+        },
+        {
+          "start": 125.68,
+          "end": 128.24,
+          "speaker": "spk_3",
+          "cue": "02:05 \u00b7 spk_3",
+          "text": "see. Well,",
+          "claims": [],
+          "words": [
+            {
+              "start": 125.68,
+              "end": 126.16,
+              "text": "see.",
+              "probability": 0.996
+            },
+            {
+              "start": 128.039,
+              "end": 128.24,
+              "text": "Well,",
+              "probability": 0.953
+            }
+          ]
+        },
+        {
+          "start": 128.559,
+          "end": 134.199,
+          "speaker": "spk_2",
+          "cue": "02:08 \u00b7 spk_2",
+          "text": "I guess I mean that was probably our intention, but we might not have written it down.",
+          "claims": [],
+          "words": [
+            {
+              "start": 128.559,
+              "end": 128.88,
+              "text": "I",
+              "probability": 0.997
+            },
+            {
+              "start": 128.88,
+              "end": 129.44,
+              "text": "guess",
+              "probability": 0.999
+            },
+            {
+              "start": 129.679,
+              "end": 129.839,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 129.839,
+              "end": 130.22,
+              "text": "mean",
+              "probability": 0.999
+            },
+            {
+              "start": 130.6,
+              "end": 130.679,
+              "text": "that",
+              "probability": 0.996
+            },
+            {
+              "start": 130.679,
+              "end": 130.88,
+              "text": "was",
+              "probability": 0.998
+            },
+            {
+              "start": 130.88,
+              "end": 131.24,
+              "text": "probably",
+              "probability": 0.999
+            },
+            {
+              "start": 131.24,
+              "end": 131.46,
+              "text": "our",
+              "probability": 0.999
+            },
+            {
+              "start": 131.46,
+              "end": 131.96,
+              "text": "intention,",
+              "probability": 0.997
+            },
+            {
+              "start": 132,
+              "end": 132.63,
+              "text": "but",
+              "probability": 0.997
+            },
+            {
+              "start": 132.63,
+              "end": 132.8,
+              "text": "we",
+              "probability": 0.985
+            },
+            {
+              "start": 132.8,
+              "end": 133.029,
+              "text": "might",
+              "probability": 0.997
+            },
+            {
+              "start": 133.029,
+              "end": 133.16,
+              "text": "not",
+              "probability": 0.997
+            },
+            {
+              "start": 133.16,
+              "end": 133.399,
+              "text": "have",
+              "probability": 0.997
+            },
+            {
+              "start": 133.399,
+              "end": 133.679,
+              "text": "written",
+              "probability": 0.996
+            },
+            {
+              "start": 133.679,
+              "end": 133.839,
+              "text": "it",
+              "probability": 0.997
+            },
+            {
+              "start": 133.839,
+              "end": 134.199,
+              "text": "down.",
+              "probability": 0.996
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "draft": true,
+    "extractions": [
+      {
+        "engine": "amazon-transcribe",
+        "jobId": "trustory-e095ab0a-caaa-44b7-9f74-d642cb38d233",
+        "segments": [],
+        "name": "ihm-EN2002a.wav",
+        "sha256": "e3b1ac9f22d7557677114e2f174d38720d0421183ab83fbe382f38f3cfa5f733",
+        "sourceId": "ihm-EN2002a"
+      },
+      {
+        "engine": "amazon-transcribe",
+        "jobId": "trustory-cfd91aa1-b1e8-4ef0-ad1d-dfb56ab8a780",
+        "segments": [],
+        "name": "sdm-EN2002a.wav",
+        "sha256": "b928ffc27818529d436786c72c78f2337415763dea61f72fbe95cfffc2ade6a2",
+        "sourceId": "sdm-EN2002a"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ihm-EN2002a",
+        "file": "ihm-EN2002a.wav",
+        "sha256": "e3b1ac9f22d7557677114e2f174d38720d0421183ab83fbe382f38f3cfa5f733",
+        "reference": "ihm-EN2002a-reference.txt"
+      },
+      {
+        "statementId": "sdm-EN2002a",
+        "file": "sdm-EN2002a.wav",
+        "sha256": "b928ffc27818529d436786c72c78f2337415763dea61f72fbe95cfffc2ade6a2",
+        "reference": "sdm-EN2002a-reference.txt"
+      }
+    ]
+  }
+}

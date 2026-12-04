@@ -86,6 +86,14 @@ These are **citation-presence checks**, not proof of a genuine contradiction or 
 
 Some bundled development cases and the two-recording builder use human-supplied claims. The app records whether a case uses those annotations or Bedrock suggestions. The current shipped build supports confidence highlighting and reviewer notes; direct word correction / marking a word inaudible is not part of this branch.
 
+## AMI human-speech demonstration
+
+Three public AMI meeting cases load automatically into **All Cases** when there is room in the ten-case library. Each contains headset and distant-microphone WAV recordings, captured Amazon Transcribe text, word times/confidence and separate human reference text. Matching audio attaches automatically after SHA-256 verification. Open `/?case=ami-EN2002a` for a direct demonstration.
+
+In Statements & Interviews, **Prepare fresh AMI transcription** creates a new empty case and registers the two WAVs. Select **Process** in Evidence to submit new paid AWS work. Opening a sample or preparing a fresh case never submits cloud jobs. Existing captured output remains available for playback without AWS access.
+
+These are edited utterances from three meetings, not six independent cases or interrogation footage. Times refer to edited clips. The two microphone conditions record the same speech and are not labelled conflicting accounts. Clips were already used in preliminary evaluation, so do not treat them as unseen acceptance data. See [AMI attribution and limitations](assets/ami/README.md).
+
 ## AWS setup and configuration
 
 Existing-case review and captured replay do not require an AWS login. New AWS jobs require:
