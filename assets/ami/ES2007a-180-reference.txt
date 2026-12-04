@@ -1,0 +1,15 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+0.02–4.20 AMI speaker A: and project plan, discussion and then closing.
+5.75–12.18 AMI speaker A: Project aim is a new remote control. It's original, uh trendy and it's
+12.18–19.44 AMI speaker A: user-friendly. Project method, functional design, individual
+13.63–14.22 AMI speaker D: 'Kay.
+19.44–26.94 AMI speaker A: work, another meeting, conceptual design, individual work, and a meeting of details design,
+26.94–28.66 AMI speaker A: individual work and a meeting.
+31.66–39.19 AMI speaker A: Tool training. Try out the whiteboard, every participant should draw their favourite animal and sum up their
+39.19–41.55 AMI speaker A: favourite characteristics of that animal.
+42.96–43.83 AMI speaker D: Okay.
+43.97–44.57 AMI speaker A: Um.
+48.42–51.28 AMI speaker A: Uh Miss Industrial Designer, would you like to go first?
+50.52–55.37 AMI speaker B: Okay. So are we supposed to bring the little things for the
+55.57–59.28 AMI speaker A: Yeah, why don't you just c, I think just clip on clip do you have a belt?

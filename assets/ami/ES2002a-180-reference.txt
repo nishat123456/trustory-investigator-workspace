@@ -1,0 +1,12 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+1.39–2.34 AMI speaker D: This one here, right?
+3.26–4.24 AMI speaker B: Mm-hmm.
+3.93–8.35 AMI speaker D: Okay. Very nice. Alright. My favourite animal
+10.01–11.68 AMI speaker D: is like
+23.45–24.24 AMI speaker D: A beagle.
+31.97–38.70 AMI speaker D: Um charac favourite characteristics of it? Is that right? Uh, right, well basically
+35.95–36.77 AMI speaker B: Yeah. Yeah.
+38.70–45.62 AMI speaker D: um high priority for any animal for me is that they be willing to take a lot of physical
+45.62–53.36 AMI speaker D: affection from their family. And, yeah that they have lots of personality and
+53.36–59.98 AMI speaker D: uh be fit and in robust good health. So this is blue. Blue

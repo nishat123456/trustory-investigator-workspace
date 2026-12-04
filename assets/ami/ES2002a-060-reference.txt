@@ -1,0 +1,17 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+0.35–7.55 AMI speaker B: Um and um this is just what we're gonna be doing over the next twenty five minutes.
+7.21–7.45 AMI speaker D: Mm-hmm.
+7.55–14.91 AMI speaker B: Um so first of all, just to kind of make sure that we all know each other, I'm Laura and I'm the project manager. Do
+14.89–15.24 AMI speaker D: Great.
+14.91–17.29 AMI speaker B: you want to introduce yourself again?
+17.44–20.87 AMI speaker A: Hi, I'm David and I'm supposed to be an industrial designer.
+20.81–21.26 AMI speaker B: Okay.
+22.08–24.46 AMI speaker D: And I'm Andrew and I'm uh our marketing
+25.99–28.71 AMI speaker C: Um I'm Craig and I'm User Interface.
+26.07–26.50 AMI speaker D: expert.
+29.30–37.04 AMI speaker B: Great. Okay. Um so we're designing a new remote control and um Oh I have to
+37.04–41.76 AMI speaker B: record who's here actually. So that's David, Andrew and Craig, isn't it?
+44.89–46.58 AMI speaker B: And you all arrived on time.
+48.96–56.66 AMI speaker B: Um yeah so des uh design a new remote control. Um, as you can see it's supposed to be original, trendy and user friendly.
+56.66–59.46 AMI speaker B: Um so that's kind of our our

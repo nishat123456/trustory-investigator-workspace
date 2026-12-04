@@ -1,0 +1,253 @@
+{
+  "id": "ami-ES2006a",
+  "title": "AMI ES2006a \u2014 real human meeting",
+  "kind": "Public human-speech test case",
+  "summary": "Two fixed continuous60-second excerpts from one real AMI meeting. Human reference text, not AWS transcription. No synthetic voices. Source and timestamp review test; no independently labelled contradictions.",
+  "sources": [
+    {
+      "id": "ES2006a-060",
+      "title": "ES2006a human meeting excerpt 1:00\u20132:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2006a/audio/ES2006a.Mix-Headset.wav"
+    },
+    {
+      "id": "ES2006a-180",
+      "title": "ES2006a human meeting excerpt 3:00\u20134:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2006a/audio/ES2006a.Mix-Headset.wav"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ES2006a-060",
+      "label": "ES2006a \u2014 minute 1 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2006a-060",
+      "segments": [
+        {
+          "start": 0.43,
+          "end": 8.34,
+          "cue": "00:00 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "the whiteboard over there. Um then we need to go through the specifics",
+          "claims": []
+        },
+        {
+          "start": 8.34,
+          "end": 15.56,
+          "cue": "00:08 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "of our project plan um and discuss come up with some preliminary ideas about it.",
+          "claims": []
+        },
+        {
+          "start": 16.88,
+          "end": 22.58,
+          "cue": "00:16 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "And then that's it. So we've got twenty five minutes to do that, that's until eleven twenty five.",
+          "claims": []
+        },
+        {
+          "start": 25.17,
+          "end": 28.73,
+          "cue": "00:25 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "S so any any questions? Is i",
+          "claims": []
+        },
+        {
+          "start": 26.5,
+          "end": 26.98,
+          "cue": "00:26 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "so sh",
+          "claims": []
+        },
+        {
+          "start": 29.3,
+          "end": 30.22,
+          "cue": "00:29 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Not at this point.",
+          "claims": []
+        },
+        {
+          "start": 30.07,
+          "end": 31.36,
+          "cue": "00:30 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "not at this point.",
+          "claims": []
+        },
+        {
+          "start": 34.72,
+          "end": 41.98,
+          "cue": "00:34 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "So this is our project. What we're aiming to do is to create a new remote control for a",
+          "claims": []
+        },
+        {
+          "start": 41.98,
+          "end": 49.51,
+          "cue": "00:41 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "television. Um we want it to be something original, something",
+          "claims": []
+        },
+        {
+          "start": 49.51,
+          "end": 57.29,
+          "cue": "00:49 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "trendy and also something user friendly, so it has to be quite intuitive that people are able to",
+          "claims": []
+        },
+        {
+          "start": 57.29,
+          "end": 58.84,
+          "cue": "00:57 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "use this product.",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "ES2006a-180",
+      "label": "ES2006a \u2014 minute 3 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2006a-180",
+      "segments": [
+        {
+          "start": 1.63,
+          "end": 8.11,
+          "cue": "00:01 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Um and then the detailed design will come after that. We'll pull it all together.",
+          "claims": []
+        },
+        {
+          "start": 8.69,
+          "end": 16.01,
+          "cue": "00:08 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "I'm a bit confused about uh what's the difference between the functional design and conceptual design? Uh i is it just",
+          "claims": []
+        },
+        {
+          "start": 16.01,
+          "end": 19.12,
+          "cue": "00:16 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "uh more detail, uh as I understand it?",
+          "claims": []
+        },
+        {
+          "start": 19.01,
+          "end": 24.32,
+          "cue": "00:19 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "I think it th w we're talking the the functional design is more your",
+          "claims": []
+        },
+        {
+          "start": 25.82,
+          "end": 33.34,
+          "cue": "00:25 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "um area of things where you'll be we want to look at what functions we need in the remote control and what what",
+          "claims": []
+        },
+        {
+          "start": 32.63,
+          "end": 32.97,
+          "cue": "00:32 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Right.",
+          "claims": []
+        },
+        {
+          "start": 33.34,
+          "end": 40.94,
+          "cue": "00:33 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "specific things it it has to do but the conceptual design is um perhaps bigger than that and includes",
+          "claims": []
+        },
+        {
+          "start": 40.94,
+          "end": 45.83,
+          "cue": "00:40 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "the how people are going to use it and and that kind of thing.",
+          "claims": []
+        },
+        {
+          "start": 41.67,
+          "end": 43.18,
+          "cue": "00:41 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "How how it will be done.",
+          "claims": []
+        },
+        {
+          "start": 47.37,
+          "end": 54.91,
+          "cue": "00:47 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "So whe where do we identify the components of our uh product? Uh I think it's it's in the",
+          "claims": []
+        },
+        {
+          "start": 54.91,
+          "end": 59.85,
+          "cue": "00:54 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "conceptual design phase that we identify the it's in the conceptual design phase that we",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "sampleVersion": 1,
+    "extractions": [
+      {
+        "sourceId": "ES2006a-060",
+        "engine": "ami-human-reference",
+        "sha256": "67bd7fd8867620269942f0dba0680131a4eb3c9291da0349f15f6846e1b873ba"
+      },
+      {
+        "sourceId": "ES2006a-180",
+        "engine": "ami-human-reference",
+        "sha256": "702bd1ad79f8147ad3cd9d2fb7daf3b3ceb0e8b5d53571535c98733a7a55a18b"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ES2006a-060",
+        "file": "ES2006a-060.wav",
+        "sha256": "67bd7fd8867620269942f0dba0680131a4eb3c9291da0349f15f6846e1b873ba",
+        "reference": "ES2006a-060-reference.txt",
+        "originalStartSeconds": 60,
+        "durationSeconds": 60
+      },
+      {
+        "statementId": "ES2006a-180",
+        "file": "ES2006a-180.wav",
+        "sha256": "702bd1ad79f8147ad3cd9d2fb7daf3b3ceb0e8b5d53571535c98733a7a55a18b",
+        "reference": "ES2006a-180-reference.txt",
+        "originalStartSeconds": 180,
+        "durationSeconds": 60
+      }
+    ],
+    "transcriptBasis": "AMI human corpus reference; fresh AWS output pending",
+    "testWindowSelection": "Fixed original meeting seconds60\u2013120 and180\u2013240, selected before any model run",
+    "draft": false
+  }
+}

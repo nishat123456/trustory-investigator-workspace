@@ -1,0 +1,18 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+0.51–8.45 AMI speaker C: uh, oh actually, no, we'll allocate. So you do the looking around at other remote controls. Um, if you could
+6.61–7.33 AMI speaker B: Yeah.
+8.45–16.41 AMI speaker C: maybe come up with sort of shapes and suggested shades or whatever, and you
+16.41–18.37 AMI speaker C: could look into um
+21.86–29.61 AMI speaker C: basically how how it's made I_E_ like how you make it all in one, how what sort of materials are available to you
+29.61–34.10 AMI speaker C: whatever. And obviously, other instructions will come from the personal coach.
+34.88–35.12 AMI speaker A: Right.
+35.63–37.79 AMI speaker C: Which will probably just usurp what I said so
+37.76–40.84 AMI speaker D: So you want me to look at shapes and everything you said? Yep. Okay.
+39.33–45.34 AMI speaker C: Shapes and colours and um basically how to make it attractive. Uh.
+45.21–45.58 AMI speaker D: Mm-hmm.
+48.98–54.55 AMI speaker C: And you look at competition and design.
+50.82–51.03 AMI speaker B: Yep.
+54.55–58.28 AMI speaker C: Cool. So we
+55.80–56.08 AMI speaker D: Okay.
+56.63–57.11 AMI speaker A: Okay.

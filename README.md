@@ -92,6 +92,16 @@ These are **citation-presence checks**, not proof of a genuine contradiction or 
 
 Some bundled development cases and the two-recording builder use human-supplied claims. The app records whether a case uses those annotations or Bedrock suggestions. The current shipped build supports confidence highlighting and reviewer notes; direct word correction / marking a word inaudible is not part of this branch.
 
+## Ten real AMI meeting test cases
+
+**Use `/index.html?workspace=ami-tests` for the human-recording test set.** Ten distinct meetings: EN2002a, EN2002b, EN2002c and ES2002a through ES2008a. The set contains **20 real human audio recordings and one real meeting video**, with source hashes, corpus references and playable media. No robot voices are used in this workspace.
+
+The first three meetings retain six previously captured AWS audio transcripts; EN2002a video and the seven additional meetings use explicitly labelled human corpus reference text. Fresh AWS processing has not yet been run on those new sources. New audio excerpts use fixed original meeting windows60–120 and180–240seconds, including overlap where present. Dates, provenance, original source hashes and annotation IDs are recorded in `assets/ami/*-provenance.json`.
+
+The ten-case workspace is full by design. **Prepare fresh AMI transcription** opens a separate, empty processing workspace and attaches only the original recordings. No reference text is included, and no cloud job starts until Process is selected. This preserves all ten test cases and their review notes. Fresh processing still requires Hub SSO. Invalid processing links register nothing.
+
+These are ten distinct meeting sessions, not ten independent participant groups or ten cases with known contradictions. The seven new meetings have not been scored. AMI supports transcription/source-review testing; discrepancy accuracy requires separately adjudicated expected findings. See [the AMI test inventory](assets/ami/TEN-CASES.md).
+
 ## Ten-case test workspace
 
 Open **`/index.html?workspace=tests`**, or select **Open the 10-case synthetic test workspace** in All Cases. Ten distinct fictional scenarios include **33 actual source files and 20 synthetic-speech recordings**: fire alarm, parking incident, supply inventory, a consistent library-delivery control, missing package, disabled vehicle call, office-door negation, meeting duration, gate log and a five-source community-center incident.

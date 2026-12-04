@@ -1,0 +1,6 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+0.33–5.80 AMI speaker B: um sum up the characteristics of that animal. So
+8.28–8.43 AMI speaker A: Oops.
+8.83–12.93 AMI speaker B: Okay, I'll leave space for everyone else. Um
+31.46–31.97 AMI speaker B: What's missing?

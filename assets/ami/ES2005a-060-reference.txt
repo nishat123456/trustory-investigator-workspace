@@ -1,0 +1,15 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+0.32–8.11 AMI speaker D: Um, and as you say, we need to have some kind of gimmick, so um I thought maybe something
+5.83–6.08 AMI speaker C: Okay.
+8.11–14.14 AMI speaker D: like if you lose it and you can whistle, you know those things? Because we always lose our remote control.
+11.75–15.66 AMI speaker C: The the keyrings, yeah yeah. Okay, that's cool.
+14.34–14.57 AMI speaker A: Right.
+15.64–23.34 AMI speaker B: Uh yeah uh, being as a Marketing Exper Expert I will like to say like before
+23.34–31.24 AMI speaker B: deciding the cost of this remote control or any other things we must see the market potential for this product like what is the competition in
+31.24–38.40 AMI speaker B: the market? What are the available prices of the other remote controls in the prices? What speciality other remote controls are
+38.40–45.87 AMI speaker B: having and how complicated it is to use these remote controls as compared to other remote controls available in the
+39.12–39.50 AMI speaker C: Okay.
+45.87–53.31 AMI speaker B: market. So before deciding or before finalising this project, we must discuss all these things, like
+52.52–52.90 AMI speaker D: Okay.
+53.31–59.84 AMI speaker B: and apart from this, it should be having a good look also, because people really li uh like to play with

@@ -1,0 +1,309 @@
+{
+  "id": "ami-ES2005a",
+  "title": "AMI ES2005a \u2014 real human meeting",
+  "kind": "Public human-speech test case",
+  "summary": "Two fixed continuous60-second excerpts from one real AMI meeting. Human reference text, not AWS transcription. No synthetic voices. Source and timestamp review test; no independently labelled contradictions.",
+  "sources": [
+    {
+      "id": "ES2005a-060",
+      "title": "ES2005a human meeting excerpt 1:00\u20132:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2005a/audio/ES2005a.Mix-Headset.wav"
+    },
+    {
+      "id": "ES2005a-180",
+      "title": "ES2005a human meeting excerpt 3:00\u20134:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2005a/audio/ES2005a.Mix-Headset.wav"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ES2005a-060",
+      "label": "ES2005a \u2014 minute 1 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2005a-060",
+      "segments": [
+        {
+          "start": 0.32,
+          "end": 8.11,
+          "cue": "00:00 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Um, and as you say, we need to have some kind of gimmick, so um I thought maybe something",
+          "claims": []
+        },
+        {
+          "start": 5.83,
+          "end": 6.08,
+          "cue": "00:05 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 8.11,
+          "end": 14.14,
+          "cue": "00:08 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "like if you lose it and you can whistle, you know those things? Because we always lose our remote control.",
+          "claims": []
+        },
+        {
+          "start": 11.75,
+          "end": 15.66,
+          "cue": "00:11 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "The the keyrings, yeah yeah. Okay, that's cool.",
+          "claims": []
+        },
+        {
+          "start": 14.34,
+          "end": 14.57,
+          "cue": "00:14 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Right.",
+          "claims": []
+        },
+        {
+          "start": 15.64,
+          "end": 23.34,
+          "cue": "00:15 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Uh yeah uh, being as a Marketing Exper Expert I will like to say like before",
+          "claims": []
+        },
+        {
+          "start": 23.34,
+          "end": 31.24,
+          "cue": "00:23 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "deciding the cost of this remote control or any other things we must see the market potential for this product like what is the competition in",
+          "claims": []
+        },
+        {
+          "start": 31.24,
+          "end": 38.4,
+          "cue": "00:31 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "the market? What are the available prices of the other remote controls in the prices? What speciality other remote controls are",
+          "claims": []
+        },
+        {
+          "start": 38.4,
+          "end": 45.87,
+          "cue": "00:38 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "having and how complicated it is to use these remote controls as compared to other remote controls available in the",
+          "claims": []
+        },
+        {
+          "start": 39.12,
+          "end": 39.5,
+          "cue": "00:39 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 45.87,
+          "end": 53.31,
+          "cue": "00:45 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "market. So before deciding or before finalising this project, we must discuss all these things, like",
+          "claims": []
+        },
+        {
+          "start": 52.52,
+          "end": 52.9,
+          "cue": "00:52 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 53.31,
+          "end": 59.84,
+          "cue": "00:53 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "and apart from this, it should be having a good look also, because people really li uh like to play with",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "ES2005a-180",
+      "label": "ES2005a \u2014 minute 3 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2005a-180",
+      "segments": [
+        {
+          "start": 0.51,
+          "end": 8.45,
+          "cue": "00:00 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "uh, oh actually, no, we'll allocate. So you do the looking around at other remote controls. Um, if you could",
+          "claims": []
+        },
+        {
+          "start": 6.61,
+          "end": 7.33,
+          "cue": "00:06 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Yeah.",
+          "claims": []
+        },
+        {
+          "start": 8.45,
+          "end": 16.41,
+          "cue": "00:08 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "maybe come up with sort of shapes and suggested shades or whatever, and you",
+          "claims": []
+        },
+        {
+          "start": 16.41,
+          "end": 18.37,
+          "cue": "00:16 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "could look into um",
+          "claims": []
+        },
+        {
+          "start": 21.86,
+          "end": 29.61,
+          "cue": "00:21 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "basically how how it's made I_E_ like how you make it all in one, how what sort of materials are available to you",
+          "claims": []
+        },
+        {
+          "start": 29.61,
+          "end": 34.1,
+          "cue": "00:29 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "whatever. And obviously, other instructions will come from the personal coach.",
+          "claims": []
+        },
+        {
+          "start": 34.88,
+          "end": 35.12,
+          "cue": "00:34 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Right.",
+          "claims": []
+        },
+        {
+          "start": 35.63,
+          "end": 37.79,
+          "cue": "00:35 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Which will probably just usurp what I said so",
+          "claims": []
+        },
+        {
+          "start": 37.76,
+          "end": 40.84,
+          "cue": "00:37 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "So you want me to look at shapes and everything you said? Yep. Okay.",
+          "claims": []
+        },
+        {
+          "start": 39.33,
+          "end": 45.34,
+          "cue": "00:39 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Shapes and colours and um basically how to make it attractive. Uh.",
+          "claims": []
+        },
+        {
+          "start": 45.21,
+          "end": 45.58,
+          "cue": "00:45 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Mm-hmm.",
+          "claims": []
+        },
+        {
+          "start": 48.98,
+          "end": 54.55,
+          "cue": "00:48 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "And you look at competition and design.",
+          "claims": []
+        },
+        {
+          "start": 50.82,
+          "end": 51.03,
+          "cue": "00:50 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Yep.",
+          "claims": []
+        },
+        {
+          "start": 54.55,
+          "end": 58.28,
+          "cue": "00:54 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Cool. So we",
+          "claims": []
+        },
+        {
+          "start": 55.8,
+          "end": 56.08,
+          "cue": "00:55 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 56.63,
+          "end": 57.11,
+          "cue": "00:56 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Okay.",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "sampleVersion": 1,
+    "extractions": [
+      {
+        "sourceId": "ES2005a-060",
+        "engine": "ami-human-reference",
+        "sha256": "8aea7eb887473bebed2b9e2b326652d4327c1baf3db0df9bb01ea0cebef693a3"
+      },
+      {
+        "sourceId": "ES2005a-180",
+        "engine": "ami-human-reference",
+        "sha256": "0b0addda2b92ca121ca0c9ce3b9301aeb972799153b3d797df12a19c6f6fd890"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ES2005a-060",
+        "file": "ES2005a-060.wav",
+        "sha256": "8aea7eb887473bebed2b9e2b326652d4327c1baf3db0df9bb01ea0cebef693a3",
+        "reference": "ES2005a-060-reference.txt",
+        "originalStartSeconds": 60,
+        "durationSeconds": 60
+      },
+      {
+        "statementId": "ES2005a-180",
+        "file": "ES2005a-180.wav",
+        "sha256": "0b0addda2b92ca121ca0c9ce3b9301aeb972799153b3d797df12a19c6f6fd890",
+        "reference": "ES2005a-180-reference.txt",
+        "originalStartSeconds": 180,
+        "durationSeconds": 60
+      }
+    ],
+    "transcriptBasis": "AMI human corpus reference; fresh AWS output pending",
+    "testWindowSelection": "Fixed original meeting seconds60\u2013120 and180\u2013240, selected before any model run",
+    "draft": false
+  }
+}

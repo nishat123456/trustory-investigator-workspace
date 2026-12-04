@@ -1,0 +1,7 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+32.30–34.73 AMI speaker C: 'Kay, so it's not the best picture in the world.
+36.03–43.68 AMI speaker C: Here we have an elephant. First point, begins with an E_, same like Ebenezer. Also,
+43.68–51.08 AMI speaker C: elephants have a very good memory, much like myself, and I can't remember back when I used to live back in Nigeria, but I think I used to
+51.08–52.79 AMI speaker C: have a pet elephant.
+54.60–59.89 AMI speaker C: So elephants are big, strong and gentle, and they have great memories, and they begin

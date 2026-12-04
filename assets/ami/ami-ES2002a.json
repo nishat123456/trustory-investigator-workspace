@@ -1,0 +1,277 @@
+{
+  "id": "ami-ES2002a",
+  "title": "AMI ES2002a \u2014 real human meeting",
+  "kind": "Public human-speech test case",
+  "summary": "Two fixed continuous60-second excerpts from one real AMI meeting. Human reference text, not AWS transcription. No synthetic voices. Source and timestamp review test; no independently labelled contradictions.",
+  "sources": [
+    {
+      "id": "ES2002a-060",
+      "title": "ES2002a human meeting excerpt 1:00\u20132:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Mix-Headset.wav"
+    },
+    {
+      "id": "ES2002a-180",
+      "title": "ES2002a human meeting excerpt 3:00\u20134:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Mix-Headset.wav"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ES2002a-060",
+      "label": "ES2002a \u2014 minute 1 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2002a-060",
+      "segments": [
+        {
+          "start": 0.35,
+          "end": 7.55,
+          "cue": "00:00 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Um and um this is just what we're gonna be doing over the next twenty five minutes.",
+          "claims": []
+        },
+        {
+          "start": 7.21,
+          "end": 7.45,
+          "cue": "00:07 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Mm-hmm.",
+          "claims": []
+        },
+        {
+          "start": 7.55,
+          "end": 14.91,
+          "cue": "00:07 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Um so first of all, just to kind of make sure that we all know each other, I'm Laura and I'm the project manager. Do",
+          "claims": []
+        },
+        {
+          "start": 14.89,
+          "end": 15.24,
+          "cue": "00:14 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Great.",
+          "claims": []
+        },
+        {
+          "start": 14.91,
+          "end": 17.29,
+          "cue": "00:14 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "you want to introduce yourself again?",
+          "claims": []
+        },
+        {
+          "start": 17.44,
+          "end": 20.87,
+          "cue": "00:17 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Hi, I'm David and I'm supposed to be an industrial designer.",
+          "claims": []
+        },
+        {
+          "start": 20.81,
+          "end": 21.26,
+          "cue": "00:20 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 22.08,
+          "end": 24.46,
+          "cue": "00:22 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "And I'm Andrew and I'm uh our marketing",
+          "claims": []
+        },
+        {
+          "start": 25.99,
+          "end": 28.71,
+          "cue": "00:25 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Um I'm Craig and I'm User Interface.",
+          "claims": []
+        },
+        {
+          "start": 26.07,
+          "end": 26.5,
+          "cue": "00:26 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "expert.",
+          "claims": []
+        },
+        {
+          "start": 29.3,
+          "end": 37.04,
+          "cue": "00:29 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Great. Okay. Um so we're designing a new remote control and um Oh I have to",
+          "claims": []
+        },
+        {
+          "start": 37.04,
+          "end": 41.76,
+          "cue": "00:37 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "record who's here actually. So that's David, Andrew and Craig, isn't it?",
+          "claims": []
+        },
+        {
+          "start": 44.89,
+          "end": 46.58,
+          "cue": "00:44 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "And you all arrived on time.",
+          "claims": []
+        },
+        {
+          "start": 48.96,
+          "end": 56.66,
+          "cue": "00:48 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Um yeah so des uh design a new remote control. Um, as you can see it's supposed to be original, trendy and user friendly.",
+          "claims": []
+        },
+        {
+          "start": 56.66,
+          "end": 59.46,
+          "cue": "00:56 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Um so that's kind of our our",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "ES2002a-180",
+      "label": "ES2002a \u2014 minute 3 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2002a-180",
+      "segments": [
+        {
+          "start": 1.39,
+          "end": 2.34,
+          "cue": "00:01 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "This one here, right?",
+          "claims": []
+        },
+        {
+          "start": 3.26,
+          "end": 4.24,
+          "cue": "00:03 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Mm-hmm.",
+          "claims": []
+        },
+        {
+          "start": 3.93,
+          "end": 8.35,
+          "cue": "00:03 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Okay. Very nice. Alright. My favourite animal",
+          "claims": []
+        },
+        {
+          "start": 10.01,
+          "end": 11.68,
+          "cue": "00:10 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "is like",
+          "claims": []
+        },
+        {
+          "start": 23.45,
+          "end": 24.24,
+          "cue": "00:23 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "A beagle.",
+          "claims": []
+        },
+        {
+          "start": 31.97,
+          "end": 38.7,
+          "cue": "00:31 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "Um charac favourite characteristics of it? Is that right? Uh, right, well basically",
+          "claims": []
+        },
+        {
+          "start": 35.95,
+          "end": 36.77,
+          "cue": "00:35 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Yeah. Yeah.",
+          "claims": []
+        },
+        {
+          "start": 38.7,
+          "end": 45.62,
+          "cue": "00:38 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "um high priority for any animal for me is that they be willing to take a lot of physical",
+          "claims": []
+        },
+        {
+          "start": 45.62,
+          "end": 53.36,
+          "cue": "00:45 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "affection from their family. And, yeah that they have lots of personality and",
+          "claims": []
+        },
+        {
+          "start": 53.36,
+          "end": 59.98,
+          "cue": "00:53 \u00b7 AMI D",
+          "speaker": "AMI speaker D",
+          "text": "uh be fit and in robust good health. So this is blue. Blue",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "sampleVersion": 1,
+    "extractions": [
+      {
+        "sourceId": "ES2002a-060",
+        "engine": "ami-human-reference",
+        "sha256": "d963c9e109295f291f3333107068730e4ae37c6940952de6a398527e9a2c7f06"
+      },
+      {
+        "sourceId": "ES2002a-180",
+        "engine": "ami-human-reference",
+        "sha256": "a41dc7b2a5de8f9ea65262dd7d5bfe9a1dd338366a002752895359272bed2031"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ES2002a-060",
+        "file": "ES2002a-060.wav",
+        "sha256": "d963c9e109295f291f3333107068730e4ae37c6940952de6a398527e9a2c7f06",
+        "reference": "ES2002a-060-reference.txt",
+        "originalStartSeconds": 60,
+        "durationSeconds": 60
+      },
+      {
+        "statementId": "ES2002a-180",
+        "file": "ES2002a-180.wav",
+        "sha256": "a41dc7b2a5de8f9ea65262dd7d5bfe9a1dd338366a002752895359272bed2031",
+        "reference": "ES2002a-180-reference.txt",
+        "originalStartSeconds": 180,
+        "durationSeconds": 60
+      }
+    ],
+    "transcriptBasis": "AMI human corpus reference; fresh AWS output pending",
+    "testWindowSelection": "Fixed original meeting seconds60\u2013120 and180\u2013240, selected before any model run",
+    "draft": false
+  }
+}

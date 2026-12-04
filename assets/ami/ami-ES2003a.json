@@ -1,0 +1,189 @@
+{
+  "id": "ami-ES2003a",
+  "title": "AMI ES2003a \u2014 real human meeting",
+  "kind": "Public human-speech test case",
+  "summary": "Two fixed continuous60-second excerpts from one real AMI meeting. Human reference text, not AWS transcription. No synthetic voices. Source and timestamp review test; no independently labelled contradictions.",
+  "sources": [
+    {
+      "id": "ES2003a-060",
+      "title": "ES2003a human meeting excerpt 1:00\u20132:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2003a/audio/ES2003a.Mix-Headset.wav"
+    },
+    {
+      "id": "ES2003a-180",
+      "title": "ES2003a human meeting excerpt 3:00\u20134:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2003a/audio/ES2003a.Mix-Headset.wav"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ES2003a-060",
+      "label": "ES2003a \u2014 minute 1 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2003a-060",
+      "segments": [
+        {
+          "start": 2.12,
+          "end": 8.75,
+          "cue": "00:02 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Right. This is the agenda for today's meeting. As you can see, w opening, acquaintance, tool training, project plan discussion, and",
+          "claims": []
+        },
+        {
+          "start": 8.75,
+          "end": 16.48,
+          "cue": "00:08 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "closing. Um, we already got n through opening, and partially through acquaintance. So, the",
+          "claims": []
+        },
+        {
+          "start": 16.48,
+          "end": 23.98,
+          "cue": "00:16 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "reason we're here, we're gonna design a new remote control, as you probably all know. The very broad overview is original, trendy, and",
+          "claims": []
+        },
+        {
+          "start": 23.98,
+          "end": 31.41,
+          "cue": "00:23 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "user-friendly. Course, we'll have to go into a bit more um detail than that, but uh personally I think that the",
+          "claims": []
+        },
+        {
+          "start": 31.41,
+          "end": 39.41,
+          "cue": "00:31 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "original is gonna be a very key aspect to this design. Um, there's a lot of remote controls out there anyway, so we're gonna need something that's really gonna",
+          "claims": []
+        },
+        {
+          "start": 39.41,
+          "end": 40.18,
+          "cue": "00:39 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "set it apart.",
+          "claims": []
+        },
+        {
+          "start": 45.69,
+          "end": 52.43,
+          "cue": "00:45 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "This is how today seems to be going to work. We're gonna have the three kay phases, as you've probably already been told, the functional, architectural, and the detailed",
+          "claims": []
+        },
+        {
+          "start": 52.43,
+          "end": 54.5,
+          "cue": "00:52 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "design. Um",
+          "claims": []
+        },
+        {
+          "start": 59.1,
+          "end": 59.79,
+          "cue": "00:59 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "First one's gonna be",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "ES2003a-180",
+      "label": "ES2003a \u2014 minute 3 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2003a-180",
+      "segments": [
+        {
+          "start": 32.3,
+          "end": 34.73,
+          "cue": "00:32 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "'Kay, so it's not the best picture in the world.",
+          "claims": []
+        },
+        {
+          "start": 36.03,
+          "end": 43.68,
+          "cue": "00:36 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "Here we have an elephant. First point, begins with an E_, same like Ebenezer. Also,",
+          "claims": []
+        },
+        {
+          "start": 43.68,
+          "end": 51.08,
+          "cue": "00:43 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "elephants have a very good memory, much like myself, and I can't remember back when I used to live back in Nigeria, but I think I used to",
+          "claims": []
+        },
+        {
+          "start": 51.08,
+          "end": 52.79,
+          "cue": "00:51 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "have a pet elephant.",
+          "claims": []
+        },
+        {
+          "start": 54.6,
+          "end": 59.89,
+          "cue": "00:54 \u00b7 AMI C",
+          "speaker": "AMI speaker C",
+          "text": "So elephants are big, strong and gentle, and they have great memories, and they begin",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "sampleVersion": 1,
+    "extractions": [
+      {
+        "sourceId": "ES2003a-060",
+        "engine": "ami-human-reference",
+        "sha256": "fb4cacbd717449066ad9a6eb638fb2a3b1fd305ac5b38a7f0a727355714d8de3"
+      },
+      {
+        "sourceId": "ES2003a-180",
+        "engine": "ami-human-reference",
+        "sha256": "c1d082636cc40497e5f71d21588a5d4a63e5b21133602126fd0317b299ff8513"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ES2003a-060",
+        "file": "ES2003a-060.wav",
+        "sha256": "fb4cacbd717449066ad9a6eb638fb2a3b1fd305ac5b38a7f0a727355714d8de3",
+        "reference": "ES2003a-060-reference.txt",
+        "originalStartSeconds": 60,
+        "durationSeconds": 60
+      },
+      {
+        "statementId": "ES2003a-180",
+        "file": "ES2003a-180.wav",
+        "sha256": "c1d082636cc40497e5f71d21588a5d4a63e5b21133602126fd0317b299ff8513",
+        "reference": "ES2003a-180-reference.txt",
+        "originalStartSeconds": 180,
+        "durationSeconds": 60
+      }
+    ],
+    "transcriptBasis": "AMI human corpus reference; fresh AWS output pending",
+    "testWindowSelection": "Fixed original meeting seconds60\u2013120 and180\u2013240, selected before any model run",
+    "draft": false
+  }
+}

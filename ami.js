@@ -4,7 +4,7 @@
   if (new URLSearchParams(location.search).get('workspace') === 'tests') return;
   const pending = new Map();
   async function checkedFile(entry) {
-    if (!/^(?:(ihm|sdm)-EN2002[abc]\.wav|EN2002a-human-video\.mp4)$/.test(entry.file)) throw new Error('Unknown AMI recording.');
+    if (!/^(?:(ihm|sdm)-EN2002[abc]\.wav|EN2002a-human-video\.mp4|ES200[2-8]a-(060|180)\.wav)$/.test(entry.file)) throw new Error('Unknown AMI recording.');
     const response = await fetch('/assets/ami/' + entry.file);
     if (!response.ok) throw new Error('AMI recording unavailable: ' + entry.file);
     const bytes = await response.arrayBuffer();
@@ -33,7 +33,11 @@
     try {
       const original = C.state().cases.find(c => c.id === caseId);
       if (!original?.meta.amiSample) throw new Error('Select an AMI example first.');
-      if (C.state().cases.length >= 10) throw new Error('Case library is full. Export and remove a case before starting a fresh transcription.');
+      if (new URLSearchParams(location.search).get('workspace') === 'ami-tests') {
+        location.assign('/index.html?workspace=ami-live&sample='+encodeURIComponent(caseId)+'&run='+crypto.randomUUID());
+        return;
+      }
+      if (C.state().cases.length >= 10) throw new Error('Case library is full. Open the ten-AMI workspace and prepare a fresh transcription there.');
       const files = await Promise.all(original.meta.amiMedia.map(checkedFile));
       if (C.state().activeId !== caseId || C.state().cases.find(c => c.id === caseId) !== original) throw new Error('AMI preparation stopped because the active case changed.');
       const id = 'ami-live-' + crypto.randomUUID();
@@ -45,6 +49,25 @@
   };
   document.addEventListener('trustory:case-selected', event => attach(event.detail.id).catch(error => C.notify(error.message)));
   (async () => {
+    const workspace = new URLSearchParams(location.search).get('workspace');
+    if (workspace === 'ami-live') {
+      const sourceId = new URLSearchParams(location.search).get('sample');
+      const sample = window.TRUSTORY_AMI_TEN_CASES.find(c => c.id === sourceId);
+      const run = new URLSearchParams(location.search).get('run');
+      const target = C.getCurrentCase();
+      if (!sample || !/^[0-9a-f-]{36}$/.test(run || '') || target.meta.amiFreshSource !== sample.id || target.id !== 'ami-live-'+run) throw new Error('Invalid fresh AMI link. Open the ten-AMI workspace and select Prepare fresh transcription.');
+      const files = await Promise.all(sample.meta.amiMedia.map(checkedFile));
+      if (C.getCurrentCase() !== target) return;
+      await C.registerFiles(target.id, files);
+      if (C.state().activeId === target.id) C.navigate('evidence');
+      C.notify('Original human recordings are ready. Select Process to submit a new AWS job.');
+      return;
+    }
+    if (workspace === 'ami-tests') {
+      await attach(C.state().activeId);
+      document.dispatchEvent(new CustomEvent('trustory:ami-ready'));
+      return;
+    }
     const response = await fetch('/assets/ami/manifest.json');
     if (!response.ok) throw new Error('AMI example library unavailable.');
     const manifest = await response.json();

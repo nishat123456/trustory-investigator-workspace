@@ -1,0 +1,17 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+0.36–2.37 AMI speaker B: And you have the pretty little shell going on.
+5.05–7.21 AMI speaker B: Some little eyes. Happy.
+12.50–13.98 AMI speaker B: There you go. That's a turtle.
+15.19–15.40 AMI speaker D: Yes.
+15.91–17.40 AMI speaker A: So what are your favourite characteristics?
+17.54–24.61 AMI speaker B: Um. I I like the whole having a shell thing. It's quite cool carry your home around where you go,
+20.49–20.90 AMI speaker A: Mm.
+24.61–32.04 AMI speaker B: um quite decorative little animals, they can swim, they can, they're very adaptable, they carry everything they need with
+32.04–35.41 AMI speaker B: them, um and they're easy to draw.
+37.04–39.63 AMI speaker A: Excellent. Shall we just go around the table?
+40.07–47.50 AMI speaker C: Uh Okay. Well, my name is Iain uh and I'm the User Interface Designer for the
+42.53–42.73 AMI speaker A: Mm.
+47.50–49.15 AMI speaker C: project. Um.
+50.56–53.21 AMI speaker C: And I'll try and draw my favourite animal.
+59.09–59.96 AMI speaker C: I'll I should leave that one

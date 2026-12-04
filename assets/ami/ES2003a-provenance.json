@@ -1,0 +1,1861 @@
+{
+  "meeting": "ES2003a",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "AMI Meeting Corpus, University of Edinburgh and AMI Consortium",
+  "modifications": "Continuous time crops; mono16kHzPCM WAV; display punctuation normalized; boundary-crossing words omitted; original annotation word IDs retained.",
+  "clips": [
+    {
+      "file": "ES2003a-060.wav",
+      "sourceUrl": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2003a/audio/ES2003a.Mix-Headset.wav",
+      "sourceStartSeconds": 60,
+      "durationSeconds": 60,
+      "sha256": "fb4cacbd717449066ad9a6eb638fb2a3b1fd305ac5b38a7f0a727355714d8de3",
+      "words": [
+        {
+          "speaker": "B",
+          "originalStart": 62.12,
+          "originalEnd": 63.0,
+          "text": "Right",
+          "wordId": "ES2003a.B.words99"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.0,
+          "originalEnd": 63.0,
+          "text": ".",
+          "wordId": "ES2003a.B.words100"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.0,
+          "originalEnd": 63.15,
+          "text": "This",
+          "wordId": "ES2003a.B.words101"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.15,
+          "originalEnd": 63.27,
+          "text": "is",
+          "wordId": "ES2003a.B.words102"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.27,
+          "originalEnd": 63.37,
+          "text": "the",
+          "wordId": "ES2003a.B.words103"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.37,
+          "originalEnd": 63.71,
+          "text": "agenda",
+          "wordId": "ES2003a.B.words104"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.71,
+          "originalEnd": 63.82,
+          "text": "for",
+          "wordId": "ES2003a.B.words105"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 63.82,
+          "originalEnd": 64.16,
+          "text": "today's",
+          "wordId": "ES2003a.B.words106"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.16,
+          "originalEnd": 64.62,
+          "text": "meeting",
+          "wordId": "ES2003a.B.words107"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.62,
+          "originalEnd": 64.62,
+          "text": ".",
+          "wordId": "ES2003a.B.words108"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.62,
+          "originalEnd": 64.75,
+          "text": "As",
+          "wordId": "ES2003a.B.words109"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.75,
+          "originalEnd": 64.84,
+          "text": "you",
+          "wordId": "ES2003a.B.words110"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.84,
+          "originalEnd": 64.95,
+          "text": "can",
+          "wordId": "ES2003a.B.words111"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.95,
+          "originalEnd": 65.2,
+          "text": "see",
+          "wordId": "ES2003a.B.words112"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 65.2,
+          "originalEnd": 65.2,
+          "text": ",",
+          "wordId": "ES2003a.B.words113"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 65.2,
+          "originalEnd": 65.35,
+          "text": "w",
+          "wordId": "ES2003a.B.words114"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 65.35,
+          "originalEnd": 65.75,
+          "text": "opening",
+          "wordId": "ES2003a.B.words115"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 65.75,
+          "originalEnd": 65.75,
+          "text": ",",
+          "wordId": "ES2003a.B.words116"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 65.75,
+          "originalEnd": 66.39,
+          "text": "acquaintance",
+          "wordId": "ES2003a.B.words117"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 66.39,
+          "originalEnd": 66.39,
+          "text": ",",
+          "wordId": "ES2003a.B.words118"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 66.39,
+          "originalEnd": 66.62,
+          "text": "tool",
+          "wordId": "ES2003a.B.words119"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 66.62,
+          "originalEnd": 67.13,
+          "text": "training",
+          "wordId": "ES2003a.B.words120"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 67.13,
+          "originalEnd": 67.13,
+          "text": ",",
+          "wordId": "ES2003a.B.words121"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 67.13,
+          "originalEnd": 67.52,
+          "text": "project",
+          "wordId": "ES2003a.B.words122"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 67.52,
+          "originalEnd": 67.76,
+          "text": "plan",
+          "wordId": "ES2003a.B.words123"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 67.76,
+          "originalEnd": 68.45,
+          "text": "discussion",
+          "wordId": "ES2003a.B.words124"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 68.45,
+          "originalEnd": 68.45,
+          "text": ",",
+          "wordId": "ES2003a.B.words125"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 68.45,
+          "originalEnd": 68.75,
+          "text": "and",
+          "wordId": "ES2003a.B.words126"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 68.75,
+          "originalEnd": 70.17,
+          "text": "closing",
+          "wordId": "ES2003a.B.words127"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 70.17,
+          "originalEnd": 70.17,
+          "text": ".",
+          "wordId": "ES2003a.B.words128"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 70.17,
+          "originalEnd": 71.52,
+          "text": "Um",
+          "wordId": "ES2003a.B.words129"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 71.52,
+          "originalEnd": 71.52,
+          "text": ",",
+          "wordId": "ES2003a.B.words130"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 71.52,
+          "originalEnd": 71.63,
+          "text": "we",
+          "wordId": "ES2003a.B.words131"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 71.63,
+          "originalEnd": 71.97,
+          "text": "already",
+          "wordId": "ES2003a.B.words132"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 71.97,
+          "originalEnd": 72.14,
+          "text": "got",
+          "wordId": "ES2003a.B.words133"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 72.14,
+          "originalEnd": 72.19,
+          "text": "n",
+          "wordId": "ES2003a.B.words134"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 72.19,
+          "originalEnd": 72.4,
+          "text": "through",
+          "wordId": "ES2003a.B.words135"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 72.4,
+          "originalEnd": 72.82,
+          "text": "opening",
+          "wordId": "ES2003a.B.words136"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 72.82,
+          "originalEnd": 72.82,
+          "text": ",",
+          "wordId": "ES2003a.B.words137"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 72.82,
+          "originalEnd": 73.27,
+          "text": "and",
+          "wordId": "ES2003a.B.words138"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 73.27,
+          "originalEnd": 73.72,
+          "text": "partially",
+          "wordId": "ES2003a.B.words139"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 73.72,
+          "originalEnd": 73.92,
+          "text": "through",
+          "wordId": "ES2003a.B.words140"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 73.92,
+          "originalEnd": 75.83,
+          "text": "acquaintance",
+          "wordId": "ES2003a.B.words141"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 75.83,
+          "originalEnd": 75.83,
+          "text": ".",
+          "wordId": "ES2003a.B.words142"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 75.83,
+          "originalEnd": 76.26,
+          "text": "So",
+          "wordId": "ES2003a.B.words143"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 76.26,
+          "originalEnd": 76.26,
+          "text": ",",
+          "wordId": "ES2003a.B.words144"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 76.26,
+          "originalEnd": 76.48,
+          "text": "the",
+          "wordId": "ES2003a.B.words145"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 76.48,
+          "originalEnd": 76.81,
+          "text": "reason",
+          "wordId": "ES2003a.B.words146"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 76.81,
+          "originalEnd": 76.96,
+          "text": "we're",
+          "wordId": "ES2003a.B.words147"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 76.96,
+          "originalEnd": 77.51,
+          "text": "here",
+          "wordId": "ES2003a.B.words148"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 77.51,
+          "originalEnd": 77.51,
+          "text": ",",
+          "wordId": "ES2003a.B.words149"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 77.51,
+          "originalEnd": 77.61,
+          "text": "we're",
+          "wordId": "ES2003a.B.words150"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 77.61,
+          "originalEnd": 77.77,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words151"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 77.77,
+          "originalEnd": 78.07,
+          "text": "design",
+          "wordId": "ES2003a.B.words152"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.07,
+          "originalEnd": 78.11,
+          "text": "a",
+          "wordId": "ES2003a.B.words153"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.11,
+          "originalEnd": 78.2,
+          "text": "new",
+          "wordId": "ES2003a.B.words154"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.2,
+          "originalEnd": 78.48,
+          "text": "remote",
+          "wordId": "ES2003a.B.words155"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.48,
+          "originalEnd": 78.87,
+          "text": "control",
+          "wordId": "ES2003a.B.words156"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.87,
+          "originalEnd": 78.87,
+          "text": ",",
+          "wordId": "ES2003a.B.words157"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.87,
+          "originalEnd": 78.94,
+          "text": "as",
+          "wordId": "ES2003a.B.words158"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 78.94,
+          "originalEnd": 79.02,
+          "text": "you",
+          "wordId": "ES2003a.B.words159"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 79.02,
+          "originalEnd": 79.32,
+          "text": "probably",
+          "wordId": "ES2003a.B.words160"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 79.32,
+          "originalEnd": 79.52,
+          "text": "all",
+          "wordId": "ES2003a.B.words161"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 79.52,
+          "originalEnd": 81.4,
+          "text": "know",
+          "wordId": "ES2003a.B.words162"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 81.4,
+          "originalEnd": 81.4,
+          "text": ".",
+          "wordId": "ES2003a.B.words163"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 81.4,
+          "originalEnd": 81.67,
+          "text": "The",
+          "wordId": "ES2003a.B.words164"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 81.67,
+          "originalEnd": 81.93,
+          "text": "very",
+          "wordId": "ES2003a.B.words165"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 81.93,
+          "originalEnd": 82.22,
+          "text": "broad",
+          "wordId": "ES2003a.B.words166"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 82.22,
+          "originalEnd": 82.65,
+          "text": "overview",
+          "wordId": "ES2003a.B.words167"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 82.65,
+          "originalEnd": 82.77,
+          "text": "is",
+          "wordId": "ES2003a.B.words168"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 82.77,
+          "originalEnd": 83.23,
+          "text": "original",
+          "wordId": "ES2003a.B.words169"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 83.23,
+          "originalEnd": 83.23,
+          "text": ",",
+          "wordId": "ES2003a.B.words170"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 83.23,
+          "originalEnd": 83.84,
+          "text": "trendy",
+          "wordId": "ES2003a.B.words171"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 83.84,
+          "originalEnd": 83.84,
+          "text": ",",
+          "wordId": "ES2003a.B.words172"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 83.84,
+          "originalEnd": 83.98,
+          "text": "and",
+          "wordId": "ES2003a.B.words173"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 83.98,
+          "originalEnd": 85.24,
+          "text": "user-friendly",
+          "wordId": "ES2003a.B.words174"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.24,
+          "originalEnd": 85.24,
+          "text": ".",
+          "wordId": "ES2003a.B.words175"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.24,
+          "originalEnd": 85.48,
+          "text": "Course",
+          "wordId": "ES2003a.B.words176"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.48,
+          "originalEnd": 85.48,
+          "text": ",",
+          "wordId": "ES2003a.B.words177"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.48,
+          "originalEnd": 85.57,
+          "text": "we'll",
+          "wordId": "ES2003a.B.words178"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.57,
+          "originalEnd": 85.68,
+          "text": "have",
+          "wordId": "ES2003a.B.words179"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.68,
+          "originalEnd": 85.76,
+          "text": "to",
+          "wordId": "ES2003a.B.words180"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.76,
+          "originalEnd": 85.87,
+          "text": "go",
+          "wordId": "ES2003a.B.words181"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 85.87,
+          "originalEnd": 86.04,
+          "text": "into",
+          "wordId": "ES2003a.B.words182"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 86.04,
+          "originalEnd": 86.09,
+          "text": "a",
+          "wordId": "ES2003a.B.words183"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 86.09,
+          "originalEnd": 86.22,
+          "text": "bit",
+          "wordId": "ES2003a.B.words184"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 86.22,
+          "originalEnd": 86.53,
+          "text": "more",
+          "wordId": "ES2003a.B.words185"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 86.53,
+          "originalEnd": 87.44,
+          "text": "um",
+          "wordId": "ES2003a.B.words186"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 87.44,
+          "originalEnd": 87.91,
+          "text": "detail",
+          "wordId": "ES2003a.B.words187"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 87.91,
+          "originalEnd": 88.09,
+          "text": "than",
+          "wordId": "ES2003a.B.words188"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 88.09,
+          "originalEnd": 89.05,
+          "text": "that",
+          "wordId": "ES2003a.B.words189"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 89.05,
+          "originalEnd": 89.05,
+          "text": ",",
+          "wordId": "ES2003a.B.words190"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 89.05,
+          "originalEnd": 89.43,
+          "text": "but",
+          "wordId": "ES2003a.B.words191"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 89.43,
+          "originalEnd": 90.46,
+          "text": "uh",
+          "wordId": "ES2003a.B.words192"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 90.46,
+          "originalEnd": 90.88,
+          "text": "personally",
+          "wordId": "ES2003a.B.words194"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 90.88,
+          "originalEnd": 90.92,
+          "text": "I",
+          "wordId": "ES2003a.B.words195"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 90.92,
+          "originalEnd": 91.13,
+          "text": "think",
+          "wordId": "ES2003a.B.words196"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 91.13,
+          "originalEnd": 91.3,
+          "text": "that",
+          "wordId": "ES2003a.B.words197"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 91.3,
+          "originalEnd": 91.41,
+          "text": "the",
+          "wordId": "ES2003a.B.words198"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 91.41,
+          "originalEnd": 92.01,
+          "text": "original",
+          "wordId": "ES2003a.B.words199"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 92.01,
+          "originalEnd": 92.15,
+          "text": "is",
+          "wordId": "ES2003a.B.words200"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 92.15,
+          "originalEnd": 92.72,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words201"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 92.72,
+          "originalEnd": 92.9,
+          "text": "be",
+          "wordId": "ES2003a.B.words202"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 92.9,
+          "originalEnd": 92.95,
+          "text": "a",
+          "wordId": "ES2003a.B.words203"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 92.95,
+          "originalEnd": 93.61,
+          "text": "very",
+          "wordId": "ES2003a.B.words204"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 93.61,
+          "originalEnd": 93.97,
+          "text": "key",
+          "wordId": "ES2003a.B.words205"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 93.97,
+          "originalEnd": 94.46,
+          "text": "aspect",
+          "wordId": "ES2003a.B.words206"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 94.46,
+          "originalEnd": 94.55,
+          "text": "to",
+          "wordId": "ES2003a.B.words207"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 94.55,
+          "originalEnd": 94.71,
+          "text": "this",
+          "wordId": "ES2003a.B.words208"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 94.71,
+          "originalEnd": 95.87,
+          "text": "design",
+          "wordId": "ES2003a.B.words209"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 95.87,
+          "originalEnd": 95.87,
+          "text": ".",
+          "wordId": "ES2003a.B.words210"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 95.87,
+          "originalEnd": 96.2,
+          "text": "Um",
+          "wordId": "ES2003a.B.words211"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.2,
+          "originalEnd": 96.2,
+          "text": ",",
+          "wordId": "ES2003a.B.words212"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.2,
+          "originalEnd": 96.34,
+          "text": "there's",
+          "wordId": "ES2003a.B.words213"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.34,
+          "originalEnd": 96.39,
+          "text": "a",
+          "wordId": "ES2003a.B.words214"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.39,
+          "originalEnd": 96.53,
+          "text": "lot",
+          "wordId": "ES2003a.B.words215"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.53,
+          "originalEnd": 96.6,
+          "text": "of",
+          "wordId": "ES2003a.B.words216"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.6,
+          "originalEnd": 96.82,
+          "text": "remote",
+          "wordId": "ES2003a.B.words217"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 96.82,
+          "originalEnd": 97.17,
+          "text": "controls",
+          "wordId": "ES2003a.B.words218"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 97.17,
+          "originalEnd": 97.32,
+          "text": "out",
+          "wordId": "ES2003a.B.words219"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 97.32,
+          "originalEnd": 97.52,
+          "text": "there",
+          "wordId": "ES2003a.B.words220"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 97.52,
+          "originalEnd": 98.0,
+          "text": "anyway",
+          "wordId": "ES2003a.B.words221"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.0,
+          "originalEnd": 98.0,
+          "text": ",",
+          "wordId": "ES2003a.B.words222"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.0,
+          "originalEnd": 98.19,
+          "text": "so",
+          "wordId": "ES2003a.B.words223"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.19,
+          "originalEnd": 98.28,
+          "text": "we're",
+          "wordId": "ES2003a.B.words224"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.28,
+          "originalEnd": 98.41,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words225"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.41,
+          "originalEnd": 98.6,
+          "text": "need",
+          "wordId": "ES2003a.B.words226"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.6,
+          "originalEnd": 98.92,
+          "text": "something",
+          "wordId": "ES2003a.B.words227"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 98.92,
+          "originalEnd": 99.06,
+          "text": "that's",
+          "wordId": "ES2003a.B.words228"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 99.06,
+          "originalEnd": 99.25,
+          "text": "really",
+          "wordId": "ES2003a.B.words229"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 99.25,
+          "originalEnd": 99.41,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words230"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 99.41,
+          "originalEnd": 99.58,
+          "text": "set",
+          "wordId": "ES2003a.B.words231"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 99.58,
+          "originalEnd": 99.71,
+          "text": "it",
+          "wordId": "ES2003a.B.words232"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 99.71,
+          "originalEnd": 100.18,
+          "text": "apart",
+          "wordId": "ES2003a.B.words233"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 100.18,
+          "originalEnd": 100.18,
+          "text": ".",
+          "wordId": "ES2003a.B.words234"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 105.69,
+          "originalEnd": 105.94,
+          "text": "This",
+          "wordId": "ES2003a.B.words235"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 105.94,
+          "originalEnd": 106.05,
+          "text": "is",
+          "wordId": "ES2003a.B.words236"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 106.05,
+          "originalEnd": 106.22,
+          "text": "how",
+          "wordId": "ES2003a.B.words237"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 106.22,
+          "originalEnd": 106.45,
+          "text": "today",
+          "wordId": "ES2003a.B.words238"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 106.45,
+          "originalEnd": 106.78,
+          "text": "seems",
+          "wordId": "ES2003a.B.words239"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 106.78,
+          "originalEnd": 106.9,
+          "text": "to",
+          "wordId": "ES2003a.B.words240"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 106.9,
+          "originalEnd": 107.15,
+          "text": "be",
+          "wordId": "ES2003a.B.words241"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.15,
+          "originalEnd": 107.36,
+          "text": "going",
+          "wordId": "ES2003a.B.words242"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.36,
+          "originalEnd": 107.46,
+          "text": "to",
+          "wordId": "ES2003a.B.words243"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.46,
+          "originalEnd": 107.73,
+          "text": "work",
+          "wordId": "ES2003a.B.words244"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.73,
+          "originalEnd": 107.73,
+          "text": ".",
+          "wordId": "ES2003a.B.words245"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.73,
+          "originalEnd": 107.82,
+          "text": "We're",
+          "wordId": "ES2003a.B.words246"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.82,
+          "originalEnd": 107.96,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words247"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 107.96,
+          "originalEnd": 108.05,
+          "text": "have",
+          "wordId": "ES2003a.B.words248"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 108.05,
+          "originalEnd": 108.11,
+          "text": "the",
+          "wordId": "ES2003a.B.words249"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 108.11,
+          "originalEnd": 108.24,
+          "text": "three",
+          "wordId": "ES2003a.B.words250"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 108.24,
+          "originalEnd": 108.71,
+          "text": "kay",
+          "wordId": "ES2003a.B.words251"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 108.71,
+          "originalEnd": 109.27,
+          "text": "phases",
+          "wordId": "ES2003a.B.words252"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 109.27,
+          "originalEnd": 109.27,
+          "text": ",",
+          "wordId": "ES2003a.B.words253"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 109.27,
+          "originalEnd": 109.59,
+          "text": "as",
+          "wordId": "ES2003a.B.words254"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 109.59,
+          "originalEnd": 109.81,
+          "text": "you've",
+          "wordId": "ES2003a.B.words255"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 109.81,
+          "originalEnd": 110.08,
+          "text": "probably",
+          "wordId": "ES2003a.B.words256"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.08,
+          "originalEnd": 110.36,
+          "text": "already",
+          "wordId": "ES2003a.B.words257"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.36,
+          "originalEnd": 110.48,
+          "text": "been",
+          "wordId": "ES2003a.B.words258"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.48,
+          "originalEnd": 110.87,
+          "text": "told",
+          "wordId": "ES2003a.B.words259"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.87,
+          "originalEnd": 110.87,
+          "text": ",",
+          "wordId": "ES2003a.B.words260"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.87,
+          "originalEnd": 110.94,
+          "text": "the",
+          "wordId": "ES2003a.B.words261"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 110.94,
+          "originalEnd": 111.37,
+          "text": "functional",
+          "wordId": "ES2003a.B.words262"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 111.37,
+          "originalEnd": 111.37,
+          "text": ",",
+          "wordId": "ES2003a.B.words263"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 111.37,
+          "originalEnd": 111.85,
+          "text": "architectural",
+          "wordId": "ES2003a.B.words264"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 111.85,
+          "originalEnd": 111.85,
+          "text": ",",
+          "wordId": "ES2003a.B.words265"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 111.85,
+          "originalEnd": 111.96,
+          "text": "and",
+          "wordId": "ES2003a.B.words266"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 111.96,
+          "originalEnd": 112.04,
+          "text": "the",
+          "wordId": "ES2003a.B.words267"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 112.04,
+          "originalEnd": 112.43,
+          "text": "detailed",
+          "wordId": "ES2003a.B.words268"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 112.43,
+          "originalEnd": 113.81,
+          "text": "design",
+          "wordId": "ES2003a.B.words269"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.81,
+          "originalEnd": 113.81,
+          "text": ".",
+          "wordId": "ES2003a.B.words270"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.81,
+          "originalEnd": 114.5,
+          "text": "Um",
+          "wordId": "ES2003a.B.words271"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 119.1,
+          "originalEnd": 119.36,
+          "text": "First",
+          "wordId": "ES2003a.B.words273"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 119.36,
+          "originalEnd": 119.51,
+          "text": "one's",
+          "wordId": "ES2003a.B.words274"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 119.51,
+          "originalEnd": 119.69,
+          "text": "gonna",
+          "wordId": "ES2003a.B.words275"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 119.69,
+          "originalEnd": 119.79,
+          "text": "be",
+          "wordId": "ES2003a.B.words276"
+        }
+      ]
+    },
+    {
+      "file": "ES2003a-180.wav",
+      "sourceUrl": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2003a/audio/ES2003a.Mix-Headset.wav",
+      "sourceStartSeconds": 180,
+      "durationSeconds": 60,
+      "sha256": "c1d082636cc40497e5f71d21588a5d4a63e5b21133602126fd0317b299ff8513",
+      "words": [
+        {
+          "speaker": "C",
+          "originalStart": 212.3,
+          "originalEnd": 212.6,
+          "text": "'Kay",
+          "wordId": "ES2003a.C.words51"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 212.6,
+          "originalEnd": 212.6,
+          "text": ",",
+          "wordId": "ES2003a.C.words52"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 212.6,
+          "originalEnd": 213.05,
+          "text": "so",
+          "wordId": "ES2003a.C.words53"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 213.05,
+          "originalEnd": 213.21,
+          "text": "it's",
+          "wordId": "ES2003a.C.words54"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 213.21,
+          "originalEnd": 213.5,
+          "text": "not",
+          "wordId": "ES2003a.C.words55"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 213.5,
+          "originalEnd": 213.6,
+          "text": "the",
+          "wordId": "ES2003a.C.words56"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 213.6,
+          "originalEnd": 213.95,
+          "text": "best",
+          "wordId": "ES2003a.C.words57"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 213.95,
+          "originalEnd": 214.25,
+          "text": "picture",
+          "wordId": "ES2003a.C.words58"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 214.25,
+          "originalEnd": 214.31,
+          "text": "in",
+          "wordId": "ES2003a.C.words59"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 214.31,
+          "originalEnd": 214.38,
+          "text": "the",
+          "wordId": "ES2003a.C.words60"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 214.38,
+          "originalEnd": 214.73,
+          "text": "world",
+          "wordId": "ES2003a.C.words61"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 214.73,
+          "originalEnd": 214.73,
+          "text": ".",
+          "wordId": "ES2003a.C.words62"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 216.03,
+          "originalEnd": 216.26,
+          "text": "Here",
+          "wordId": "ES2003a.C.words64"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 216.26,
+          "originalEnd": 216.36,
+          "text": "we",
+          "wordId": "ES2003a.C.words65"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 216.36,
+          "originalEnd": 216.51,
+          "text": "have",
+          "wordId": "ES2003a.C.words66"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 216.51,
+          "originalEnd": 216.64,
+          "text": "an",
+          "wordId": "ES2003a.C.words67"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 216.64,
+          "originalEnd": 217.16,
+          "text": "elephant",
+          "wordId": "ES2003a.C.words68"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 217.16,
+          "originalEnd": 217.16,
+          "text": ".",
+          "wordId": "ES2003a.C.words69"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 218.2,
+          "originalEnd": 218.57,
+          "text": "First",
+          "wordId": "ES2003a.C.words70"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 218.57,
+          "originalEnd": 219.31,
+          "text": "point",
+          "wordId": "ES2003a.C.words71"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 219.31,
+          "originalEnd": 219.31,
+          "text": ",",
+          "wordId": "ES2003a.C.words72"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 219.31,
+          "originalEnd": 219.58,
+          "text": "begins",
+          "wordId": "ES2003a.C.words73"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 219.58,
+          "originalEnd": 219.69,
+          "text": "with",
+          "wordId": "ES2003a.C.words74"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 219.69,
+          "originalEnd": 219.82,
+          "text": "an",
+          "wordId": "ES2003a.C.words75"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 219.82,
+          "originalEnd": 220.62,
+          "text": "E_",
+          "wordId": "ES2003a.C.words76"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 220.62,
+          "originalEnd": 220.62,
+          "text": ",",
+          "wordId": "ES2003a.C.words77"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 220.62,
+          "originalEnd": 220.9,
+          "text": "same",
+          "wordId": "ES2003a.C.words78"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 220.9,
+          "originalEnd": 221.04,
+          "text": "like",
+          "wordId": "ES2003a.C.words79"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 221.04,
+          "originalEnd": 223.11,
+          "text": "Ebenezer",
+          "wordId": "ES2003a.C.words80"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 223.11,
+          "originalEnd": 223.11,
+          "text": ".",
+          "wordId": "ES2003a.C.words81"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 223.11,
+          "originalEnd": 223.68,
+          "text": "Also",
+          "wordId": "ES2003a.C.words82"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 223.68,
+          "originalEnd": 223.68,
+          "text": ",",
+          "wordId": "ES2003a.C.words83"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 223.68,
+          "originalEnd": 224.55,
+          "text": "elephants",
+          "wordId": "ES2003a.C.words84"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 224.55,
+          "originalEnd": 224.74,
+          "text": "have",
+          "wordId": "ES2003a.C.words85"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 224.74,
+          "originalEnd": 224.79,
+          "text": "a",
+          "wordId": "ES2003a.C.words86"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 224.79,
+          "originalEnd": 225.01,
+          "text": "very",
+          "wordId": "ES2003a.C.words87"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 225.01,
+          "originalEnd": 225.14,
+          "text": "good",
+          "wordId": "ES2003a.C.words88"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 225.14,
+          "originalEnd": 225.8,
+          "text": "memory",
+          "wordId": "ES2003a.C.words89"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 225.8,
+          "originalEnd": 225.8,
+          "text": ",",
+          "wordId": "ES2003a.C.words90"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 225.8,
+          "originalEnd": 226.04,
+          "text": "much",
+          "wordId": "ES2003a.C.words91"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 226.04,
+          "originalEnd": 226.17,
+          "text": "like",
+          "wordId": "ES2003a.C.words92"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 226.17,
+          "originalEnd": 227.52,
+          "text": "myself",
+          "wordId": "ES2003a.C.words93"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 227.52,
+          "originalEnd": 227.52,
+          "text": ",",
+          "wordId": "ES2003a.C.words94"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 227.52,
+          "originalEnd": 227.64,
+          "text": "and",
+          "wordId": "ES2003a.C.words95"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 227.64,
+          "originalEnd": 227.68,
+          "text": "I",
+          "wordId": "ES2003a.C.words96"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 227.68,
+          "originalEnd": 227.95,
+          "text": "can't",
+          "wordId": "ES2003a.C.words97"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 227.95,
+          "originalEnd": 228.78,
+          "text": "remember",
+          "wordId": "ES2003a.C.words98"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 228.78,
+          "originalEnd": 229.0,
+          "text": "back",
+          "wordId": "ES2003a.C.words99"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.0,
+          "originalEnd": 229.09,
+          "text": "when",
+          "wordId": "ES2003a.C.words100"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.09,
+          "originalEnd": 229.14,
+          "text": "I",
+          "wordId": "ES2003a.C.words101"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.14,
+          "originalEnd": 229.3,
+          "text": "used",
+          "wordId": "ES2003a.C.words102"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.3,
+          "originalEnd": 229.38,
+          "text": "to",
+          "wordId": "ES2003a.C.words103"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.38,
+          "originalEnd": 229.49,
+          "text": "live",
+          "wordId": "ES2003a.C.words104"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.49,
+          "originalEnd": 229.58,
+          "text": "back",
+          "wordId": "ES2003a.C.words105"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.58,
+          "originalEnd": 229.64,
+          "text": "in",
+          "wordId": "ES2003a.C.words106"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 229.64,
+          "originalEnd": 230.06,
+          "text": "Nigeria",
+          "wordId": "ES2003a.C.words107"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.06,
+          "originalEnd": 230.06,
+          "text": ",",
+          "wordId": "ES2003a.C.words108"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.06,
+          "originalEnd": 230.45,
+          "text": "but",
+          "wordId": "ES2003a.C.words109"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.45,
+          "originalEnd": 230.53,
+          "text": "I",
+          "wordId": "ES2003a.C.words110"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.53,
+          "originalEnd": 230.77,
+          "text": "think",
+          "wordId": "ES2003a.C.words111"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.77,
+          "originalEnd": 230.83,
+          "text": "I",
+          "wordId": "ES2003a.C.words112"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.83,
+          "originalEnd": 230.99,
+          "text": "used",
+          "wordId": "ES2003a.C.words113"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 230.99,
+          "originalEnd": 231.08,
+          "text": "to",
+          "wordId": "ES2003a.C.words114"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 231.08,
+          "originalEnd": 231.72,
+          "text": "have",
+          "wordId": "ES2003a.C.words115"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 231.72,
+          "originalEnd": 231.81,
+          "text": "a",
+          "wordId": "ES2003a.C.words116"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 231.81,
+          "originalEnd": 232.38,
+          "text": "pet",
+          "wordId": "ES2003a.C.words117"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 232.38,
+          "originalEnd": 232.79,
+          "text": "elephant",
+          "wordId": "ES2003a.C.words118"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 232.79,
+          "originalEnd": 232.79,
+          "text": ".",
+          "wordId": "ES2003a.C.words119"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 234.6,
+          "originalEnd": 234.76,
+          "text": "So",
+          "wordId": "ES2003a.C.words120"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 234.76,
+          "originalEnd": 235.1,
+          "text": "elephants",
+          "wordId": "ES2003a.C.words121"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 235.1,
+          "originalEnd": 235.14,
+          "text": "are",
+          "wordId": "ES2003a.C.words122"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 235.14,
+          "originalEnd": 235.65,
+          "text": "big",
+          "wordId": "ES2003a.C.words123"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 235.65,
+          "originalEnd": 235.65,
+          "text": ",",
+          "wordId": "ES2003a.C.words124"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 235.65,
+          "originalEnd": 236.17,
+          "text": "strong",
+          "wordId": "ES2003a.C.words125"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 236.17,
+          "originalEnd": 236.33,
+          "text": "and",
+          "wordId": "ES2003a.C.words126"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 236.33,
+          "originalEnd": 237.11,
+          "text": "gentle",
+          "wordId": "ES2003a.C.words127"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.11,
+          "originalEnd": 237.11,
+          "text": ",",
+          "wordId": "ES2003a.C.words128"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.11,
+          "originalEnd": 237.23,
+          "text": "and",
+          "wordId": "ES2003a.C.words129"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.23,
+          "originalEnd": 237.29,
+          "text": "they",
+          "wordId": "ES2003a.C.words130"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.29,
+          "originalEnd": 237.52,
+          "text": "have",
+          "wordId": "ES2003a.C.words131"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.52,
+          "originalEnd": 237.76,
+          "text": "great",
+          "wordId": "ES2003a.C.words132"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 237.76,
+          "originalEnd": 238.76,
+          "text": "memories",
+          "wordId": "ES2003a.C.words133"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 238.76,
+          "originalEnd": 238.76,
+          "text": ",",
+          "wordId": "ES2003a.C.words134"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 238.76,
+          "originalEnd": 238.88,
+          "text": "and",
+          "wordId": "ES2003a.C.words135"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 238.88,
+          "originalEnd": 238.94,
+          "text": "they",
+          "wordId": "ES2003a.C.words136"
+        },
+        {
+          "speaker": "C",
+          "originalStart": 238.94,
+          "originalEnd": 239.89,
+          "text": "begin",
+          "wordId": "ES2003a.C.words137"
+        }
+      ]
+    }
+  ],
+  "sourceAudioSha256": "41cf861afafc20e70061c6cc82b2cb1c620d630be6d13361da928f04fc00beea"
+}

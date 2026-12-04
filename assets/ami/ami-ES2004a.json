@@ -1,0 +1,189 @@
+{
+  "id": "ami-ES2004a",
+  "title": "AMI ES2004a \u2014 real human meeting",
+  "kind": "Public human-speech test case",
+  "summary": "Two fixed continuous60-second excerpts from one real AMI meeting. Human reference text, not AWS transcription. No synthetic voices. Source and timestamp review test; no independently labelled contradictions.",
+  "sources": [
+    {
+      "id": "ES2004a-060",
+      "title": "ES2004a human meeting excerpt 1:00\u20132:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2004a/audio/ES2004a.Mix-Headset.wav"
+    },
+    {
+      "id": "ES2004a-180",
+      "title": "ES2004a human meeting excerpt 3:00\u20134:00",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4.0. Continuous original human speech, mono16kHz conversion. Human corpus reference transcript; AWS transcription not yet run.",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2004a/audio/ES2004a.Mix-Headset.wav"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ES2004a-060",
+      "label": "ES2004a \u2014 minute 1 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2004a-060",
+      "segments": [
+        {
+          "start": 3.81,
+          "end": 6.33,
+          "cue": "00:03 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Okay. Yep, yep.",
+          "claims": []
+        },
+        {
+          "start": 11.95,
+          "end": 12.06,
+          "cue": "00:11 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Okay.",
+          "claims": []
+        },
+        {
+          "start": 20.49,
+          "end": 27.87,
+          "cue": "00:20 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Okay. Hello everybody. Um I'm Sarah, the Project Manager",
+          "claims": []
+        },
+        {
+          "start": 20.5,
+          "end": 21.66,
+          "cue": "00:20 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Tu tu tu tu",
+          "claims": []
+        },
+        {
+          "start": 23.22,
+          "end": 24.03,
+          "cue": "00:23 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Hi, good morning.",
+          "claims": []
+        },
+        {
+          "start": 27.87,
+          "end": 34.62,
+          "cue": "00:27 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "and this is our first meeting, surprisingly enough. Okay, this is our agenda, um",
+          "claims": []
+        },
+        {
+          "start": 35.68,
+          "end": 43.05,
+          "cue": "00:35 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "we will do some stuff, get to know each other a bit better to feel more comfortable with each other. Um then we'll",
+          "claims": []
+        },
+        {
+          "start": 43.05,
+          "end": 50.47,
+          "cue": "00:43 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "go do tool training, talk about the project plan, discuss our own ideas and everything",
+          "claims": []
+        },
+        {
+          "start": 50.47,
+          "end": 55.89,
+          "cue": "00:50 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "um and we've got twenty five minutes to do that, as far as I can understand.",
+          "claims": []
+        },
+        {
+          "start": 57.62,
+          "end": 59.92,
+          "cue": "00:57 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Now, we're developing a remote control",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "ES2004a-180",
+      "label": "ES2004a \u2014 minute 3 (WAV)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Human audio (WAV) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ES2004a-180",
+      "segments": [
+        {
+          "start": 0.33,
+          "end": 5.8,
+          "cue": "00:00 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "um sum up the characteristics of that animal. So",
+          "claims": []
+        },
+        {
+          "start": 8.28,
+          "end": 8.43,
+          "cue": "00:08 \u00b7 AMI A",
+          "speaker": "AMI speaker A",
+          "text": "Oops.",
+          "claims": []
+        },
+        {
+          "start": 8.83,
+          "end": 12.93,
+          "cue": "00:08 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "Okay, I'll leave space for everyone else. Um",
+          "claims": []
+        },
+        {
+          "start": 31.46,
+          "end": 31.97,
+          "cue": "00:31 \u00b7 AMI B",
+          "speaker": "AMI speaker B",
+          "text": "What's missing?",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "amiSample": true,
+    "sampleVersion": 1,
+    "extractions": [
+      {
+        "sourceId": "ES2004a-060",
+        "engine": "ami-human-reference",
+        "sha256": "799404a007d014320f8cff9f554e8ccb2f6908b99622e5772ceb881d52356aeb"
+      },
+      {
+        "sourceId": "ES2004a-180",
+        "engine": "ami-human-reference",
+        "sha256": "71db23fcf3db8b68c73685a1b60c0935d99721cdede057c1b78acc8e21b1aeef"
+      }
+    ],
+    "amiMedia": [
+      {
+        "statementId": "ES2004a-060",
+        "file": "ES2004a-060.wav",
+        "sha256": "799404a007d014320f8cff9f554e8ccb2f6908b99622e5772ceb881d52356aeb",
+        "reference": "ES2004a-060-reference.txt",
+        "originalStartSeconds": 60,
+        "durationSeconds": 60
+      },
+      {
+        "statementId": "ES2004a-180",
+        "file": "ES2004a-180.wav",
+        "sha256": "71db23fcf3db8b68c73685a1b60c0935d99721cdede057c1b78acc8e21b1aeef",
+        "reference": "ES2004a-180-reference.txt",
+        "originalStartSeconds": 180,
+        "durationSeconds": 60
+      }
+    ],
+    "transcriptBasis": "AMI human corpus reference; fresh AWS output pending",
+    "testWindowSelection": "Fixed original meeting seconds60\u2013120 and180\u2013240, selected before any model run",
+    "draft": false
+  }
+}

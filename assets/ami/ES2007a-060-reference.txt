@@ -1,0 +1,14 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+0.35–0.96 AMI speaker D: Okay.
+4.59–4.99 AMI speaker B: Okay.
+9.39–11.19 AMI speaker D: Keeps coming off. 'S fiddly.
+22.23–22.36 AMI speaker A: Hmm.
+29.47–30.07 AMI speaker D: Right.
+30.06–31.92 AMI speaker A: How do we sta wa how do we start?
+33.95–34.82 AMI speaker A: Does anybody know?
+36.87–37.68 AMI speaker D: Oh, another one.
+47.15–48.41 AMI speaker A: So that's this
+51.29–53.80 AMI speaker A: Oh okay, right.
+52.84–55.24 AMI speaker B: Are we free to take notes uh
+57.22–57.52 AMI speaker B: Okay.

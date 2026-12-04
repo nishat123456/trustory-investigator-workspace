@@ -9,7 +9,7 @@
   // so rehearsing the demo can never modify reviews saved in the normal workspace.
   const params = new URLSearchParams(location.search);
   const demoWorkspace = params.get('workspace') === 'demo';
-  const storageKey = params.get('workspace') === 'human' ? 'trustory-human-workspace-v1' : params.get('workspace') === 'tests' ? 'trustory-tests-workspace-v1' : demoWorkspace ? 'trustory-demo-workspace-v1' : 'trustory-review-v3';
+  const storageKey = params.get('workspace') === 'ami-tests' ? 'trustory-ami-ten-v1' : params.get('workspace') === 'ami-live' ? 'trustory-ami-live-'+params.get('run') : params.get('workspace') === 'human' ? 'trustory-human-workspace-v1' : params.get('workspace') === 'tests' ? 'trustory-tests-workspace-v1' : demoWorkspace ? 'trustory-demo-workspace-v1' : 'trustory-review-v3';
   const thresholdKey = 'trustory-confidence-threshold';
   let threshold = Number(localStorage.getItem(thresholdKey)) || 0.9;
   if (demoWorkspace) document.documentElement.dataset.workspace = 'demo';
@@ -348,7 +348,7 @@
   C.updateEvidence=(caseId,id,patch)=>{const e=localEvidence.find(e=>e.id===id&&e.caseId===caseId);if(!e)throw new Error('Unknown evidence.');Object.assign(e,patch);pushAudit(caseId,`Evidence ${e.filename}: ${e.status}`);persist();document.dispatchEvent(new CustomEvent('trustory:evidence',{detail:{caseId}}));};
   C.storageKey = storageKey;
   C.isDemoWorkspace = demoWorkspace;
-  C.isHumanWorkspace = params.get('workspace') === 'human';
+  C.isHumanWorkspace = ['human','ami-tests','ami-live'].includes(params.get('workspace'));
   C.state = () => ({cases, reviews, activeId, localEvidence, persistenceOkay});
   C.selectCase = id => { if (!cases.some(c => c.id === id) || id === activeId) return; activeId = id; selectedId = current().statements[0]?.id; referenceContext = null; render(); };
   C.decide = (caseId, findingId, value) => {

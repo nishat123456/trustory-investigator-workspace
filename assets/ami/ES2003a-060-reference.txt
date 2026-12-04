@@ -1,0 +1,11 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+2.12–8.75 AMI speaker B: Right. This is the agenda for today's meeting. As you can see, w opening, acquaintance, tool training, project plan discussion, and
+8.75–16.48 AMI speaker B: closing. Um, we already got n through opening, and partially through acquaintance. So, the
+16.48–23.98 AMI speaker B: reason we're here, we're gonna design a new remote control, as you probably all know. The very broad overview is original, trendy, and
+23.98–31.41 AMI speaker B: user-friendly. Course, we'll have to go into a bit more um detail than that, but uh personally I think that the
+31.41–39.41 AMI speaker B: original is gonna be a very key aspect to this design. Um, there's a lot of remote controls out there anyway, so we're gonna need something that's really gonna
+39.41–40.18 AMI speaker B: set it apart.
+45.69–52.43 AMI speaker B: This is how today seems to be going to work. We're gonna have the three kay phases, as you've probably already been told, the functional, architectural, and the detailed
+52.43–54.50 AMI speaker B: design. Um
+59.10–59.79 AMI speaker B: First one's gonna be

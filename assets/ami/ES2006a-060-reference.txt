@@ -1,0 +1,13 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+0.43–8.34 AMI speaker C: the whiteboard over there. Um then we need to go through the specifics
+8.34–15.56 AMI speaker C: of our project plan um and discuss come up with some preliminary ideas about it.
+16.88–22.58 AMI speaker C: And then that's it. So we've got twenty five minutes to do that, that's until eleven twenty five.
+25.17–28.73 AMI speaker C: S so any any questions? Is i
+26.50–26.98 AMI speaker A: so sh
+29.30–30.22 AMI speaker D: Not at this point.
+30.07–31.36 AMI speaker C: not at this point.
+34.72–41.98 AMI speaker C: So this is our project. What we're aiming to do is to create a new remote control for a
+41.98–49.51 AMI speaker C: television. Um we want it to be something original, something
+49.51–57.29 AMI speaker C: trendy and also something user friendly, so it has to be quite intuitive that people are able to
+57.29–58.84 AMI speaker C: use this product.

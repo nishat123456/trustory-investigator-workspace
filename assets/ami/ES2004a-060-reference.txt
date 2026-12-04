@@ -1,0 +1,12 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+3.81–6.33 AMI speaker A: Okay. Yep, yep.
+11.95–12.06 AMI speaker A: Okay.
+20.49–27.87 AMI speaker B: Okay. Hello everybody. Um I'm Sarah, the Project Manager
+20.50–21.66 AMI speaker A: Tu tu tu tu
+23.22–24.03 AMI speaker A: Hi, good morning.
+27.87–34.62 AMI speaker B: and this is our first meeting, surprisingly enough. Okay, this is our agenda, um
+35.68–43.05 AMI speaker B: we will do some stuff, get to know each other a bit better to feel more comfortable with each other. Um then we'll
+43.05–50.47 AMI speaker B: go do tool training, talk about the project plan, discuss our own ideas and everything
+50.47–55.89 AMI speaker B: um and we've got twenty five minutes to do that, as far as I can understand.
+57.62–59.92 AMI speaker B: Now, we're developing a remote control

@@ -1,12 +1,12 @@
 # TruStory human-recording demonstration: 15 minutes
 
-Use http://127.0.0.1:4197/index.html?workspace=human&case=ami-EN2002a. Start the server with PORT=4197 npm start. This separate workspace contains three real AMI meetings and no robot voices. EN2002a has real video and six edited WAV recordings are available across the three meetings. The older ten-case synthetic regression workspace and /experience contain synthetic voices; do not use their recordings for this demo.
+Use http://127.0.0.1:4197/index.html?workspace=ami-tests. Start the server with PORT=4197 npm start. This separate workspace contains ten distinct real AMI meeting sessions and no robot voices. EN2002a has real video and 20humanWAVrecordings are available across the ten meetings. The older ten-case synthetic regression workspace and /experience contain synthetic voices; do not use their recordings for this demo.
 
 ## Before presenting
 - Open Statements & Interviews and confirm the MP4 actually plays with sound. Test the headset and distant-microphone audio too.
 - Complete Hub AWS SSO and verify Connected. The previously requested12hour sign-in duration remains unconfirmed until actual granted expiry is checked; only Hub-admin settings can control it.
 - Video text is currently AMI human reference, not AWS output. Audio examples have captured AWS transcripts. Say which is being shown.
-- Prepare fresh AMI transcription creates a new empty case with one MP4 and two WAVs. Select just the MP4 and explicitly Process it to demonstrate fresh transcription; new AWS charges apply. Do not process all three merely for the presentation.
+- Prepare fresh AMI transcription opens a separate fresh-processing workspace with one MP4 and two WAVs. Select just the MP4 and explicitly Process it to demonstrate fresh transcription; new AWS charges apply. Do not process all three merely for the presentation.
 - Keep the existing human recording case ready in another product tab as fallback; do not wait on an empty screen for AWS. Reference facts must not be passed to the model as expected answers.
 
 ## Timed presentation
@@ -20,4 +20,4 @@ Use http://127.0.0.1:4197/index.html?workspace=human&case=ami-EN2002a. Start the
 |13:00–15:00|Questions|Explain captured vs fresh results, timestamps, anonymous speaker labels and boundaries.|
 
 ## Provenance and limits
-AMI Meeting Corpus, University of Edinburgh and AMI Consortium; CC BY4.0. Official source https://groups.inf.ed.ac.uk/ami/download/. Video uses original05:11–06:11 with matching audio; clip-relative timestamps subtract311seconds. Existing WAVs concatenate selected non-overlapping utterances with inserted silence, so their timelines differ from the continuous video. Corpus word annotations are the video reference; boundary-crossing words are omitted. This is a meeting, not interrogation footage or a labelled contradiction benchmark. Do not call the three meetings ten independent real cases. The ten authored synthetic scenarios remain separate development fixtures.
+AMI Meeting Corpus, University of Edinburgh and AMI Consortium; CC BY4.0. Official source https://groups.inf.ed.ac.uk/ami/download/. Video uses original05:11–06:11 with matching audio; clip-relative timestamps subtract311seconds. Existing WAVs concatenate selected non-overlapping utterances with inserted silence, so their timelines differ from the continuous video. Corpus word annotations are the video reference; boundary-crossing words are omitted. This is a meeting, not interrogation footage or a labelled contradiction benchmark. The ten sessions can share participants; do not call them ten independent participant groups. The ten authored synthetic scenarios remain separate development fixtures.

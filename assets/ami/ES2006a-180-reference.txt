@@ -1,0 +1,13 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 180–240. Clip-relative timestamps; overlapping speech may occur.
+
+1.63–8.11 AMI speaker C: Um and then the detailed design will come after that. We'll pull it all together.
+8.69–16.01 AMI speaker A: I'm a bit confused about uh what's the difference between the functional design and conceptual design? Uh i is it just
+16.01–19.12 AMI speaker A: uh more detail, uh as I understand it?
+19.01–24.32 AMI speaker C: I think it th w we're talking the the functional design is more your
+25.82–33.34 AMI speaker C: um area of things where you'll be we want to look at what functions we need in the remote control and what what
+32.63–32.97 AMI speaker A: Right.
+33.34–40.94 AMI speaker C: specific things it it has to do but the conceptual design is um perhaps bigger than that and includes
+40.94–45.83 AMI speaker C: the how people are going to use it and and that kind of thing.
+41.67–43.18 AMI speaker A: How how it will be done.
+47.37–54.91 AMI speaker A: So whe where do we identify the components of our uh product? Uh I think it's it's in the
+54.91–59.85 AMI speaker A: conceptual design phase that we identify the it's in the conceptual design phase that we

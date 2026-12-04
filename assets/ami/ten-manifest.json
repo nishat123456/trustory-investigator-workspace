@@ -1,0 +1,76 @@
+{
+  "dataset": "AMI ten-meeting test workspace",
+  "license": "CC BY4.0",
+  "cases": [
+    {
+      "id": "ami-EN2002a",
+      "meeting": "EN2002a",
+      "sources": 3,
+      "video": true,
+      "transcriptBasis": "CapturedAWSaudio;humanreferencevideo"
+    },
+    {
+      "id": "ami-EN2002b",
+      "meeting": "EN2002b",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "CapturedAWSaudio"
+    },
+    {
+      "id": "ami-EN2002c",
+      "meeting": "EN2002c",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "CapturedAWSaudio"
+    },
+    {
+      "id": "ami-ES2002a",
+      "meeting": "ES2002a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2003a",
+      "meeting": "ES2003a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2004a",
+      "meeting": "ES2004a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2005a",
+      "meeting": "ES2005a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2006a",
+      "meeting": "ES2006a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2007a",
+      "meeting": "ES2007a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    },
+    {
+      "id": "ami-ES2008a",
+      "meeting": "ES2008a",
+      "sources": 2,
+      "video": false,
+      "transcriptBasis": "AMI human corpus reference; fresh AWS output pending"
+    }
+  ]
+}

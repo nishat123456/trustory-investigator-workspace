@@ -1,0 +1,1315 @@
+{
+  "meeting": "ES2007a",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "AMI Meeting Corpus, University of Edinburgh and AMI Consortium",
+  "modifications": "Continuous time crops; mono16kHzPCM WAV; display punctuation normalized; boundary-crossing words omitted; original annotation word IDs retained.",
+  "clips": [
+    {
+      "file": "ES2007a-060.wav",
+      "sourceUrl": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2007a/audio/ES2007a.Mix-Headset.wav",
+      "sourceStartSeconds": 60,
+      "durationSeconds": 60,
+      "sha256": "4c25c44d0b211020b40e168bb003a23312acd9ae8f5264e6fea9e7144ff1c582",
+      "words": [
+        {
+          "speaker": "D",
+          "originalStart": 60.35,
+          "originalEnd": 60.96,
+          "text": "Okay",
+          "wordId": "ES2007a.D.words8"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 60.96,
+          "originalEnd": 60.96,
+          "text": ".",
+          "wordId": "ES2007a.D.words9"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.59,
+          "originalEnd": 64.99,
+          "text": "Okay",
+          "wordId": "ES2007a.B.words31"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 64.99,
+          "originalEnd": 64.99,
+          "text": ".",
+          "wordId": "ES2007a.B.words32"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 69.39,
+          "originalEnd": 69.6,
+          "text": "Keeps",
+          "wordId": "ES2007a.D.words10"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 69.6,
+          "originalEnd": 69.93,
+          "text": "coming",
+          "wordId": "ES2007a.D.words11"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 69.93,
+          "originalEnd": 70.39,
+          "text": "off",
+          "wordId": "ES2007a.D.words12"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 70.39,
+          "originalEnd": 70.39,
+          "text": ".",
+          "wordId": "ES2007a.D.words13"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 70.39,
+          "originalEnd": 70.51,
+          "text": "'S",
+          "wordId": "ES2007a.D.words14"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 70.51,
+          "originalEnd": 71.19,
+          "text": "fiddly",
+          "wordId": "ES2007a.D.words15"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 71.19,
+          "originalEnd": 71.19,
+          "text": ".",
+          "wordId": "ES2007a.D.words16"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 82.23,
+          "originalEnd": 82.36,
+          "text": "Hmm",
+          "wordId": "ES2007a.A.words6"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 82.36,
+          "originalEnd": 82.36,
+          "text": ".",
+          "wordId": "ES2007a.A.words7"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 89.47,
+          "originalEnd": 90.07,
+          "text": "Right",
+          "wordId": "ES2007a.D.words18"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 90.06,
+          "originalEnd": 90.12,
+          "text": "How",
+          "wordId": "ES2007a.A.words9"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 90.07,
+          "originalEnd": 90.07,
+          "text": ".",
+          "wordId": "ES2007a.D.words19"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 90.12,
+          "originalEnd": 90.25,
+          "text": "do",
+          "wordId": "ES2007a.A.words10"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 90.25,
+          "originalEnd": 90.33,
+          "text": "we",
+          "wordId": "ES2007a.A.words11"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 90.33,
+          "originalEnd": 90.85,
+          "text": "sta",
+          "wordId": "ES2007a.A.words12"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 90.85,
+          "originalEnd": 91.17,
+          "text": "wa",
+          "wordId": "ES2007a.A.words13"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 91.17,
+          "originalEnd": 91.32,
+          "text": "how",
+          "wordId": "ES2007a.A.words14"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 91.32,
+          "originalEnd": 91.43,
+          "text": "do",
+          "wordId": "ES2007a.A.words15"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 91.43,
+          "originalEnd": 91.53,
+          "text": "we",
+          "wordId": "ES2007a.A.words16"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 91.53,
+          "originalEnd": 91.92,
+          "text": "start",
+          "wordId": "ES2007a.A.words17"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 91.92,
+          "originalEnd": 91.92,
+          "text": "?",
+          "wordId": "ES2007a.A.words18"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 93.95,
+          "originalEnd": 94.09,
+          "text": "Does",
+          "wordId": "ES2007a.A.words19"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 94.09,
+          "originalEnd": 94.47,
+          "text": "anybody",
+          "wordId": "ES2007a.A.words20"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 94.47,
+          "originalEnd": 94.82,
+          "text": "know",
+          "wordId": "ES2007a.A.words21"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 94.82,
+          "originalEnd": 94.82,
+          "text": "?",
+          "wordId": "ES2007a.A.words22"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 96.87,
+          "originalEnd": 97.05,
+          "text": "Oh",
+          "wordId": "ES2007a.D.words20"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 97.05,
+          "originalEnd": 97.05,
+          "text": ",",
+          "wordId": "ES2007a.D.words21"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 97.05,
+          "originalEnd": 97.3,
+          "text": "another",
+          "wordId": "ES2007a.D.words22"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 97.3,
+          "originalEnd": 97.68,
+          "text": "one",
+          "wordId": "ES2007a.D.words23"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 97.68,
+          "originalEnd": 97.68,
+          "text": ".",
+          "wordId": "ES2007a.D.words24"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 107.15,
+          "originalEnd": 107.36,
+          "text": "So",
+          "wordId": "ES2007a.A.words23"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 107.36,
+          "originalEnd": 107.85,
+          "text": "that's",
+          "wordId": "ES2007a.A.words24"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 107.85,
+          "originalEnd": 108.41,
+          "text": "this",
+          "wordId": "ES2007a.A.words25"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 111.29,
+          "originalEnd": 111.39,
+          "text": "Oh",
+          "wordId": "ES2007a.A.words27"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 111.39,
+          "originalEnd": 112.6,
+          "text": "okay",
+          "wordId": "ES2007a.A.words28"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 112.6,
+          "originalEnd": 112.6,
+          "text": ",",
+          "wordId": "ES2007a.A.words29"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 112.6,
+          "originalEnd": 113.8,
+          "text": "right",
+          "wordId": "ES2007a.A.words30"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 112.84,
+          "originalEnd": 112.99,
+          "text": "Are",
+          "wordId": "ES2007a.B.words34"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 112.99,
+          "originalEnd": 113.12,
+          "text": "we",
+          "wordId": "ES2007a.B.words35"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.12,
+          "originalEnd": 113.46,
+          "text": "free",
+          "wordId": "ES2007a.B.words36"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.46,
+          "originalEnd": 113.62,
+          "text": "to",
+          "wordId": "ES2007a.B.words37"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.62,
+          "originalEnd": 113.92,
+          "text": "take",
+          "wordId": "ES2007a.B.words38"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 113.8,
+          "originalEnd": 113.8,
+          "text": ".",
+          "wordId": "ES2007a.A.words31"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 113.92,
+          "originalEnd": 114.7,
+          "text": "notes",
+          "wordId": "ES2007a.B.words39"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 114.7,
+          "originalEnd": 115.24,
+          "text": "uh",
+          "wordId": "ES2007a.B.words40"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 117.22,
+          "originalEnd": 117.52,
+          "text": "Okay",
+          "wordId": "ES2007a.B.words42"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 117.52,
+          "originalEnd": 117.52,
+          "text": ".",
+          "wordId": "ES2007a.B.words43"
+        }
+      ]
+    },
+    {
+      "file": "ES2007a-180.wav",
+      "sourceUrl": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2007a/audio/ES2007a.Mix-Headset.wav",
+      "sourceStartSeconds": 180,
+      "durationSeconds": 60,
+      "sha256": "dcac73d78fb0866fda619496554fd5e2b77f88df6f561d18e19b1ba950de7fc2",
+      "words": [
+        {
+          "speaker": "A",
+          "originalStart": 180.02,
+          "originalEnd": 180.23,
+          "text": "and",
+          "wordId": "ES2007a.A.words96"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 180.23,
+          "originalEnd": 180.62,
+          "text": "project",
+          "wordId": "ES2007a.A.words97"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 180.62,
+          "originalEnd": 181.19,
+          "text": "plan",
+          "wordId": "ES2007a.A.words98"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 181.19,
+          "originalEnd": 181.19,
+          "text": ",",
+          "wordId": "ES2007a.A.words99"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 181.19,
+          "originalEnd": 182.21,
+          "text": "discussion",
+          "wordId": "ES2007a.A.words100"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 182.21,
+          "originalEnd": 182.37,
+          "text": "and",
+          "wordId": "ES2007a.A.words101"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 182.37,
+          "originalEnd": 182.57,
+          "text": "then",
+          "wordId": "ES2007a.A.words102"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 182.57,
+          "originalEnd": 184.2,
+          "text": "closing",
+          "wordId": "ES2007a.A.words103"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 184.2,
+          "originalEnd": 184.2,
+          "text": ".",
+          "wordId": "ES2007a.A.words104"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 185.75,
+          "originalEnd": 186.18,
+          "text": "Project",
+          "wordId": "ES2007a.A.words105"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 186.18,
+          "originalEnd": 186.62,
+          "text": "aim",
+          "wordId": "ES2007a.A.words106"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 186.62,
+          "originalEnd": 186.98,
+          "text": "is",
+          "wordId": "ES2007a.A.words107"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 186.98,
+          "originalEnd": 187.1,
+          "text": "a",
+          "wordId": "ES2007a.A.words108"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 187.1,
+          "originalEnd": 187.57,
+          "text": "new",
+          "wordId": "ES2007a.A.words109"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 187.57,
+          "originalEnd": 188.09,
+          "text": "remote",
+          "wordId": "ES2007a.A.words110"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 188.09,
+          "originalEnd": 189.92,
+          "text": "control",
+          "wordId": "ES2007a.A.words111"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 189.92,
+          "originalEnd": 189.92,
+          "text": ".",
+          "wordId": "ES2007a.A.words112"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 189.92,
+          "originalEnd": 190.18,
+          "text": "It's",
+          "wordId": "ES2007a.A.words113"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 190.18,
+          "originalEnd": 190.75,
+          "text": "original",
+          "wordId": "ES2007a.A.words114"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 190.75,
+          "originalEnd": 190.75,
+          "text": ",",
+          "wordId": "ES2007a.A.words115"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 190.75,
+          "originalEnd": 191.02,
+          "text": "uh",
+          "wordId": "ES2007a.A.words116"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 191.02,
+          "originalEnd": 191.87,
+          "text": "trendy",
+          "wordId": "ES2007a.A.words117"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 191.87,
+          "originalEnd": 192.0,
+          "text": "and",
+          "wordId": "ES2007a.A.words118"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 192.0,
+          "originalEnd": 192.18,
+          "text": "it's",
+          "wordId": "ES2007a.A.words119"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 192.18,
+          "originalEnd": 194.76,
+          "text": "user-friendly",
+          "wordId": "ES2007a.A.words120"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 193.63,
+          "originalEnd": 194.22,
+          "text": "'Kay",
+          "wordId": "ES2007a.D.words31"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 194.22,
+          "originalEnd": 194.22,
+          "text": ".",
+          "wordId": "ES2007a.D.words32"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 194.76,
+          "originalEnd": 194.76,
+          "text": ".",
+          "wordId": "ES2007a.A.words121"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 194.76,
+          "originalEnd": 195.24,
+          "text": "Project",
+          "wordId": "ES2007a.A.words122"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 195.24,
+          "originalEnd": 196.38,
+          "text": "method",
+          "wordId": "ES2007a.A.words123"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 196.38,
+          "originalEnd": 196.38,
+          "text": ",",
+          "wordId": "ES2007a.A.words124"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 196.38,
+          "originalEnd": 196.99,
+          "text": "functional",
+          "wordId": "ES2007a.A.words125"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 196.99,
+          "originalEnd": 198.89,
+          "text": "design",
+          "wordId": "ES2007a.A.words126"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 198.89,
+          "originalEnd": 198.89,
+          "text": ",",
+          "wordId": "ES2007a.A.words127"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 198.89,
+          "originalEnd": 199.44,
+          "text": "individual",
+          "wordId": "ES2007a.A.words128"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 199.44,
+          "originalEnd": 200.79,
+          "text": "work",
+          "wordId": "ES2007a.A.words129"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 200.79,
+          "originalEnd": 200.79,
+          "text": ",",
+          "wordId": "ES2007a.A.words130"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 200.79,
+          "originalEnd": 201.14,
+          "text": "another",
+          "wordId": "ES2007a.A.words131"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 201.14,
+          "originalEnd": 201.99,
+          "text": "meeting",
+          "wordId": "ES2007a.A.words132"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 201.99,
+          "originalEnd": 201.99,
+          "text": ",",
+          "wordId": "ES2007a.A.words133"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 201.99,
+          "originalEnd": 202.72,
+          "text": "conceptual",
+          "wordId": "ES2007a.A.words134"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 202.72,
+          "originalEnd": 203.38,
+          "text": "design",
+          "wordId": "ES2007a.A.words135"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 203.38,
+          "originalEnd": 203.38,
+          "text": ",",
+          "wordId": "ES2007a.A.words136"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 203.38,
+          "originalEnd": 203.92,
+          "text": "individual",
+          "wordId": "ES2007a.A.words137"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 203.92,
+          "originalEnd": 204.55,
+          "text": "work",
+          "wordId": "ES2007a.A.words138"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 204.55,
+          "originalEnd": 204.55,
+          "text": ",",
+          "wordId": "ES2007a.A.words139"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 204.55,
+          "originalEnd": 204.71,
+          "text": "and",
+          "wordId": "ES2007a.A.words140"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 204.71,
+          "originalEnd": 204.76,
+          "text": "a",
+          "wordId": "ES2007a.A.words141"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 204.76,
+          "originalEnd": 205.31,
+          "text": "meeting",
+          "wordId": "ES2007a.A.words142"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 205.31,
+          "originalEnd": 205.41,
+          "text": "of",
+          "wordId": "ES2007a.A.words143"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 205.41,
+          "originalEnd": 206.0,
+          "text": "details",
+          "wordId": "ES2007a.A.words144"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 206.0,
+          "originalEnd": 206.94,
+          "text": "design",
+          "wordId": "ES2007a.A.words145"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 206.94,
+          "originalEnd": 206.94,
+          "text": ",",
+          "wordId": "ES2007a.A.words146"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 206.94,
+          "originalEnd": 207.47,
+          "text": "individual",
+          "wordId": "ES2007a.A.words147"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 207.47,
+          "originalEnd": 207.87,
+          "text": "work",
+          "wordId": "ES2007a.A.words148"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 207.87,
+          "originalEnd": 208.01,
+          "text": "and",
+          "wordId": "ES2007a.A.words149"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 208.01,
+          "originalEnd": 208.05,
+          "text": "a",
+          "wordId": "ES2007a.A.words150"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 208.05,
+          "originalEnd": 208.66,
+          "text": "meeting",
+          "wordId": "ES2007a.A.words151"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 208.66,
+          "originalEnd": 208.66,
+          "text": ".",
+          "wordId": "ES2007a.A.words152"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 211.66,
+          "originalEnd": 212.04,
+          "text": "Tool",
+          "wordId": "ES2007a.A.words153"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 212.04,
+          "originalEnd": 212.55,
+          "text": "training",
+          "wordId": "ES2007a.A.words154"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 212.55,
+          "originalEnd": 212.55,
+          "text": ".",
+          "wordId": "ES2007a.A.words155"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 213.67,
+          "originalEnd": 214.05,
+          "text": "Try",
+          "wordId": "ES2007a.A.words156"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 214.05,
+          "originalEnd": 214.23,
+          "text": "out",
+          "wordId": "ES2007a.A.words157"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 214.23,
+          "originalEnd": 214.34,
+          "text": "the",
+          "wordId": "ES2007a.A.words158"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 214.34,
+          "originalEnd": 215.67,
+          "text": "whiteboard",
+          "wordId": "ES2007a.A.words159"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 215.67,
+          "originalEnd": 215.67,
+          "text": ",",
+          "wordId": "ES2007a.A.words160"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 215.67,
+          "originalEnd": 215.91,
+          "text": "every",
+          "wordId": "ES2007a.A.words161"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 215.91,
+          "originalEnd": 216.57,
+          "text": "participant",
+          "wordId": "ES2007a.A.words162"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 216.57,
+          "originalEnd": 216.79,
+          "text": "should",
+          "wordId": "ES2007a.A.words163"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 216.79,
+          "originalEnd": 217.04,
+          "text": "draw",
+          "wordId": "ES2007a.A.words164"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 217.04,
+          "originalEnd": 217.19,
+          "text": "their",
+          "wordId": "ES2007a.A.words165"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 217.19,
+          "originalEnd": 217.75,
+          "text": "favourite",
+          "wordId": "ES2007a.A.words166"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 217.75,
+          "originalEnd": 218.37,
+          "text": "animal",
+          "wordId": "ES2007a.A.words167"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 218.37,
+          "originalEnd": 218.53,
+          "text": "and",
+          "wordId": "ES2007a.A.words168"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 218.53,
+          "originalEnd": 218.8,
+          "text": "sum",
+          "wordId": "ES2007a.A.words169"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 218.8,
+          "originalEnd": 219.03,
+          "text": "up",
+          "wordId": "ES2007a.A.words170"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 219.03,
+          "originalEnd": 219.19,
+          "text": "their",
+          "wordId": "ES2007a.A.words171"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 219.19,
+          "originalEnd": 219.73,
+          "text": "favourite",
+          "wordId": "ES2007a.A.words172"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 219.73,
+          "originalEnd": 220.63,
+          "text": "characteristics",
+          "wordId": "ES2007a.A.words173"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 220.63,
+          "originalEnd": 220.76,
+          "text": "of",
+          "wordId": "ES2007a.A.words174"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 220.76,
+          "originalEnd": 221.12,
+          "text": "that",
+          "wordId": "ES2007a.A.words175"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 221.12,
+          "originalEnd": 221.55,
+          "text": "animal",
+          "wordId": "ES2007a.A.words176"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 221.55,
+          "originalEnd": 221.55,
+          "text": ".",
+          "wordId": "ES2007a.A.words177"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 222.96,
+          "originalEnd": 223.83,
+          "text": "Okay",
+          "wordId": "ES2007a.D.words33"
+        },
+        {
+          "speaker": "D",
+          "originalStart": 223.83,
+          "originalEnd": 223.83,
+          "text": ".",
+          "wordId": "ES2007a.D.words34"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 223.97,
+          "originalEnd": 224.57,
+          "text": "Um",
+          "wordId": "ES2007a.A.words178"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 224.57,
+          "originalEnd": 224.57,
+          "text": ".",
+          "wordId": "ES2007a.A.words179"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 228.42,
+          "originalEnd": 228.63,
+          "text": "Uh",
+          "wordId": "ES2007a.A.words180"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 228.63,
+          "originalEnd": 228.99,
+          "text": "Miss",
+          "wordId": "ES2007a.A.words181"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 228.99,
+          "originalEnd": 229.54,
+          "text": "Industrial",
+          "wordId": "ES2007a.A.words182"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 229.54,
+          "originalEnd": 229.98,
+          "text": "Designer",
+          "wordId": "ES2007a.A.words183"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 229.98,
+          "originalEnd": 229.98,
+          "text": ",",
+          "wordId": "ES2007a.A.words184"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 229.98,
+          "originalEnd": 230.11,
+          "text": "would",
+          "wordId": "ES2007a.A.words185"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 230.11,
+          "originalEnd": 230.24,
+          "text": "you",
+          "wordId": "ES2007a.A.words186"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 230.24,
+          "originalEnd": 230.42,
+          "text": "like",
+          "wordId": "ES2007a.A.words187"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 230.42,
+          "originalEnd": 230.53,
+          "text": "to",
+          "wordId": "ES2007a.A.words188"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 230.52,
+          "originalEnd": 231.02,
+          "text": "Okay",
+          "wordId": "ES2007a.B.words44"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 230.53,
+          "originalEnd": 230.68,
+          "text": "go",
+          "wordId": "ES2007a.A.words189"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 230.68,
+          "originalEnd": 231.28,
+          "text": "first",
+          "wordId": "ES2007a.A.words190"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 231.02,
+          "originalEnd": 231.02,
+          "text": ".",
+          "wordId": "ES2007a.B.words45"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 231.28,
+          "originalEnd": 231.28,
+          "text": "?",
+          "wordId": "ES2007a.A.words191"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 232.11,
+          "originalEnd": 232.29,
+          "text": "So",
+          "wordId": "ES2007a.B.words46"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 232.29,
+          "originalEnd": 232.35,
+          "text": "are",
+          "wordId": "ES2007a.B.words47"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 232.35,
+          "originalEnd": 232.46,
+          "text": "we",
+          "wordId": "ES2007a.B.words48"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 232.46,
+          "originalEnd": 232.91,
+          "text": "supposed",
+          "wordId": "ES2007a.B.words49"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 232.91,
+          "originalEnd": 233.05,
+          "text": "to",
+          "wordId": "ES2007a.B.words50"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 233.05,
+          "originalEnd": 233.38,
+          "text": "bring",
+          "wordId": "ES2007a.B.words51"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 233.38,
+          "originalEnd": 233.5,
+          "text": "the",
+          "wordId": "ES2007a.B.words52"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 233.5,
+          "originalEnd": 234.44,
+          "text": "little",
+          "wordId": "ES2007a.B.words53"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 234.44,
+          "originalEnd": 234.83,
+          "text": "things",
+          "wordId": "ES2007a.B.words54"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 234.83,
+          "originalEnd": 235.04,
+          "text": "for",
+          "wordId": "ES2007a.B.words55"
+        },
+        {
+          "speaker": "B",
+          "originalStart": 235.04,
+          "originalEnd": 235.37,
+          "text": "the",
+          "wordId": "ES2007a.B.words56"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 235.57,
+          "originalEnd": 236.02,
+          "text": "Yeah",
+          "wordId": "ES2007a.A.words192"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.02,
+          "originalEnd": 236.02,
+          "text": ",",
+          "wordId": "ES2007a.A.words193"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.02,
+          "originalEnd": 236.09,
+          "text": "why",
+          "wordId": "ES2007a.A.words194"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.09,
+          "originalEnd": 236.21,
+          "text": "don't",
+          "wordId": "ES2007a.A.words195"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.21,
+          "originalEnd": 236.27,
+          "text": "you",
+          "wordId": "ES2007a.A.words196"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.27,
+          "originalEnd": 236.8,
+          "text": "just",
+          "wordId": "ES2007a.A.words197"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.8,
+          "originalEnd": 236.92,
+          "text": "c",
+          "wordId": "ES2007a.A.words198"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.92,
+          "originalEnd": 236.92,
+          "text": ",",
+          "wordId": "ES2007a.A.words199"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 236.92,
+          "originalEnd": 237.03,
+          "text": "I",
+          "wordId": "ES2007a.A.words200"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 237.03,
+          "originalEnd": 237.24,
+          "text": "think",
+          "wordId": "ES2007a.A.words201"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 237.24,
+          "originalEnd": 237.47,
+          "text": "just",
+          "wordId": "ES2007a.A.words202"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 237.47,
+          "originalEnd": 237.73,
+          "text": "clip",
+          "wordId": "ES2007a.A.words203"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 237.73,
+          "originalEnd": 238.27,
+          "text": "on",
+          "wordId": "ES2007a.A.words204"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 238.27,
+          "originalEnd": 238.66,
+          "text": "clip",
+          "wordId": "ES2007a.A.words206"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 238.66,
+          "originalEnd": 238.74,
+          "text": "do",
+          "wordId": "ES2007a.A.words208"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 238.74,
+          "originalEnd": 238.8,
+          "text": "you",
+          "wordId": "ES2007a.A.words209"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 238.8,
+          "originalEnd": 238.93,
+          "text": "have",
+          "wordId": "ES2007a.A.words210"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 238.93,
+          "originalEnd": 239.01,
+          "text": "a",
+          "wordId": "ES2007a.A.words211"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 239.01,
+          "originalEnd": 239.28,
+          "text": "belt",
+          "wordId": "ES2007a.A.words212"
+        },
+        {
+          "speaker": "A",
+          "originalStart": 239.28,
+          "originalEnd": 239.28,
+          "text": "?",
+          "wordId": "ES2007a.A.words213"
+        }
+      ]
+    }
+  ],
+  "sourceAudioSha256": "57a4e0015ca37f9d6fa5c7ce91e78538b772a80234ed774009e8c7c3e89908a1"
+}

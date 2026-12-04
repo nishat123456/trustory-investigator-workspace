@@ -1,0 +1,12 @@
+AMI human corpus reference, not AWS output. Original meeting seconds 60–120. Clip-relative timestamps; overlapping speech may occur.
+
+0.33–1.64 AMI speaker A: since we only have twenty five minutes.
+3.86–11.26 AMI speaker A: First of all our project aim. Um we are creating a new remote control which we have three goals about, it needs to be original, trendy and
+11.26–19.22 AMI speaker A: user-friendly. I'm hoping that we can all work together to achieve all three of those. Um so we're gonna divide us
+19.22–26.48 AMI speaker A: up into three compa three parts. First the functional design which will be uh first we'll do individual work, come into a
+26.48–34.46 AMI speaker A: meeting, the conceptional design, individual work and a meeting, and then the detailed design, individual work and a meeting. So
+34.46–39.59 AMI speaker A: that we'll each be doing our own ideas and then coming together and um collaborating.
+41.16–48.60 AMI speaker A: Okay, we're gonna get to know each other a little bit. So um, what we're gonna do is start off with um let's start off with
+48.60–56.57 AMI speaker A: Amina. Um Alima, sorry, Alima. Um we're gonna do a little tool training, so we are gonna work with that whiteboard behind
+49.98–50.38 AMI speaker B: Alima.
+56.57–59.58 AMI speaker A: you. Um introduce yourself,
