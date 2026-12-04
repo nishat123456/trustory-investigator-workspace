@@ -1,8 +1,8 @@
 {
   "id": "ami-EN2002a",
-  "title": "AMI EN2002a \u2014 human meeting audio",
+  "title": "AMI EN2002a \u2014 real human audio & video",
   "kind": "Public human-speech transcription test",
-  "summary": "Public AMI meeting speech in headset and distant-microphone conditions. Edited clips with inserted silence; times refer to the edited audio. Captured Amazon Transcribe output, not a fresh run. The same speech is recorded twice: these are not conflicting witness accounts.",
+  "summary": "Public human meeting recordings. Two edited headset/distant-microphone audio clips have captured AWS transcripts. The continuous 60-second video uses the corpus human reference transcript, not AWS output. Original meeting 05:11\u201306:11; video times are clip-relative. No synthetic voices or generated faces.",
   "sources": [
     {
       "id": "ihm-EN2002a",
@@ -15,9 +15,184 @@
       "title": "sdm-EN2002a.wav",
       "detail": "AMI Meeting Corpus, University of Edinburgh. https://groups.inf.ed.ac.uk/ami/corpus/ CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: utterances selected and concatenated with silence.",
       "url": "https://groups.inf.ed.ac.uk/ami/corpus/"
+    },
+    {
+      "id": "ami-human-video",
+      "title": "AMI EN2002a real meeting video",
+      "detail": "AMI Meeting Corpus / University of Edinburgh and AMI Consortium, CC BY4. Official Corner camera and matching Mix-Headset audio, continuous crop311\u2013371seconds, H264/AAC conversion. Transcript is human corpus reference, not AWS output. Speaker letters are corpus labels, not identity verification.",
+      "url": "https://groups.inf.ed.ac.uk/ami/download/"
     }
   ],
   "statements": [
+    {
+      "id": "ami-human-video",
+      "label": "Real meeting video \u2014 60 seconds (MP4)",
+      "speaker": "AMI corpus speaker labels; identities not inferred",
+      "type": "Video (MP4) \u00b7 AMI human reference, AWS pending",
+      "sourceId": "ami-human-video",
+      "segments": [
+        {
+          "start": 0.4,
+          "end": 8.23,
+          "cue": "00:00 \u00b7 AMI speaker A",
+          "text": "Like we have it, we're doing it, but what how does it help the browsing? Or what can it give us in the browsing? Yeah.",
+          "speaker": "AMI speaker A",
+          "claims": []
+        },
+        {
+          "start": 5.61,
+          "end": 8.76,
+          "cue": "00:05 \u00b7 AMI speaker C",
+          "text": "Or you mean the the speaker characterisation? Oh well, yeah, I mean,",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 8.23,
+          "end": 8.49,
+          "cue": "00:08 \u00b7 AMI speaker A",
+          "text": "Yeah.",
+          "speaker": "AMI speaker A",
+          "claims": []
+        },
+        {
+          "start": 10.38,
+          "end": 18.14,
+          "cue": "00:10 \u00b7 AMI speaker C",
+          "text": "I don't know about that. I mean it's the speaker characterisation is a bit like you said. I mean it's like a nice thing. We don't we're not actually sure what the user",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 14.97,
+          "end": 15.17,
+          "cue": "00:14 \u00b7 AMI speaker A",
+          "text": "Hmm.",
+          "speaker": "AMI speaker A",
+          "claims": []
+        },
+        {
+          "start": 18.14,
+          "end": 21.37,
+          "cue": "00:18 \u00b7 AMI speaker C",
+          "text": "wants with it, but it's interesting, so why not give it to him.",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 21.74,
+          "end": 22.21,
+          "cue": "00:21 \u00b7 AMI speaker D",
+          "text": "Yeah yeah.",
+          "speaker": "AMI speaker D",
+          "claims": []
+        },
+        {
+          "start": 22.3,
+          "end": 22.54,
+          "cue": "00:22 \u00b7 AMI speaker A",
+          "text": "Right.",
+          "speaker": "AMI speaker A",
+          "claims": []
+        },
+        {
+          "start": 22.87,
+          "end": 23.13,
+          "cue": "00:22 \u00b7 AMI speaker B",
+          "text": "Yeah, well",
+          "speaker": "AMI speaker B",
+          "claims": []
+        },
+        {
+          "start": 23.08,
+          "end": 24.52,
+          "cue": "00:23 \u00b7 AMI speaker C",
+          "text": "I I think we should do it. I mean",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 24.38,
+          "end": 32.32,
+          "cue": "00:24 \u00b7 AMI speaker B",
+          "text": "Yeah. I mean I guess maybe we could have that as another thing of like, well if you get the speaker characterisation",
+          "speaker": "AMI speaker B",
+          "claims": []
+        },
+        {
+          "start": 32.32,
+          "end": 39.91,
+          "cue": "00:32 \u00b7 AMI speaker B",
+          "text": "that someone s talks a lot in uh a certain topic, and then if you, I don't know, click on that topic, you",
+          "speaker": "AMI speaker B",
+          "claims": []
+        },
+        {
+          "start": 39.91,
+          "end": 45.33,
+          "cue": "00:39 \u00b7 AMI speaker B",
+          "text": "get everything that's in that topic or whatever. And in that way but I don't know.",
+          "speaker": "AMI speaker B",
+          "claims": []
+        },
+        {
+          "start": 43.75,
+          "end": 51.75,
+          "cue": "00:43 \u00b7 AMI speaker C",
+          "text": "Yeah, I mean that's that's still another level further. I mean we're not even there yet. You know, it doesn't even doesn't even pop up the speaker characterisation yet. Y we have to first define what",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 47.85,
+          "end": 48.83,
+          "cue": "00:47 \u00b7 AMI speaker B",
+          "text": "No no no. Yeah.",
+          "speaker": "AMI speaker B",
+          "claims": []
+        },
+        {
+          "start": 48.54,
+          "end": 48.86,
+          "cue": "00:48 \u00b7 AMI speaker D",
+          "text": "Oh yeah.",
+          "speaker": "AMI speaker D",
+          "claims": []
+        },
+        {
+          "start": 51.75,
+          "end": 53.19,
+          "cue": "00:51 \u00b7 AMI speaker C",
+          "text": "what happens when you click on a user.",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 53.43,
+          "end": 59.31,
+          "cue": "00:53 \u00b7 AMI speaker D",
+          "text": "We have to have a speaker characterisation first before we cross any of the other bridges. So yeah, there you go.",
+          "speaker": "AMI speaker D",
+          "claims": []
+        },
+        {
+          "start": 55.96,
+          "end": 60.0,
+          "cue": "00:55 \u00b7 AMI speaker C",
+          "text": "Yeah. Yes. So should we try try to do a",
+          "speaker": "AMI speaker C",
+          "claims": []
+        },
+        {
+          "start": 56.39,
+          "end": 58.14,
+          "cue": "00:56 \u00b7 AMI speaker A",
+          "text": "Yeah. True, yeah.",
+          "speaker": "AMI speaker A",
+          "claims": []
+        }
+      ]
+    },
     {
       "id": "ihm-EN2002a",
       "label": "ihm-EN2002a.wav",
@@ -5444,9 +5619,20 @@
         "name": "sdm-EN2002a.wav",
         "sha256": "b928ffc27818529d436786c72c78f2337415763dea61f72fbe95cfffc2ade6a2",
         "sourceId": "sdm-EN2002a"
+      },
+      {
+        "sourceId": "ami-human-video",
+        "engine": "ami-human-reference",
+        "sha256": "f41e9ce28b0d43fb5a3e49e96840e9ded3f966c1eeac605c09963e9a50fd1f4d"
       }
     ],
     "amiMedia": [
+      {
+        "statementId": "ami-human-video",
+        "file": "EN2002a-human-video.mp4",
+        "sha256": "f41e9ce28b0d43fb5a3e49e96840e9ded3f966c1eeac605c09963e9a50fd1f4d",
+        "reference": "EN2002a-video-reference.txt"
+      },
       {
         "statementId": "ihm-EN2002a",
         "file": "ihm-EN2002a.wav",
@@ -5459,6 +5645,7 @@
         "sha256": "b928ffc27818529d436786c72c78f2337415763dea61f72fbe95cfffc2ade6a2",
         "reference": "sdm-EN2002a-reference.txt"
       }
-    ]
+    ],
+    "sampleVersion": 2
   }
 }

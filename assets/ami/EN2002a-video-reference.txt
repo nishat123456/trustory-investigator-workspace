@@ -1,0 +1,22 @@
+AMI human reference transcript, not AWS output. Continuous original meeting05:11–06:11; times below are relative to the cropped video. Some speech overlaps.
+
+0.40–8.23 AMI speaker A: . Like we have it , we're doing it , but what how does it help the browsing ? Or what can it give us in the browsing ? Yeah .
+5.61–8.76 AMI speaker C: Or you mean the the speaker characterisation ? Oh well , yeah , I mean ,
+8.23–8.49 AMI speaker A: Yeah .
+10.38–18.14 AMI speaker C: I don't know about that . I mean it's the speaker characterisation is a bit like you said . I mean it's like a nice thing . We don't we're not actually sure what the user
+14.97–15.17 AMI speaker A: Hmm .
+18.14–21.37 AMI speaker C: wants with it , but it's interesting , so why not give it to him .
+21.74–22.21 AMI speaker D: Yeah yeah .
+22.30–22.54 AMI speaker A: Right .
+22.87–23.13 AMI speaker B: Yeah , well
+23.08–24.52 AMI speaker C: I I think we should do it . I mean
+24.38–32.32 AMI speaker B: Yeah . I mean I guess maybe we could have that as another thing of like , well if you get the speaker characterisation
+32.32–39.91 AMI speaker B: that someone s talks a lot in uh a certain topic , and then if you , I don't know , click on that topic , you
+39.91–45.33 AMI speaker B: get everything that's in that topic or whatever . And in that way but I don't know .
+43.75–51.75 AMI speaker C: Yeah , I mean that's that's still another level further . I mean we're not even there yet . You know , it doesn't even doesn't even pop up the speaker characterisation yet . Y we have to first define what
+47.85–48.83 AMI speaker B: No no no . Yeah .
+48.54–48.86 AMI speaker D: Oh yeah .
+51.75–53.19 AMI speaker C: what happens when you click on a user .
+53.43–59.31 AMI speaker D: We have to have a speaker characterisation first before we cross any of the other bridges . So yeah , there you go .
+55.96–60.00 AMI speaker C: Yeah . Yes . So should we try try to do a
+56.39–58.14 AMI speaker A: Yeah . True , yeah .

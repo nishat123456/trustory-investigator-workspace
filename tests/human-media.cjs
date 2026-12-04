@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const base=process.env.TRUSTORY_URL||'http://127.0.0.1:4174';
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];let paid=0;
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/aws/'))paid++;});
+ await page.goto(base+'/index.html?workspace=human&case=ami-EN2002a',{waitUntil:'networkidle'});
+ await page.waitForSelector('video#iwPlayer');await page.waitForFunction(()=>document.getElementById('iwPlayer').readyState>=1);
+ const data=await page.evaluate(()=>{const C=window.TruStory,c=C.getCurrentCase(),s=c.statements.find(s=>s.id==='ami-human-video');return {ids:C.state().cases.map(c=>c.id),key:C.storageKey,type:s.type,processing:s.processing,confidence:s.segments.some(g=>g.words),duration:document.getElementById('iwPlayer').duration};});
+ assert.equal(data.key,'trustory-human-workspace-v1');assert.deepEqual(data.ids,['ami-EN2002a','ami-EN2002b','ami-EN2002c']);assert.match(data.type,/human reference/);assert.equal(data.processing,undefined);assert.equal(data.confidence,false);assert.ok(Math.abs(data.duration-60)<.1);
+ await page.locator('video#iwPlayer').evaluate(async p=>{p.currentTime=5;await p.play();});await page.waitForFunction(()=>document.getElementById('iwPlayer').currentTime>5.2);await page.locator('#iwPlayer').evaluate(p=>p.pause());await page.screenshot({path:'/tmp/trustory-human-video-product.png',fullPage:true});
+ console.log('Official human meeting video decodes and plays; reference transcript not misrepresented as AWS output.');
+ await page.locator('[data-module-action="transcript"][data-statement="ihm-EN2002a"]').click();await page.waitForSelector('audio#iwPlayer');await page.waitForFunction(()=>document.getElementById('iwPlayer').readyState>=1);assert.ok(await page.locator('#iwTranscript .word').count()>100);
+ await page.locator('#iwPlayer').evaluate(async p=>{await p.play();});await page.waitForFunction(()=>document.getElementById('iwPlayer').currentTime>.1);await page.locator('#iwPlayer').evaluate(p=>p.pause());
+ console.log('Real human headset audio plays with captured AWS word confidence.');
+ await page.getByRole('button',{name:'Prepare fresh AMI transcription'}).click();await page.waitForFunction(()=>{const s=window.TruStory.state();return s.activeId.startsWith('ami-live-')&&s.localEvidence.filter(e=>e.caseId===s.activeId).length===3});
+ const fresh=await page.evaluate(()=>{const C=window.TruStory,c=C.getCurrentCase(),files=C.state().localEvidence.filter(e=>e.caseId===c.id);return {statements:c.statements.length,types:files.map(e=>e.fileType)};});assert.equal(fresh.statements,0);assert.ok(fresh.types.includes('video/mp4'));assert.equal(paid,0);assert.deepEqual(errors,[]);
+ console.log('Fresh case includes genuine MP4 + two human WAVs, no supplied transcript and no automatic AWS calls.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

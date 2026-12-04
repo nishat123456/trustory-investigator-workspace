@@ -1,0 +1,2054 @@
+{
+  "meeting": "EN2002a",
+  "sourceVideo": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/EN2002a/video/EN2002a.Corner.avi",
+  "sourceAudio": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/EN2002a/audio/EN2002a.Mix-Headset.wav",
+  "attribution": "AMI Meeting Corpus, University of Edinburgh and AMI Consortium",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "originalStartSeconds": 311,
+  "durationSeconds": 60,
+  "modifications": "Continuous crop of camera video and original matching human headset mix; H264/AAC re-encoding. No generated voice or video.",
+  "outputSha256": "f41e9ce28b0d43fb5a3e49e96840e9ded3f966c1eeac605c09963e9a50fd1f4d",
+  "sourceVideoSha256": "6dbee16367c6b5606bbb91b734e6b441128e7b367aa5b3ff539c98c788088efe",
+  "sourceAudioSha256": "a15017d0d3c871866971ee178052a0ce3a7e44d6fbf89fc23dcab326511b65f5",
+  "transcriptBasis": "AMI human corpus word annotations; boundary-crossing words omitted; no fresh AWS output",
+  "annotationWords": [
+    {
+      "speaker": "A",
+      "originalStart": 311.4,
+      "originalEnd": 311.4,
+      "text": ".",
+      "wordId": "EN2002a.A.words212"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 311.4,
+      "originalEnd": 311.54,
+      "text": "Like",
+      "wordId": "EN2002a.A.words213"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 311.54,
+      "originalEnd": 311.65,
+      "text": "we",
+      "wordId": "EN2002a.A.words214"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 311.65,
+      "originalEnd": 311.89,
+      "text": "have",
+      "wordId": "EN2002a.A.words215"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 311.89,
+      "originalEnd": 312.34,
+      "text": "it",
+      "wordId": "EN2002a.A.words216"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 312.34,
+      "originalEnd": 312.34,
+      "text": ",",
+      "wordId": "EN2002a.A.words217"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 312.34,
+      "originalEnd": 312.44,
+      "text": "we're",
+      "wordId": "EN2002a.A.words218"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 312.44,
+      "originalEnd": 312.68,
+      "text": "doing",
+      "wordId": "EN2002a.A.words219"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 312.68,
+      "originalEnd": 313.12,
+      "text": "it",
+      "wordId": "EN2002a.A.words220"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 313.12,
+      "originalEnd": 313.12,
+      "text": ",",
+      "wordId": "EN2002a.A.words221"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 313.12,
+      "originalEnd": 313.33,
+      "text": "but",
+      "wordId": "EN2002a.A.words222"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 313.33,
+      "originalEnd": 313.99,
+      "text": "what",
+      "wordId": "EN2002a.A.words223"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 313.99,
+      "originalEnd": 314.12,
+      "text": "how",
+      "wordId": "EN2002a.A.words225"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 314.12,
+      "originalEnd": 314.3,
+      "text": "does",
+      "wordId": "EN2002a.A.words226"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 314.3,
+      "originalEnd": 314.36,
+      "text": "it",
+      "wordId": "EN2002a.A.words227"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 314.36,
+      "originalEnd": 314.54,
+      "text": "help",
+      "wordId": "EN2002a.A.words228"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 314.54,
+      "originalEnd": 314.63,
+      "text": "the",
+      "wordId": "EN2002a.A.words229"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 314.63,
+      "originalEnd": 315.47,
+      "text": "browsing",
+      "wordId": "EN2002a.A.words230"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 315.47,
+      "originalEnd": 315.47,
+      "text": "?",
+      "wordId": "EN2002a.A.words231"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 315.47,
+      "originalEnd": 315.56,
+      "text": "Or",
+      "wordId": "EN2002a.A.words232"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 315.56,
+      "originalEnd": 315.78,
+      "text": "what",
+      "wordId": "EN2002a.A.words233"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 315.78,
+      "originalEnd": 315.91,
+      "text": "can",
+      "wordId": "EN2002a.A.words234"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 315.91,
+      "originalEnd": 316.0,
+      "text": "it",
+      "wordId": "EN2002a.A.words235"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 316.0,
+      "originalEnd": 316.15,
+      "text": "give",
+      "wordId": "EN2002a.A.words236"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 316.15,
+      "originalEnd": 316.52,
+      "text": "us",
+      "wordId": "EN2002a.A.words237"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 316.52,
+      "originalEnd": 316.63,
+      "text": "in",
+      "wordId": "EN2002a.A.words238"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 316.61,
+      "originalEnd": 316.69,
+      "text": "Or",
+      "wordId": "EN2002a.C.words711"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 316.63,
+      "originalEnd": 316.71,
+      "text": "the",
+      "wordId": "EN2002a.A.words239"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 316.69,
+      "originalEnd": 316.76,
+      "text": "you",
+      "wordId": "EN2002a.C.words712"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 316.71,
+      "originalEnd": 317.89,
+      "text": "browsing",
+      "wordId": "EN2002a.A.words240"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 316.76,
+      "originalEnd": 316.93,
+      "text": "mean",
+      "wordId": "EN2002a.C.words713"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 316.93,
+      "originalEnd": 317.16,
+      "text": "the",
+      "wordId": "EN2002a.C.words714"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 317.16,
+      "originalEnd": 317.37,
+      "text": "the",
+      "wordId": "EN2002a.C.words715"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 317.37,
+      "originalEnd": 317.65,
+      "text": "speaker",
+      "wordId": "EN2002a.C.words716"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 317.65,
+      "originalEnd": 318.55,
+      "text": "characterisation",
+      "wordId": "EN2002a.C.words717"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 317.89,
+      "originalEnd": 317.89,
+      "text": "?",
+      "wordId": "EN2002a.A.words241"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 317.89,
+      "originalEnd": 319.23,
+      "text": "Yeah",
+      "wordId": "EN2002a.A.words242"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 318.55,
+      "originalEnd": 318.55,
+      "text": "?",
+      "wordId": "EN2002a.C.words718"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 318.55,
+      "originalEnd": 318.75,
+      "text": "Oh",
+      "wordId": "EN2002a.C.words719"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 318.75,
+      "originalEnd": 319.14,
+      "text": "well",
+      "wordId": "EN2002a.C.words720"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.14,
+      "originalEnd": 319.14,
+      "text": ",",
+      "wordId": "EN2002a.C.words721"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.14,
+      "originalEnd": 319.46,
+      "text": "yeah",
+      "wordId": "EN2002a.C.words722"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 319.23,
+      "originalEnd": 319.23,
+      "text": ".",
+      "wordId": "EN2002a.A.words243"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 319.23,
+      "originalEnd": 319.49,
+      "text": "Yeah",
+      "wordId": "EN2002a.A.words244"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.46,
+      "originalEnd": 319.46,
+      "text": ",",
+      "wordId": "EN2002a.C.words723"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.46,
+      "originalEnd": 319.49,
+      "text": "I",
+      "wordId": "EN2002a.C.words724"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 319.49,
+      "originalEnd": 319.49,
+      "text": ".",
+      "wordId": "EN2002a.A.words245"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.49,
+      "originalEnd": 319.76,
+      "text": "mean",
+      "wordId": "EN2002a.C.words725"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 319.76,
+      "originalEnd": 319.76,
+      "text": ",",
+      "wordId": "EN2002a.C.words726"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 321.38,
+      "originalEnd": 321.43,
+      "text": "I",
+      "wordId": "EN2002a.C.words727"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 321.43,
+      "originalEnd": 321.59,
+      "text": "don't",
+      "wordId": "EN2002a.C.words728"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 321.59,
+      "originalEnd": 321.69,
+      "text": "know",
+      "wordId": "EN2002a.C.words729"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 321.69,
+      "originalEnd": 321.9,
+      "text": "about",
+      "wordId": "EN2002a.C.words730"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 321.9,
+      "originalEnd": 322.39,
+      "text": "that",
+      "wordId": "EN2002a.C.words731"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 322.39,
+      "originalEnd": 322.39,
+      "text": ".",
+      "wordId": "EN2002a.C.words732"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 322.39,
+      "originalEnd": 322.48,
+      "text": "I",
+      "wordId": "EN2002a.C.words733"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 322.48,
+      "originalEnd": 322.67,
+      "text": "mean",
+      "wordId": "EN2002a.C.words734"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 322.67,
+      "originalEnd": 323.0,
+      "text": "it's",
+      "wordId": "EN2002a.C.words735"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 323.0,
+      "originalEnd": 323.26,
+      "text": "the",
+      "wordId": "EN2002a.C.words737"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 323.26,
+      "originalEnd": 323.57,
+      "text": "speaker",
+      "wordId": "EN2002a.C.words738"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 323.57,
+      "originalEnd": 324.24,
+      "text": "characterisation",
+      "wordId": "EN2002a.C.words739"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.24,
+      "originalEnd": 324.33,
+      "text": "is",
+      "wordId": "EN2002a.C.words740"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.33,
+      "originalEnd": 324.36,
+      "text": "a",
+      "wordId": "EN2002a.C.words741"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.36,
+      "originalEnd": 324.51,
+      "text": "bit",
+      "wordId": "EN2002a.C.words742"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.51,
+      "originalEnd": 324.7,
+      "text": "like",
+      "wordId": "EN2002a.C.words743"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.7,
+      "originalEnd": 324.81,
+      "text": "you",
+      "wordId": "EN2002a.C.words744"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 324.81,
+      "originalEnd": 325.07,
+      "text": "said",
+      "wordId": "EN2002a.C.words745"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.07,
+      "originalEnd": 325.07,
+      "text": ".",
+      "wordId": "EN2002a.C.words746"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.07,
+      "originalEnd": 325.11,
+      "text": "I",
+      "wordId": "EN2002a.C.words747"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.11,
+      "originalEnd": 325.62,
+      "text": "mean",
+      "wordId": "EN2002a.C.words748"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.62,
+      "originalEnd": 325.84,
+      "text": "it's",
+      "wordId": "EN2002a.C.words749"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.84,
+      "originalEnd": 325.98,
+      "text": "like",
+      "wordId": "EN2002a.C.words750"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 325.97,
+      "originalEnd": 326.17,
+      "text": "Hmm",
+      "wordId": "EN2002a.A.words246"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 325.98,
+      "originalEnd": 326.05,
+      "text": "a",
+      "wordId": "EN2002a.C.words751"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 326.05,
+      "originalEnd": 326.33,
+      "text": "nice",
+      "wordId": "EN2002a.C.words752"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 326.17,
+      "originalEnd": 326.17,
+      "text": ".",
+      "wordId": "EN2002a.A.words247"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 326.33,
+      "originalEnd": 327.31,
+      "text": "thing",
+      "wordId": "EN2002a.C.words753"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.31,
+      "originalEnd": 327.31,
+      "text": ".",
+      "wordId": "EN2002a.C.words754"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.31,
+      "originalEnd": 327.4,
+      "text": "We",
+      "wordId": "EN2002a.C.words755"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.4,
+      "originalEnd": 327.71,
+      "text": "don't",
+      "wordId": "EN2002a.C.words756"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.71,
+      "originalEnd": 327.86,
+      "text": "we're",
+      "wordId": "EN2002a.C.words758"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.86,
+      "originalEnd": 327.99,
+      "text": "not",
+      "wordId": "EN2002a.C.words759"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 327.99,
+      "originalEnd": 328.2,
+      "text": "actually",
+      "wordId": "EN2002a.C.words760"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 328.2,
+      "originalEnd": 328.59,
+      "text": "sure",
+      "wordId": "EN2002a.C.words761"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 328.59,
+      "originalEnd": 328.81,
+      "text": "what",
+      "wordId": "EN2002a.C.words762"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 328.81,
+      "originalEnd": 328.88,
+      "text": "the",
+      "wordId": "EN2002a.C.words763"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 328.88,
+      "originalEnd": 329.14,
+      "text": "user",
+      "wordId": "EN2002a.C.words764"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 329.14,
+      "originalEnd": 329.48,
+      "text": "wants",
+      "wordId": "EN2002a.C.words765"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 329.48,
+      "originalEnd": 329.6,
+      "text": "with",
+      "wordId": "EN2002a.C.words766"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 329.6,
+      "originalEnd": 329.83,
+      "text": "it",
+      "wordId": "EN2002a.C.words767"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 329.83,
+      "originalEnd": 329.83,
+      "text": ",",
+      "wordId": "EN2002a.C.words768"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 329.83,
+      "originalEnd": 330.14,
+      "text": "but",
+      "wordId": "EN2002a.C.words769"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 330.14,
+      "originalEnd": 330.36,
+      "text": "it's",
+      "wordId": "EN2002a.C.words770"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 330.36,
+      "originalEnd": 330.99,
+      "text": "interesting",
+      "wordId": "EN2002a.C.words771"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 330.99,
+      "originalEnd": 330.99,
+      "text": ",",
+      "wordId": "EN2002a.C.words772"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 330.99,
+      "originalEnd": 331.18,
+      "text": "so",
+      "wordId": "EN2002a.C.words773"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.18,
+      "originalEnd": 331.3,
+      "text": "why",
+      "wordId": "EN2002a.C.words774"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.3,
+      "originalEnd": 331.47,
+      "text": "not",
+      "wordId": "EN2002a.C.words775"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.47,
+      "originalEnd": 331.64,
+      "text": "give",
+      "wordId": "EN2002a.C.words776"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.64,
+      "originalEnd": 331.77,
+      "text": "it",
+      "wordId": "EN2002a.C.words777"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.77,
+      "originalEnd": 331.95,
+      "text": "to",
+      "wordId": "EN2002a.C.words778"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 331.95,
+      "originalEnd": 332.37,
+      "text": "him",
+      "wordId": "EN2002a.C.words779"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 332.37,
+      "originalEnd": 332.37,
+      "text": ".",
+      "wordId": "EN2002a.C.words780"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 332.74,
+      "originalEnd": 332.99,
+      "text": "Yeah",
+      "wordId": "EN2002a.D.words269"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 332.99,
+      "originalEnd": 333.21,
+      "text": "yeah",
+      "wordId": "EN2002a.D.words270"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 333.21,
+      "originalEnd": 333.21,
+      "text": ".",
+      "wordId": "EN2002a.D.words271"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 333.3,
+      "originalEnd": 333.54,
+      "text": "Right",
+      "wordId": "EN2002a.A.words248"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 333.54,
+      "originalEnd": 333.54,
+      "text": ".",
+      "wordId": "EN2002a.A.words249"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 333.87,
+      "originalEnd": 333.96,
+      "text": "Yeah",
+      "wordId": "EN2002a.B.words180"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 333.96,
+      "originalEnd": 333.96,
+      "text": ",",
+      "wordId": "EN2002a.B.words181"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 333.96,
+      "originalEnd": 334.13,
+      "text": "well",
+      "wordId": "EN2002a.B.words182"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.08,
+      "originalEnd": 334.22,
+      "text": "I",
+      "wordId": "EN2002a.C.words782"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.22,
+      "originalEnd": 334.4,
+      "text": "I",
+      "wordId": "EN2002a.C.words783"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.4,
+      "originalEnd": 334.54,
+      "text": "think",
+      "wordId": "EN2002a.C.words784"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.54,
+      "originalEnd": 334.62,
+      "text": "we",
+      "wordId": "EN2002a.C.words785"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.62,
+      "originalEnd": 334.8,
+      "text": "should",
+      "wordId": "EN2002a.C.words786"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.8,
+      "originalEnd": 334.99,
+      "text": "do",
+      "wordId": "EN2002a.C.words787"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 334.99,
+      "originalEnd": 335.13,
+      "text": "it",
+      "wordId": "EN2002a.C.words788"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 335.13,
+      "originalEnd": 335.13,
+      "text": ".",
+      "wordId": "EN2002a.C.words789"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 335.13,
+      "originalEnd": 335.2,
+      "text": "I",
+      "wordId": "EN2002a.C.words790"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 335.2,
+      "originalEnd": 335.52,
+      "text": "mean",
+      "wordId": "EN2002a.C.words791"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 335.38,
+      "originalEnd": 336.48,
+      "text": "Yeah",
+      "wordId": "EN2002a.B.words184"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 336.48,
+      "originalEnd": 336.48,
+      "text": ".",
+      "wordId": "EN2002a.B.words185"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 336.48,
+      "originalEnd": 336.57,
+      "text": "I",
+      "wordId": "EN2002a.B.words186"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 336.57,
+      "originalEnd": 336.99,
+      "text": "mean",
+      "wordId": "EN2002a.B.words187"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 336.99,
+      "originalEnd": 337.15,
+      "text": "I",
+      "wordId": "EN2002a.B.words188"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 337.15,
+      "originalEnd": 337.72,
+      "text": "guess",
+      "wordId": "EN2002a.B.words189"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 337.72,
+      "originalEnd": 338.07,
+      "text": "maybe",
+      "wordId": "EN2002a.B.words190"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 338.07,
+      "originalEnd": 338.23,
+      "text": "we",
+      "wordId": "EN2002a.B.words191"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 338.23,
+      "originalEnd": 338.64,
+      "text": "could",
+      "wordId": "EN2002a.B.words192"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 338.64,
+      "originalEnd": 338.91,
+      "text": "have",
+      "wordId": "EN2002a.B.words193"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 338.91,
+      "originalEnd": 339.15,
+      "text": "that",
+      "wordId": "EN2002a.B.words194"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 339.15,
+      "originalEnd": 339.3,
+      "text": "as",
+      "wordId": "EN2002a.B.words195"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 339.3,
+      "originalEnd": 339.87,
+      "text": "another",
+      "wordId": "EN2002a.B.words196"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 339.87,
+      "originalEnd": 340.11,
+      "text": "thing",
+      "wordId": "EN2002a.B.words197"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 340.11,
+      "originalEnd": 340.65,
+      "text": "of",
+      "wordId": "EN2002a.B.words198"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 340.65,
+      "originalEnd": 341.02,
+      "text": "like",
+      "wordId": "EN2002a.B.words200"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.02,
+      "originalEnd": 341.02,
+      "text": ",",
+      "wordId": "EN2002a.B.words201"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.02,
+      "originalEnd": 341.29,
+      "text": "well",
+      "wordId": "EN2002a.B.words202"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.29,
+      "originalEnd": 341.42,
+      "text": "if",
+      "wordId": "EN2002a.B.words203"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.42,
+      "originalEnd": 341.81,
+      "text": "you",
+      "wordId": "EN2002a.B.words204"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.81,
+      "originalEnd": 341.95,
+      "text": "get",
+      "wordId": "EN2002a.B.words205"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 341.95,
+      "originalEnd": 342.01,
+      "text": "the",
+      "wordId": "EN2002a.B.words206"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 342.01,
+      "originalEnd": 342.47,
+      "text": "speaker",
+      "wordId": "EN2002a.B.words207"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 342.47,
+      "originalEnd": 343.32,
+      "text": "characterisation",
+      "wordId": "EN2002a.B.words208"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 343.32,
+      "originalEnd": 343.86,
+      "text": "that",
+      "wordId": "EN2002a.B.words209"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 343.86,
+      "originalEnd": 344.27,
+      "text": "someone",
+      "wordId": "EN2002a.B.words210"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 344.27,
+      "originalEnd": 344.45,
+      "text": "s",
+      "wordId": "EN2002a.B.words211"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 344.45,
+      "originalEnd": 344.76,
+      "text": "talks",
+      "wordId": "EN2002a.B.words212"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 344.76,
+      "originalEnd": 344.82,
+      "text": "a",
+      "wordId": "EN2002a.B.words213"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 344.82,
+      "originalEnd": 345.07,
+      "text": "lot",
+      "wordId": "EN2002a.B.words214"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 345.07,
+      "originalEnd": 345.73,
+      "text": "in",
+      "wordId": "EN2002a.B.words215"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 345.73,
+      "originalEnd": 345.9,
+      "text": "uh",
+      "wordId": "EN2002a.B.words216"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 345.9,
+      "originalEnd": 346.26,
+      "text": "a",
+      "wordId": "EN2002a.B.words217"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 346.26,
+      "originalEnd": 346.66,
+      "text": "certain",
+      "wordId": "EN2002a.B.words218"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 346.66,
+      "originalEnd": 347.49,
+      "text": "topic",
+      "wordId": "EN2002a.B.words219"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 347.49,
+      "originalEnd": 347.49,
+      "text": ",",
+      "wordId": "EN2002a.B.words220"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 347.49,
+      "originalEnd": 347.64,
+      "text": "and",
+      "wordId": "EN2002a.B.words221"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 347.64,
+      "originalEnd": 348.38,
+      "text": "then",
+      "wordId": "EN2002a.B.words222"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 348.38,
+      "originalEnd": 348.54,
+      "text": "if",
+      "wordId": "EN2002a.B.words223"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 348.54,
+      "originalEnd": 348.97,
+      "text": "you",
+      "wordId": "EN2002a.B.words224"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 348.97,
+      "originalEnd": 348.97,
+      "text": ",",
+      "wordId": "EN2002a.B.words225"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 348.97,
+      "originalEnd": 349.07,
+      "text": "I",
+      "wordId": "EN2002a.B.words226"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.07,
+      "originalEnd": 349.22,
+      "text": "don't",
+      "wordId": "EN2002a.B.words227"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.22,
+      "originalEnd": 349.49,
+      "text": "know",
+      "wordId": "EN2002a.B.words228"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.49,
+      "originalEnd": 349.49,
+      "text": ",",
+      "wordId": "EN2002a.B.words229"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.49,
+      "originalEnd": 349.74,
+      "text": "click",
+      "wordId": "EN2002a.B.words230"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.74,
+      "originalEnd": 349.83,
+      "text": "on",
+      "wordId": "EN2002a.B.words231"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 349.83,
+      "originalEnd": 350.0,
+      "text": "that",
+      "wordId": "EN2002a.B.words232"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 350.0,
+      "originalEnd": 350.39,
+      "text": "topic",
+      "wordId": "EN2002a.B.words233"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 350.39,
+      "originalEnd": 350.39,
+      "text": ",",
+      "wordId": "EN2002a.B.words234"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 350.39,
+      "originalEnd": 350.91,
+      "text": "you",
+      "wordId": "EN2002a.B.words235"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 350.91,
+      "originalEnd": 352.11,
+      "text": "get",
+      "wordId": "EN2002a.B.words236"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 352.11,
+      "originalEnd": 352.7,
+      "text": "everything",
+      "wordId": "EN2002a.B.words237"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 352.7,
+      "originalEnd": 352.96,
+      "text": "that's",
+      "wordId": "EN2002a.B.words238"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 352.96,
+      "originalEnd": 353.08,
+      "text": "in",
+      "wordId": "EN2002a.B.words239"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 353.08,
+      "originalEnd": 353.23,
+      "text": "that",
+      "wordId": "EN2002a.B.words240"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 353.23,
+      "originalEnd": 353.81,
+      "text": "topic",
+      "wordId": "EN2002a.B.words241"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 353.81,
+      "originalEnd": 353.99,
+      "text": "or",
+      "wordId": "EN2002a.B.words242"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 353.99,
+      "originalEnd": 354.95,
+      "text": "whatever",
+      "wordId": "EN2002a.B.words243"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 354.75,
+      "originalEnd": 354.92,
+      "text": "Yeah",
+      "wordId": "EN2002a.C.words793"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 354.92,
+      "originalEnd": 354.92,
+      "text": ",",
+      "wordId": "EN2002a.C.words794"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 354.92,
+      "originalEnd": 354.96,
+      "text": "I",
+      "wordId": "EN2002a.C.words795"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 354.95,
+      "originalEnd": 354.95,
+      "text": ".",
+      "wordId": "EN2002a.B.words244"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 354.95,
+      "originalEnd": 355.13,
+      "text": "And",
+      "wordId": "EN2002a.B.words245"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 354.96,
+      "originalEnd": 355.16,
+      "text": "mean",
+      "wordId": "EN2002a.C.words796"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 355.13,
+      "originalEnd": 355.24,
+      "text": "in",
+      "wordId": "EN2002a.B.words246"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 355.16,
+      "originalEnd": 355.43,
+      "text": "that's",
+      "wordId": "EN2002a.C.words797"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 355.24,
+      "originalEnd": 355.41,
+      "text": "that",
+      "wordId": "EN2002a.B.words247"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 355.41,
+      "originalEnd": 355.72,
+      "text": "way",
+      "wordId": "EN2002a.B.words248"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 355.43,
+      "originalEnd": 355.68,
+      "text": "that's",
+      "wordId": "EN2002a.C.words798"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 355.68,
+      "originalEnd": 355.98,
+      "text": "still",
+      "wordId": "EN2002a.C.words799"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 355.72,
+      "originalEnd": 355.92,
+      "text": "but",
+      "wordId": "EN2002a.B.words250"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 355.92,
+      "originalEnd": 356.03,
+      "text": "I",
+      "wordId": "EN2002a.B.words251"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 355.98,
+      "originalEnd": 356.35,
+      "text": "another",
+      "wordId": "EN2002a.C.words800"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 356.03,
+      "originalEnd": 356.18,
+      "text": "don't",
+      "wordId": "EN2002a.B.words252"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 356.18,
+      "originalEnd": 356.33,
+      "text": "know",
+      "wordId": "EN2002a.B.words253"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 356.33,
+      "originalEnd": 356.33,
+      "text": ".",
+      "wordId": "EN2002a.B.words254"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 356.35,
+      "originalEnd": 356.75,
+      "text": "level",
+      "wordId": "EN2002a.C.words801"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 356.75,
+      "originalEnd": 357.13,
+      "text": "further",
+      "wordId": "EN2002a.C.words802"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.13,
+      "originalEnd": 357.13,
+      "text": ".",
+      "wordId": "EN2002a.C.words803"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.13,
+      "originalEnd": 357.27,
+      "text": "I",
+      "wordId": "EN2002a.C.words804"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.27,
+      "originalEnd": 357.48,
+      "text": "mean",
+      "wordId": "EN2002a.C.words805"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.48,
+      "originalEnd": 357.58,
+      "text": "we're",
+      "wordId": "EN2002a.C.words806"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.58,
+      "originalEnd": 357.74,
+      "text": "not",
+      "wordId": "EN2002a.C.words807"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.74,
+      "originalEnd": 357.95,
+      "text": "even",
+      "wordId": "EN2002a.C.words808"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 357.95,
+      "originalEnd": 358.28,
+      "text": "there",
+      "wordId": "EN2002a.C.words809"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.28,
+      "originalEnd": 358.49,
+      "text": "yet",
+      "wordId": "EN2002a.C.words810"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.49,
+      "originalEnd": 358.49,
+      "text": ".",
+      "wordId": "EN2002a.C.words811"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.49,
+      "originalEnd": 358.64,
+      "text": "You",
+      "wordId": "EN2002a.C.words812"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.64,
+      "originalEnd": 358.73,
+      "text": "know",
+      "wordId": "EN2002a.C.words813"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.73,
+      "originalEnd": 358.73,
+      "text": ",",
+      "wordId": "EN2002a.C.words814"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.73,
+      "originalEnd": 358.85,
+      "text": "it",
+      "wordId": "EN2002a.C.words815"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 358.85,
+      "originalEnd": 358.95,
+      "text": "No",
+      "wordId": "EN2002a.B.words255"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 358.85,
+      "originalEnd": 359.13,
+      "text": "doesn't",
+      "wordId": "EN2002a.C.words816"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 358.95,
+      "originalEnd": 359.01,
+      "text": "no",
+      "wordId": "EN2002a.B.words256"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 359.01,
+      "originalEnd": 359.5,
+      "text": "no",
+      "wordId": "EN2002a.B.words257"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 359.13,
+      "originalEnd": 359.48,
+      "text": "even",
+      "wordId": "EN2002a.C.words817"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 359.48,
+      "originalEnd": 359.7,
+      "text": "doesn't",
+      "wordId": "EN2002a.C.words819"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 359.5,
+      "originalEnd": 359.5,
+      "text": ".",
+      "wordId": "EN2002a.B.words258"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 359.5,
+      "originalEnd": 359.83,
+      "text": "Yeah",
+      "wordId": "EN2002a.B.words259"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 359.54,
+      "originalEnd": 359.58,
+      "text": "Oh",
+      "wordId": "EN2002a.D.words272"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 359.58,
+      "originalEnd": 359.86,
+      "text": "yeah",
+      "wordId": "EN2002a.D.words273"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 359.7,
+      "originalEnd": 359.83,
+      "text": "even",
+      "wordId": "EN2002a.C.words820"
+    },
+    {
+      "speaker": "B",
+      "originalStart": 359.83,
+      "originalEnd": 359.83,
+      "text": ".",
+      "wordId": "EN2002a.B.words260"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 359.83,
+      "originalEnd": 359.98,
+      "text": "pop",
+      "wordId": "EN2002a.C.words821"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 359.86,
+      "originalEnd": 359.86,
+      "text": ".",
+      "wordId": "EN2002a.D.words274"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 359.98,
+      "originalEnd": 360.1,
+      "text": "up",
+      "wordId": "EN2002a.C.words822"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 360.1,
+      "originalEnd": 360.19,
+      "text": "the",
+      "wordId": "EN2002a.C.words823"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 360.19,
+      "originalEnd": 360.47,
+      "text": "speaker",
+      "wordId": "EN2002a.C.words824"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 360.47,
+      "originalEnd": 361.07,
+      "text": "characterisation",
+      "wordId": "EN2002a.C.words825"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.07,
+      "originalEnd": 361.32,
+      "text": "yet",
+      "wordId": "EN2002a.C.words826"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.32,
+      "originalEnd": 361.32,
+      "text": ".",
+      "wordId": "EN2002a.C.words827"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.32,
+      "originalEnd": 361.53,
+      "text": "Y",
+      "wordId": "EN2002a.C.words828"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.53,
+      "originalEnd": 361.64,
+      "text": "we",
+      "wordId": "EN2002a.C.words829"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.64,
+      "originalEnd": 361.78,
+      "text": "have",
+      "wordId": "EN2002a.C.words830"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.78,
+      "originalEnd": 361.86,
+      "text": "to",
+      "wordId": "EN2002a.C.words831"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 361.86,
+      "originalEnd": 362.1,
+      "text": "first",
+      "wordId": "EN2002a.C.words832"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 362.1,
+      "originalEnd": 362.46,
+      "text": "define",
+      "wordId": "EN2002a.C.words833"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 362.46,
+      "originalEnd": 362.75,
+      "text": "what",
+      "wordId": "EN2002a.C.words834"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 362.75,
+      "originalEnd": 362.9,
+      "text": "what",
+      "wordId": "EN2002a.C.words835"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 362.9,
+      "originalEnd": 363.21,
+      "text": "happens",
+      "wordId": "EN2002a.C.words836"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.21,
+      "originalEnd": 363.34,
+      "text": "when",
+      "wordId": "EN2002a.C.words837"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.34,
+      "originalEnd": 363.42,
+      "text": "you",
+      "wordId": "EN2002a.C.words838"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.42,
+      "originalEnd": 363.67,
+      "text": "click",
+      "wordId": "EN2002a.C.words839"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.67,
+      "originalEnd": 363.8,
+      "text": "on",
+      "wordId": "EN2002a.C.words840"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.8,
+      "originalEnd": 363.85,
+      "text": "a",
+      "wordId": "EN2002a.C.words841"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 363.85,
+      "originalEnd": 364.19,
+      "text": "user",
+      "wordId": "EN2002a.C.words842"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 364.19,
+      "originalEnd": 364.19,
+      "text": ".",
+      "wordId": "EN2002a.C.words843"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 364.43,
+      "originalEnd": 364.53,
+      "text": "We",
+      "wordId": "EN2002a.D.words275"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 364.53,
+      "originalEnd": 364.64,
+      "text": "have",
+      "wordId": "EN2002a.D.words276"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 364.64,
+      "originalEnd": 364.74,
+      "text": "to",
+      "wordId": "EN2002a.D.words277"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 364.74,
+      "originalEnd": 364.97,
+      "text": "have",
+      "wordId": "EN2002a.D.words278"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 364.97,
+      "originalEnd": 365.0,
+      "text": "a",
+      "wordId": "EN2002a.D.words279"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 365.0,
+      "originalEnd": 365.34,
+      "text": "speaker",
+      "wordId": "EN2002a.D.words280"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 365.34,
+      "originalEnd": 366.16,
+      "text": "characterisation",
+      "wordId": "EN2002a.D.words281"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 366.16,
+      "originalEnd": 366.47,
+      "text": "first",
+      "wordId": "EN2002a.D.words282"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 366.47,
+      "originalEnd": 366.66,
+      "text": "before",
+      "wordId": "EN2002a.D.words283"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 366.66,
+      "originalEnd": 366.78,
+      "text": "we",
+      "wordId": "EN2002a.D.words284"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 366.78,
+      "originalEnd": 367.03,
+      "text": "cross",
+      "wordId": "EN2002a.D.words285"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 366.96,
+      "originalEnd": 367.98,
+      "text": "Yeah",
+      "wordId": "EN2002a.C.words844"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 367.03,
+      "originalEnd": 367.21,
+      "text": "any",
+      "wordId": "EN2002a.D.words286"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 367.21,
+      "originalEnd": 367.3,
+      "text": "of",
+      "wordId": "EN2002a.D.words287"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 367.3,
+      "originalEnd": 367.42,
+      "text": "the",
+      "wordId": "EN2002a.D.words288"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 367.39,
+      "originalEnd": 368.44,
+      "text": "Yeah",
+      "wordId": "EN2002a.A.words250"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 367.42,
+      "originalEnd": 367.59,
+      "text": "other",
+      "wordId": "EN2002a.D.words289"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 367.59,
+      "originalEnd": 368.13,
+      "text": "bridges",
+      "wordId": "EN2002a.D.words290"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 367.98,
+      "originalEnd": 367.98,
+      "text": ".",
+      "wordId": "EN2002a.C.words845"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 367.98,
+      "originalEnd": 369.33,
+      "text": "Yes",
+      "wordId": "EN2002a.C.words846"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.13,
+      "originalEnd": 368.13,
+      "text": ".",
+      "wordId": "EN2002a.D.words291"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.13,
+      "originalEnd": 368.3,
+      "text": "So",
+      "wordId": "EN2002a.D.words293"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.3,
+      "originalEnd": 368.56,
+      "text": "yeah",
+      "wordId": "EN2002a.D.words294"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 368.44,
+      "originalEnd": 368.44,
+      "text": ".",
+      "wordId": "EN2002a.A.words251"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 368.44,
+      "originalEnd": 368.95,
+      "text": "True",
+      "wordId": "EN2002a.A.words253"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.56,
+      "originalEnd": 368.56,
+      "text": ",",
+      "wordId": "EN2002a.D.words295"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.56,
+      "originalEnd": 368.66,
+      "text": "there",
+      "wordId": "EN2002a.D.words296"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 368.66,
+      "originalEnd": 369.9,
+      "text": "you",
+      "wordId": "EN2002a.D.words297"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 368.95,
+      "originalEnd": 368.95,
+      "text": ",",
+      "wordId": "EN2002a.A.words254"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 368.95,
+      "originalEnd": 369.14,
+      "text": "yeah",
+      "wordId": "EN2002a.A.words255"
+    },
+    {
+      "speaker": "A",
+      "originalStart": 369.14,
+      "originalEnd": 369.14,
+      "text": ".",
+      "wordId": "EN2002a.A.words256"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 369.33,
+      "originalEnd": 369.33,
+      "text": ".",
+      "wordId": "EN2002a.C.words847"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 369.33,
+      "originalEnd": 369.55,
+      "text": "So",
+      "wordId": "EN2002a.C.words848"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 369.55,
+      "originalEnd": 369.71,
+      "text": "should",
+      "wordId": "EN2002a.C.words849"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 369.71,
+      "originalEnd": 369.82,
+      "text": "we",
+      "wordId": "EN2002a.C.words850"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 369.82,
+      "originalEnd": 370.33,
+      "text": "try",
+      "wordId": "EN2002a.C.words851"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 369.9,
+      "originalEnd": 370.31,
+      "text": "go",
+      "wordId": "EN2002a.D.words298"
+    },
+    {
+      "speaker": "D",
+      "originalStart": 370.31,
+      "originalEnd": 370.31,
+      "text": ".",
+      "wordId": "EN2002a.D.words299"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 370.33,
+      "originalEnd": 370.57,
+      "text": "try",
+      "wordId": "EN2002a.C.words852"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 370.57,
+      "originalEnd": 370.73,
+      "text": "to",
+      "wordId": "EN2002a.C.words853"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 370.73,
+      "originalEnd": 370.93,
+      "text": "do",
+      "wordId": "EN2002a.C.words854"
+    },
+    {
+      "speaker": "C",
+      "originalStart": 370.93,
+      "originalEnd": 371.0,
+      "text": "a",
+      "wordId": "EN2002a.C.words855"
+    }
+  ],
+  "displayNormalization": "Whitespace before punctuation and leading punctuation normalized in display sections; original word annotations preserved below."
+}
