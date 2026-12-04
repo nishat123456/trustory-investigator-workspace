@@ -40,6 +40,12 @@ The server binds to `127.0.0.1`. This is a local application, not a hosted multi
 
 **Start with `/experience` for the current showcase.** The older pages remain available, but their counts, prices and workflow descriptions should not be copied as current claims without checking the implementation.
 
+## Product interface
+
+The product uses a white Swiss-style grid with thin rules, precise typography and mostly outlined green action/red review controls. Home and Case Overview include source-format bars, a finding-review donut and a recognition-confidence histogram. Counts come from current statements and review decisions; confidence is not measured transcription accuracy. Empty data is shown explicitly.
+
+Evidence exposes video transcription (MP4/MOV/WebM), audio transcription and handwriting/scan extraction (PNG/JPEG/TIFF/scanned PDF). Existing captures verify video/audio Transcribe output and font-rendered handwriting-style Textract output against source hashes. Genuine handwritten photos use the same extraction path, but real-handwriting accuracy has not been validated. Fresh AWS processing still requires an active Hub SSO session.
+
 ## Investigation workflow
 
 The product is organized around an active investigation rather than twelve independent modules.

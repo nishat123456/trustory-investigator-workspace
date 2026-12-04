@@ -17,7 +17,7 @@ function caseFromRecordings(spec, resolveRecording, transcribe) {
   }
   const item = {id: spec.id, title: spec.title, kind: 'Synthetic recording demo',
     summary: spec.summary, sources: [], statements: [],
-    meta: {collection:'Synthetic showcase only', claims:'Human annotations, not model findings',
+    meta: {collection:'Synthetic showcase only', claims:'Human annotations, not model findings', sourceFiles:[],
       speakerAttribution:'Unattributed; a recording label does not establish identity'}};
   const pending = spec.recordings.map((row, index) => {
     const id = 'recording-' + (index + 1);
@@ -45,6 +45,7 @@ function caseFromRecordings(spec, resolveRecording, transcribe) {
       }
       matches[0].claims.push({event:annotation.event, property:annotation.property, value:annotation.value});
     }
+    item.meta.sourceFiles.push({statementId:id,file:path.basename(filename)});
     item.sources.push({id, title:row.label, detail:`Synthetic recording transcribed by ${result.processing.engine}. Verify the automatic transcript against playback.`});
     item.statements.push({id, label:row.label, speaker:'Unattributed speaker(s)', type:'Recording · Automatic transcript',
       sourceId:id, processing:result.processing, segments});

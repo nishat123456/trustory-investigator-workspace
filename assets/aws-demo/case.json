@@ -22,12 +22,12 @@
       "id": "recording-1",
       "label": "Synthetic account A",
       "speaker": "Unattributed speaker(s)",
-      "type": "Recording · Automatic transcript",
+      "type": "Recording \u00b7 Automatic transcript",
       "sourceId": "recording-1",
       "segments": [
         {
           "start": 0.009,
-          "cue": "00:00 · spk_0",
+          "cue": "00:00 \u00b7 spk_0",
           "text": "The delivery truck stopped at the gate. The gate was open.",
           "claims": [
             {
@@ -56,12 +56,12 @@
       "id": "recording-2",
       "label": "Synthetic account B",
       "speaker": "Unattributed speaker(s)",
-      "type": "Recording · Automatic transcript",
+      "type": "Recording \u00b7 Automatic transcript",
       "sourceId": "recording-2",
       "segments": [
         {
           "start": 0.009,
-          "cue": "00:00 · spk_0",
+          "cue": "00:00 \u00b7 spk_0",
           "text": "The delivery truck stopped at the gate. The gate was closed.",
           "claims": [
             {
@@ -90,6 +90,16 @@
   "meta": {
     "collection": "Synthetic showcase only",
     "claims": "Human annotations, not model findings",
-    "speakerAttribution": "Unattributed; a recording label does not establish identity"
+    "speakerAttribution": "Unattributed; a recording label does not establish identity",
+    "sourceFiles": [
+      {
+        "statementId": "recording-1",
+        "file": "account-a.mp4"
+      },
+      {
+        "statementId": "recording-2",
+        "file": "account-b.mp4"
+      }
+    ]
   }
 }

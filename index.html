@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17212b">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="TruStory. Source-linked statement review for the Mississippi AI Innovation Hub.">
   <title>TruStory | Statement Review</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -17,6 +17,7 @@
   <script defer src="core.js"></script>
   <script defer src="workflow.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="charts.js"></script>
   <script defer src="modules.js"></script>
   <script defer src="cloud.js"></script>
   <script defer src="ami.js"></script>
@@ -105,7 +106,7 @@
   <dialog id="createCaseDialog" class="dialog compact-dialog" aria-labelledby="createCaseTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="createCaseTitle">Create investigation</h2><p>Creates an empty investigation on this device. Add approved public or synthetic evidence next.</p><form id="createCaseForm" class="form-stack"><label>Case title<input id="newCaseTitle" required maxlength="120" value="New review case"></label><label>Summary<textarea id="newCaseSummary" required maxlength="600">A local investigation for approved public or synthetic source review.</textarea></label><div class="dialog-actions"><button class="button subtle" data-close type="button">Cancel</button><button class="button dark" type="submit">Create case</button></div></form></dialog>
   <dialog id="searchDialog" class="dialog search-dialog" aria-labelledby="searchTitle"><button class="icon-button dialog-close" data-close type="button" title="Close" aria-label="Close"><i data-lucide="x" aria-hidden="true"></i></button><h2 id="searchTitle">Global search</h2><p id="searchSummary" class="dialog-subtitle"></p><div id="searchResults" class="search-results"></div></dialog>
   <input id="mediaInput" type="file" accept="audio/*,video/*" hidden>
-  <input id="evidenceInput" type="file" accept="audio/*,video/*,.pdf,.docx,.txt,.png,.jpg,.jpeg,.tiff" multiple hidden>
+  <input id="evidenceInput" type="file" accept="audio/*,video/*,.pdf,.docx,.txt,.png,.jpg,.jpeg,.tif,.tiff" multiple hidden>
   <dialog id="typedEvidenceDialog" class="dialog compact-dialog" aria-labelledby="typedEvidenceTitle"><button class="icon-button dialog-close" type="button" data-close aria-label="Close typed note">×</button><h2 id="typedEvidenceTitle">Add typed note</h2><form id="typedEvidenceForm" class="form-stack"><label>Note name<input id="typedEvidenceName" maxlength="120" value="Investigator note" required></label><label>Source text<textarea id="typedEvidenceText" maxlength="60000" rows="8" required></textarea></label><p>The note is registered locally. Select Process to add its text to this investigation.</p><button class="p-btn p-btn-primary" type="submit">Register note</button></form></dialog>
   <dialog id="evidencePreview" class="dialog" aria-labelledby="evidencePreviewTitle"><button class="icon-button dialog-close" type="button" data-close aria-label="Close evidence preview">×</button><h2 id="evidencePreviewTitle">Evidence preview</h2><div id="evidencePreviewContent"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
