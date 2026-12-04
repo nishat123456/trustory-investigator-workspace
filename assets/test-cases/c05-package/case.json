@@ -1,0 +1,450 @@
+{
+  "id": "c05-package",
+  "title": "Missing package (omissions)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Resident interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 eee94eeba1c63fce2dece61713656cc864930808a344ab3c9a473a8748d5dddc. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Driver interview",
+      "detail": "Team-authored fictional source. audio / noisy. SHA-256 dcbd32e671669e2d0cb3c3c4e71d01ff54ee47cc10af8a28570458b85a820dbb. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Neighbor note",
+      "detail": "Team-authored fictional source. txt / document. SHA-256 13155120de41b3f5f3cf04b05752ba04d22043b71a35f08fdbb7aa3b23fb705e. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Resident interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 6.05,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The scratching be delivered at 2:30 in the afternoon, but there was nothing at my door. I got home at 5.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.09,
+              "text": "The",
+              "probability": 0.732
+            },
+            {
+              "start": 0.09,
+              "end": 0.61,
+              "text": "scratching",
+              "probability": 0.002
+            },
+            {
+              "start": 0.61,
+              "end": 0.85,
+              "text": "be",
+              "probability": 0.54
+            },
+            {
+              "start": 0.85,
+              "end": 1.25,
+              "text": "delivered",
+              "probability": 0.996
+            },
+            {
+              "start": 1.25,
+              "end": 1.37,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 1.37,
+              "end": 1.97,
+              "text": "2:30",
+              "probability": 0.995
+            },
+            {
+              "start": 1.97,
+              "end": 2.13,
+              "text": "in",
+              "probability": 1
+            },
+            {
+              "start": 2.13,
+              "end": 2.569,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 2.569,
+              "end": 2.88,
+              "text": "afternoon,",
+              "probability": 0.999
+            },
+            {
+              "start": 3.089,
+              "end": 3.24,
+              "text": "but",
+              "probability": 0.999
+            },
+            {
+              "start": 3.24,
+              "end": 3.369,
+              "text": "there",
+              "probability": 1
+            },
+            {
+              "start": 3.369,
+              "end": 3.569,
+              "text": "was",
+              "probability": 1
+            },
+            {
+              "start": 3.569,
+              "end": 3.849,
+              "text": "nothing",
+              "probability": 1
+            },
+            {
+              "start": 3.849,
+              "end": 4.05,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 4.05,
+              "end": 4.21,
+              "text": "my",
+              "probability": 1
+            },
+            {
+              "start": 4.21,
+              "end": 4.61,
+              "text": "door.",
+              "probability": 1
+            },
+            {
+              "start": 4.889,
+              "end": 5.05,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 5.05,
+              "end": 5.32,
+              "text": "got",
+              "probability": 0.999
+            },
+            {
+              "start": 5.32,
+              "end": 5.53,
+              "text": "home",
+              "probability": 1
+            },
+            {
+              "start": 5.53,
+              "end": 5.65,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 5.65,
+              "end": 6.05,
+              "text": "5.",
+              "probability": 0.997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Driver interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 7.369,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "I left the package on the porch at about 4 o'clock. Nobody signed for it. I took a photo of the porch.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.209,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 0.209,
+              "end": 0.449,
+              "text": "left",
+              "probability": 0.996
+            },
+            {
+              "start": 0.449,
+              "end": 0.689,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 0.689,
+              "end": 1.09,
+              "text": "package",
+              "probability": 0.999
+            },
+            {
+              "start": 1.09,
+              "end": 1.289,
+              "text": "on",
+              "probability": 1
+            },
+            {
+              "start": 1.289,
+              "end": 1.529,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 1.529,
+              "end": 1.809,
+              "text": "porch",
+              "probability": 0.999
+            },
+            {
+              "start": 1.809,
+              "end": 2.13,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 2.13,
+              "end": 2.289,
+              "text": "about",
+              "probability": 1
+            },
+            {
+              "start": 2.289,
+              "end": 2.65,
+              "text": "4",
+              "probability": 1
+            },
+            {
+              "start": 2.65,
+              "end": 3.19,
+              "text": "o'clock.",
+              "probability": 0.997
+            },
+            {
+              "start": 3.73,
+              "end": 4.309,
+              "text": "Nobody",
+              "probability": 0.998
+            },
+            {
+              "start": 4.309,
+              "end": 4.69,
+              "text": "signed",
+              "probability": 1
+            },
+            {
+              "start": 4.69,
+              "end": 4.849,
+              "text": "for",
+              "probability": 1
+            },
+            {
+              "start": 4.849,
+              "end": 5.3,
+              "text": "it.",
+              "probability": 1
+            },
+            {
+              "start": 5.53,
+              "end": 5.809,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 5.809,
+              "end": 6.01,
+              "text": "took",
+              "probability": 1
+            },
+            {
+              "start": 6.01,
+              "end": 6.17,
+              "text": "a",
+              "probability": 1
+            },
+            {
+              "start": 6.17,
+              "end": 6.489,
+              "text": "photo",
+              "probability": 1
+            },
+            {
+              "start": 6.489,
+              "end": 6.69,
+              "text": "of",
+              "probability": 0.999
+            },
+            {
+              "start": 6.69,
+              "end": 6.889,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 6.889,
+              "end": 7.369,
+              "text": "porch.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Neighbor note",
+      "speaker": "Fictional document author",
+      "type": "direct-text",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Section 1",
+          "text": "I saw a delivery van on the street in the afternoon. I did not see the driver walk to any porch.",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-76308fc2-5ea3-4261-88a9-ed9ae72c2b05",
+        "sha256": "eee94eeba1c63fce2dece61713656cc864930808a344ab3c9a473a8748d5dddc"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-0f39f6f2-cfdc-422e-8376-4cd1923a1c2a",
+        "sha256": "dcbd32e671669e2d0cb3c3c4e71d01ff54ee47cc10af8a28570458b85a820dbb"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-text",
+        "serviceJobId": null,
+        "sha256": "13155120de41b3f5f3cf04b05752ba04d22043b71a35f08fdbb7aa3b23fb705e"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.m4a",
+        "sha256": "eee94eeba1c63fce2dece61713656cc864930808a344ab3c9a473a8748d5dddc",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.mp3",
+        "sha256": "dcbd32e671669e2d0cb3c3c4e71d01ff54ee47cc10af8a28570458b85a820dbb",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.txt",
+        "sha256": "13155120de41b3f5f3cf04b05752ba04d22043b71a35f08fdbb7aa3b23fb705e",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "S1 states the delivery was supposed to be at 2:30, but the person got home at 5 and found nothing. S2 states the package was left at about 4 o'clock and nobody signed for it.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The scratching be delivered at 2:30 in the afternoon, but there was nothing at my door. I got home at 5."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I left the package on the porch at about 4 o'clock. Nobody signed for it. I took a photo of the porch."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "S1 states the delivery was supposed to be at 2:30, but the person got home at 5 and found nothing. S3 does not mention a specific time for the delivery van sighting.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The scratching be delivered at 2:30 in the afternoon, but there was nothing at my door. I got home at 5."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "I saw a delivery van on the street in the afternoon. I did not see the driver walk to any porch."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "conflict",
+          "reason": "S2 states the package was left at about 4 o'clock and nobody signed for it. S3 does not mention a specific time for the delivery van sighting.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I left the package on the porch at about 4 o'clock. Nobody signed for it. I took a photo of the porch."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "I saw a delivery van on the street in the afternoon. I did not see the driver walk to any porch."
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "duplicatesRemoved": 0,
+      "returned": 3,
+      "usage": {
+        "inputTokens": 274,
+        "outputTokens": 494,
+        "totalTokens": 768
+      },
+      "processedAt": "2026-12-02T23:55:39.796Z"
+    }
+  }
+}

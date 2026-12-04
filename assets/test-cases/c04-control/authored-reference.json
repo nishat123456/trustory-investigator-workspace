@@ -1,0 +1,79 @@
+{
+  "id": "c04-control",
+  "title": "Library returns (consistent control)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Desk assistant interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "clean",
+      "text": "The courier dropped off three crates of books at nine in the morning. I signed for them at the front desk.",
+      "facts": [
+        [
+          "crate_count",
+          "3",
+          "three crates of books"
+        ],
+        [
+          "delivery_time",
+          "~09:00",
+          "at nine in the morning"
+        ],
+        [
+          "signed_at",
+          "front desk",
+          "at the front desk"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Courier voice memo",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "phone",
+      "text": "Delivered three crates to the library just after nine. Signature taken at the front desk.",
+      "facts": [
+        [
+          "crate_count",
+          "3",
+          "three crates"
+        ],
+        [
+          "delivery_time",
+          "~09:05",
+          "just after nine"
+        ],
+        [
+          "signed_at",
+          "front desk",
+          "at the front desk"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Delivery slip (photo)",
+      "kind": "png",
+      "text": "DELIVERY SLIP\n3 crates - books\nReceived 9:04 AM\nFront desk",
+      "facts": [
+        [
+          "crate_count",
+          "3",
+          "3 crates"
+        ],
+        [
+          "delivery_time",
+          "09:04",
+          "9:04 AM"
+        ],
+        [
+          "signed_at",
+          "front desk",
+          "Front desk"
+        ]
+      ]
+    }
+  ]
+}

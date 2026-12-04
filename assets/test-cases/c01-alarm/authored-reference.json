@@ -1,0 +1,87 @@
+{
+  "id": "c01-alarm",
+  "title": "Warehouse alarm",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Night guard interview",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "clean",
+      "text": "I heard the fire alarm at ten past ten at night. I walked everyone out through the east door. Nobody was hurt.",
+      "facts": [
+        [
+          "alarm_time",
+          "~22:10",
+          "ten past ten at night"
+        ],
+        [
+          "exit_door",
+          "east",
+          "through the east door"
+        ],
+        [
+          "injuries",
+          "none",
+          "Nobody was hurt"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Maintenance technician interview",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "noisy",
+      "text": "The alarm went off at about ten twenty five. We left by the east door. One worker twisted an ankle on the stairs.",
+      "facts": [
+        [
+          "alarm_time",
+          "~22:25",
+          "about ten twenty five"
+        ],
+        [
+          "exit_door",
+          "east",
+          "by the east door"
+        ],
+        [
+          "injuries",
+          "one",
+          "One worker twisted an ankle"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Supervisor typed note",
+      "kind": "txt",
+      "text": "Alarm reported around 10:15 PM. Building cleared through the east exit. Waiting on the panel log.",
+      "facts": [
+        [
+          "alarm_time",
+          "~22:15",
+          "around 10:15 PM"
+        ],
+        [
+          "exit_door",
+          "east",
+          "through the east exit"
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Alarm panel log (scan)",
+      "kind": "scan",
+      "text": "ALARM PANEL LOG - ZONE 4\nFIRE ALARM TRIGGERED 22:12\nSYSTEM RESET 22:41\nTEST LOG FOR DEMONSTRATION ONLY",
+      "facts": [
+        [
+          "alarm_time",
+          "22:12",
+          "TRIGGERED 22:12"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "id": "c04-control",
+  "title": "Library returns (consistent control)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Desk assistant interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 fc8243bf33aec6f8411b1ea6ff32d8c265c5518883953d3c7bc944b7f7cb24cb. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Courier voice memo",
+      "detail": "Team-authored fictional source. audio / phone. SHA-256 2f174d6aac4a6ff2413c7cf8dcdb0ec220e7cc8e6150a6b786484487e1b01a77. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Delivery slip (photo)",
+      "detail": "Team-authored fictional source. png / document. SHA-256 19fda2a2cc0770de80843d79c2dc1780f11e306980ba1bcb24aa8da7d5b950c6. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Desk assistant interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 5.17,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The courier drop off recreates some books at night in the morning. I signed for them at the front desk.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.2,
+              "text": "The",
+              "probability": 0.951
+            },
+            {
+              "start": 0.2,
+              "end": 0.629,
+              "text": "courier",
+              "probability": 0.378
+            },
+            {
+              "start": 0.629,
+              "end": 0.639,
+              "text": "drop",
+              "probability": 0.01
+            },
+            {
+              "start": 0.639,
+              "end": 0.649,
+              "text": "off",
+              "probability": 0.448
+            },
+            {
+              "start": 0.649,
+              "end": 1.69,
+              "text": "recreates",
+              "probability": 0.044
+            },
+            {
+              "start": 1.69,
+              "end": 1.889,
+              "text": "some",
+              "probability": 0.863
+            },
+            {
+              "start": 1.889,
+              "end": 2.13,
+              "text": "books",
+              "probability": 0.999
+            },
+            {
+              "start": 2.13,
+              "end": 2.289,
+              "text": "at",
+              "probability": 0.997
+            },
+            {
+              "start": 2.289,
+              "end": 2.48,
+              "text": "night",
+              "probability": 0.958
+            },
+            {
+              "start": 2.48,
+              "end": 2.609,
+              "text": "in",
+              "probability": 0.996
+            },
+            {
+              "start": 2.609,
+              "end": 2.769,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 2.769,
+              "end": 3.289,
+              "text": "morning.",
+              "probability": 0.996
+            },
+            {
+              "start": 3.609,
+              "end": 3.809,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 3.809,
+              "end": 4.05,
+              "text": "signed",
+              "probability": 0.995
+            },
+            {
+              "start": 4.05,
+              "end": 4.239,
+              "text": "for",
+              "probability": 1
+            },
+            {
+              "start": 4.239,
+              "end": 4.34,
+              "text": "them",
+              "probability": 1
+            },
+            {
+              "start": 4.34,
+              "end": 4.489,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 4.489,
+              "end": 4.599,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 4.599,
+              "end": 4.929,
+              "text": "front",
+              "probability": 0.999
+            },
+            {
+              "start": 4.929,
+              "end": 5.17,
+              "text": "desk.",
+              "probability": 0.997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Courier voice memo",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 4.969,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "Delivered 3 grades to the library just after 9. Signature taken at the front desk.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.4,
+              "text": "Delivered",
+              "probability": 0.594
+            },
+            {
+              "start": 0.4,
+              "end": 0.639,
+              "text": "3",
+              "probability": 0.995
+            },
+            {
+              "start": 0.639,
+              "end": 1.049,
+              "text": "grades",
+              "probability": 0.054
+            },
+            {
+              "start": 1.049,
+              "end": 1.169,
+              "text": "to",
+              "probability": 0.999
+            },
+            {
+              "start": 1.169,
+              "end": 1.25,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 1.25,
+              "end": 1.85,
+              "text": "library",
+              "probability": 0.999
+            },
+            {
+              "start": 1.85,
+              "end": 2.089,
+              "text": "just",
+              "probability": 0.999
+            },
+            {
+              "start": 2.089,
+              "end": 2.359,
+              "text": "after",
+              "probability": 0.999
+            },
+            {
+              "start": 2.359,
+              "end": 2.94,
+              "text": "9.",
+              "probability": 0.995
+            },
+            {
+              "start": 3.21,
+              "end": 3.809,
+              "text": "Signature",
+              "probability": 0.981
+            },
+            {
+              "start": 3.809,
+              "end": 4.13,
+              "text": "taken",
+              "probability": 0.997
+            },
+            {
+              "start": 4.13,
+              "end": 4.289,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 4.289,
+              "end": 4.4,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 4.4,
+              "end": 4.69,
+              "text": "front",
+              "probability": 0.999
+            },
+            {
+              "start": 4.69,
+              "end": 4.969,
+              "text": "desk.",
+              "probability": 0.998
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Delivery slip (photo)",
+      "speaker": "Fictional document author",
+      "type": "amazon-textract",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "DELIVERY SLIP",
+          "claims": [],
+          "confidence": 1,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "3 crates - books",
+          "claims": [],
+          "confidence": 0.9907809448242187,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Received 9:04 AM",
+          "claims": [],
+          "confidence": 0.9984056091308594,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Front desk",
+          "claims": [],
+          "confidence": 1,
+          "needsReview": false
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-09c372bb-5889-4608-bc9b-89830e78986a",
+        "sha256": "fc8243bf33aec6f8411b1ea6ff32d8c265c5518883953d3c7bc944b7f7cb24cb"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-66923e07-3a71-440b-bb5b-fc867444997e",
+        "sha256": "2f174d6aac4a6ff2413c7cf8dcdb0ec220e7cc8e6150a6b786484487e1b01a77"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "amazon-textract",
+        "serviceJobId": null,
+        "sha256": "19fda2a2cc0770de80843d79c2dc1780f11e306980ba1bcb24aa8da7d5b950c6"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.mp3",
+        "sha256": "fc8243bf33aec6f8411b1ea6ff32d8c265c5518883953d3c7bc944b7f7cb24cb",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.wav",
+        "sha256": "2f174d6aac4a6ff2413c7cf8dcdb0ec220e7cc8e6150a6b786484487e1b01a77",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.png",
+        "sha256": "19fda2a2cc0770de80843d79c2dc1780f11e306980ba1bcb24aa8da7d5b950c6",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "agreement",
+          "reason": "Both statements mention a delivery to a library and a signature taken at the front desk.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I signed for them at the front desk."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Signature taken at the front desk."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "agreement",
+          "reason": "Both statements mention the delivery of books.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "recreates some books"
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Delivered 3 grades to the library"
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "agreement",
+          "reason": "Both statements mention the time of delivery being in the morning.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "drop off recreates some books at night in the morning"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 2,
+              "quote": "Received 9:04 AM"
+            }
+          ]
+        },
+        {
+          "id": "aws-3",
+          "relation": "agreement",
+          "reason": "Both statements mention the number of items delivered being three.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Delivered 3 grades"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 1,
+              "quote": "3 crates - books"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "index": 4,
+          "relation": "conflict",
+          "reason": "S1 mentions 'recreates some books' while S2 and S3 mention 'grades' and 'crates'.",
+          "problem": "Finding must have a relation, a reason and exactly two cited excerpts.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "recreates some books"
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Delivered 3 grades"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 1,
+              "quote": "3 crates - books"
+            }
+          ]
+        }
+      ],
+      "duplicatesRemoved": 0,
+      "returned": 5,
+      "usage": {
+        "inputTokens": 280,
+        "outputTokens": 510,
+        "totalTokens": 790
+      },
+      "processedAt": "2026-12-02T23:55:11.191Z"
+    }
+  }
+}

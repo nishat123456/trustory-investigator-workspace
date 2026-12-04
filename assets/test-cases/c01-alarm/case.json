@@ -1,0 +1,616 @@
+{
+  "id": "c01-alarm",
+  "title": "Warehouse alarm",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Night guard interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 522d97b2d2f6b49fb6f5ae869e60a755a4031c3bbbd6da3dc5c26eb42ed38aff. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Maintenance technician interview",
+      "detail": "Team-authored fictional source. audio / noisy. SHA-256 1ebbd6405ece349e2d300f4ac9f51ce8a4292801e411396de2f8900147c232bd. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Supervisor typed note",
+      "detail": "Team-authored fictional source. txt / document. SHA-256 471ec8e550da65c81a5eeb19365a79e115d125f527e1ea315436c7843d533249. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S4",
+      "title": "Alarm panel log (scan)",
+      "detail": "Team-authored fictional source. scan / document. SHA-256 5b77c8fc60e05401211ae50a26d7801dead298178c59e0837a9837dd99ae2a77. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Night guard interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 6.01,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "I heard the fire alarm at 10:00 at night. I walked everyone out through the east door. Nobody was hurt.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.129,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 0.129,
+              "end": 0.33,
+              "text": "heard",
+              "probability": 0.996
+            },
+            {
+              "start": 0.33,
+              "end": 0.49,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 0.49,
+              "end": 0.769,
+              "text": "fire",
+              "probability": 1
+            },
+            {
+              "start": 0.769,
+              "end": 1.059,
+              "text": "alarm",
+              "probability": 1
+            },
+            {
+              "start": 1.059,
+              "end": 1.169,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 1.169,
+              "end": 1.929,
+              "text": "10:00",
+              "probability": 0.009
+            },
+            {
+              "start": 1.929,
+              "end": 2.089,
+              "text": "at",
+              "probability": 0.996
+            },
+            {
+              "start": 2.089,
+              "end": 2.49,
+              "text": "night.",
+              "probability": 0.999
+            },
+            {
+              "start": 2.769,
+              "end": 2.93,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 2.93,
+              "end": 3.549,
+              "text": "walked",
+              "probability": 0.999
+            },
+            {
+              "start": 3.549,
+              "end": 3.65,
+              "text": "everyone",
+              "probability": 0.999
+            },
+            {
+              "start": 3.65,
+              "end": 3.93,
+              "text": "out",
+              "probability": 0.999
+            },
+            {
+              "start": 3.93,
+              "end": 4.05,
+              "text": "through",
+              "probability": 0.999
+            },
+            {
+              "start": 4.05,
+              "end": 4.159,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 4.159,
+              "end": 4.489,
+              "text": "east",
+              "probability": 0.995
+            },
+            {
+              "start": 4.489,
+              "end": 4.849,
+              "text": "door.",
+              "probability": 0.998
+            },
+            {
+              "start": 5.139,
+              "end": 5.61,
+              "text": "Nobody",
+              "probability": 0.996
+            },
+            {
+              "start": 5.61,
+              "end": 5.849,
+              "text": "was",
+              "probability": 0.999
+            },
+            {
+              "start": 5.849,
+              "end": 6.01,
+              "text": "hurt.",
+              "probability": 0.996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Maintenance technician interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 7.829,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The alarm went off at about 10:25. We leapt by the east door. One worker twisted an ankle on the stairs.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.159,
+              "text": "The",
+              "probability": 0.997
+            },
+            {
+              "start": 0.159,
+              "end": 0.569,
+              "text": "alarm",
+              "probability": 0.998
+            },
+            {
+              "start": 0.569,
+              "end": 0.769,
+              "text": "went",
+              "probability": 1
+            },
+            {
+              "start": 0.769,
+              "end": 1.009,
+              "text": "off",
+              "probability": 0.999
+            },
+            {
+              "start": 1.009,
+              "end": 1.289,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 1.289,
+              "end": 1.45,
+              "text": "about",
+              "probability": 1
+            },
+            {
+              "start": 1.45,
+              "end": 3,
+              "text": "10:25.",
+              "probability": 0.999
+            },
+            {
+              "start": 3.309,
+              "end": 3.44,
+              "text": "We",
+              "probability": 0.999
+            },
+            {
+              "start": 3.44,
+              "end": 3.769,
+              "text": "leapt",
+              "probability": 0.103
+            },
+            {
+              "start": 3.769,
+              "end": 3.97,
+              "text": "by",
+              "probability": 1
+            },
+            {
+              "start": 3.97,
+              "end": 4.09,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 4.09,
+              "end": 4.449,
+              "text": "east",
+              "probability": 0.999
+            },
+            {
+              "start": 4.449,
+              "end": 4.889,
+              "text": "door.",
+              "probability": 1
+            },
+            {
+              "start": 5.21,
+              "end": 5.449,
+              "text": "One",
+              "probability": 0.997
+            },
+            {
+              "start": 5.449,
+              "end": 5.849,
+              "text": "worker",
+              "probability": 1
+            },
+            {
+              "start": 5.849,
+              "end": 6.36,
+              "text": "twisted",
+              "probability": 1
+            },
+            {
+              "start": 6.36,
+              "end": 6.489,
+              "text": "an",
+              "probability": 1
+            },
+            {
+              "start": 6.489,
+              "end": 6.88,
+              "text": "ankle",
+              "probability": 0.997
+            },
+            {
+              "start": 6.88,
+              "end": 7.05,
+              "text": "on",
+              "probability": 0.998
+            },
+            {
+              "start": 7.05,
+              "end": 7.17,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 7.17,
+              "end": 7.829,
+              "text": "stairs.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Supervisor typed note",
+      "speaker": "Fictional document author",
+      "type": "direct-text",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Section 1",
+          "text": "Alarm reported around 10:15 PM. Building cleared through the east exit. Waiting on the panel log.",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Alarm panel log (scan)",
+      "speaker": "Fictional document author",
+      "type": "amazon-textract",
+      "sourceId": "S4",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "ALARM PANEL LOG - ZONE 4",
+          "claims": [],
+          "confidence": 0.9871781158447266,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "FIRE ALARM TRIGGERED 22:12",
+          "claims": [],
+          "confidence": 0.979870834350586,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "SYSTEM RESET 22:41",
+          "claims": [],
+          "confidence": 0.9883131408691406,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "TEST LOG FOR DEMONSTRATION ONLY",
+          "claims": [],
+          "confidence": 0.9990433502197266,
+          "needsReview": false
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-60ee230d-dc69-49f5-b66e-bd4a67071d0f",
+        "sha256": "522d97b2d2f6b49fb6f5ae869e60a755a4031c3bbbd6da3dc5c26eb42ed38aff"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-e0379156-a95a-4b3a-8cd5-8fe8bef5e299",
+        "sha256": "1ebbd6405ece349e2d300f4ac9f51ce8a4292801e411396de2f8900147c232bd"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-text",
+        "serviceJobId": null,
+        "sha256": "471ec8e550da65c81a5eeb19365a79e115d125f527e1ea315436c7843d533249"
+      },
+      {
+        "sourceId": "S4",
+        "engine": "amazon-textract",
+        "serviceJobId": "570805eca726858ca1a3234c2154fbcde7b038ce8d7666b46c0ece4074c8e53c",
+        "sha256": "5b77c8fc60e05401211ae50a26d7801dead298178c59e0837a9837dd99ae2a77"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.mp3",
+        "sha256": "522d97b2d2f6b49fb6f5ae869e60a755a4031c3bbbd6da3dc5c26eb42ed38aff",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.wav",
+        "sha256": "1ebbd6405ece349e2d300f4ac9f51ce8a4292801e411396de2f8900147c232bd",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.txt",
+        "sha256": "471ec8e550da65c81a5eeb19365a79e115d125f527e1ea315436c7843d533249",
+        "audio": false
+      },
+      {
+        "statementId": "S4",
+        "file": "S4.pdf",
+        "sha256": "5b77c8fc60e05401211ae50a26d7801dead298178c59e0837a9837dd99ae2a77",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I heard the fire alarm at 10:00 at night."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "The alarm went off at about 10:25."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I heard the fire alarm at 10:00 at night."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Alarm reported around 10:15 PM."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "The alarm went off at about 10:25."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Alarm reported around 10:15 PM."
+            }
+          ]
+        },
+        {
+          "id": "aws-3",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I heard the fire alarm at 10:00 at night."
+            },
+            {
+              "statementId": "S4",
+              "segmentIndex": 1,
+              "quote": "FIRE ALARM TRIGGERED 22:12"
+            }
+          ]
+        },
+        {
+          "id": "aws-4",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "The alarm went off at about 10:25."
+            },
+            {
+              "statementId": "S4",
+              "segmentIndex": 1,
+              "quote": "FIRE ALARM TRIGGERED 22:12"
+            }
+          ]
+        },
+        {
+          "id": "aws-5",
+          "relation": "conflict",
+          "reason": "Different times for the fire alarm activation.",
+          "refs": [
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Alarm reported around 10:15 PM."
+            },
+            {
+              "statementId": "S4",
+              "segmentIndex": 1,
+              "quote": "FIRE ALARM TRIGGERED 22:12"
+            }
+          ]
+        },
+        {
+          "id": "aws-6",
+          "relation": "conflict",
+          "reason": "Different outcomes regarding injuries.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "Nobody was hurt."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "One worker twisted an ankle on the stairs."
+            }
+          ]
+        },
+        {
+          "id": "aws-7",
+          "relation": "agreement",
+          "reason": "Both statements mention the fire alarm being triggered and the evacuation through the east door.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I walked everyone out through the east door."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "We leapt by the east door."
+            }
+          ]
+        },
+        {
+          "id": "aws-8",
+          "relation": "agreement",
+          "reason": "Both statements mention the fire alarm being triggered and the evacuation through the east door.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "I walked everyone out through the east door."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Building cleared through the east exit."
+            }
+          ]
+        },
+        {
+          "id": "aws-9",
+          "relation": "agreement",
+          "reason": "Both statements mention the fire alarm being triggered and the evacuation through the east door.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "We leapt by the east door."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Building cleared through the east exit."
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "duplicatesRemoved": 0,
+      "returned": 10,
+      "usage": {
+        "inputTokens": 358,
+        "outputTokens": 978,
+        "totalTokens": 1336
+      },
+      "processedAt": "2026-12-02T23:52:50.400Z"
+    }
+  }
+}

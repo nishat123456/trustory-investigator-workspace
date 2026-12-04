@@ -1,0 +1,64 @@
+{
+  "id": "c06-dispatch",
+  "title": "Disabled vehicle call (phone audio)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Caller recording",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "phone",
+      "text": "There's a car stopped in the left lane on Elm Street near the school. The hazard lights are off. It has been there about ten minutes.",
+      "facts": [
+        [
+          "street",
+          "elm",
+          "on Elm Street"
+        ],
+        [
+          "hazards",
+          "off",
+          "The hazard lights are off"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Responding officer note",
+      "kind": "docx",
+      "text": "Arrived on Oak Street near the school. Vehicle in the left lane with hazard lights on. Driver waiting for a tow.",
+      "facts": [
+        [
+          "street",
+          "oak",
+          "Arrived on Oak Street"
+        ],
+        [
+          "hazards",
+          "on",
+          "with hazard lights on"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Tow driver interview",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "noisy",
+      "text": "I picked up the car on Elm Street by the school. The flashers were blinking when I got there.",
+      "facts": [
+        [
+          "street",
+          "elm",
+          "on Elm Street"
+        ],
+        [
+          "hazards",
+          "on",
+          "The flashers were blinking"
+        ]
+      ]
+    }
+  ]
+}

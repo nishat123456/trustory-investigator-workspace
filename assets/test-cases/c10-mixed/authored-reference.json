@@ -1,0 +1,112 @@
+{
+  "id": "c10-mixed",
+  "title": "Community center incident (five sources)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Front desk interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "clean",
+      "text": "The water leak started in the gym around three in the afternoon. We moved the children to the library.",
+      "facts": [
+        [
+          "leak_time",
+          "~15:00",
+          "around three in the afternoon"
+        ],
+        [
+          "leak_room",
+          "gym",
+          "in the gym"
+        ],
+        [
+          "moved_to",
+          "library",
+          "to the library"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Custodian interview",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "noisy",
+      "text": "I found water coming through the gym ceiling at about three ten. The kids went to the cafeteria.",
+      "facts": [
+        [
+          "leak_time",
+          "~15:10",
+          "about three ten"
+        ],
+        [
+          "leak_room",
+          "gym",
+          "the gym ceiling"
+        ],
+        [
+          "moved_to",
+          "cafeteria",
+          "went to the cafeteria"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Parent voice memo",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "phone",
+      "text": "They called me at four thirty to say there was a leak in the art room and the kids were in the library.",
+      "facts": [
+        [
+          "leak_room",
+          "art room",
+          "a leak in the art room"
+        ],
+        [
+          "moved_to",
+          "library",
+          "were in the library"
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Director email",
+      "kind": "txt",
+      "text": "A ceiling leak was reported in the gymnasium at 3:05 PM. Children were relocated to the library. A plumber was called.",
+      "facts": [
+        [
+          "leak_time",
+          "15:05",
+          "at 3:05 PM"
+        ],
+        [
+          "leak_room",
+          "gym",
+          "in the gymnasium"
+        ],
+        [
+          "moved_to",
+          "library",
+          "relocated to the library"
+        ]
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Plumber invoice (scan)",
+      "kind": "scan",
+      "text": "PLUMBING INVOICE 5521\nCall received 15:20\nLocation: gym ceiling pipe\nFOR DEMONSTRATION ONLY",
+      "facts": [
+        [
+          "leak_room",
+          "gym",
+          "gym ceiling pipe"
+        ]
+      ]
+    }
+  ]
+}

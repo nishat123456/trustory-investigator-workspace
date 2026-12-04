@@ -1,0 +1,64 @@
+{
+  "id": "c07-negation",
+  "title": "Office door (negation)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Cleaner interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "clean",
+      "text": "The office door was not locked when I arrived at six. The lights were already on.",
+      "facts": [
+        [
+          "door",
+          "unlocked",
+          "was not locked"
+        ],
+        [
+          "lights",
+          "on",
+          "The lights were already on"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Office manager interview",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "clean",
+      "text": "I left the door unlocked for the cleaner. I turned the lights off before I went home.",
+      "facts": [
+        [
+          "door",
+          "unlocked",
+          "I left the door unlocked"
+        ],
+        [
+          "lights",
+          "off",
+          "I turned the lights off"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Security guard note",
+      "kind": "txt",
+      "text": "Checked the office at 5:30 PM. Door locked. Lights off.",
+      "facts": [
+        [
+          "door",
+          "locked",
+          "Door locked"
+        ],
+        [
+          "lights",
+          "off",
+          "Lights off"
+        ]
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@
   // so rehearsing the demo can never modify reviews saved in the normal workspace.
   const params = new URLSearchParams(location.search);
   const demoWorkspace = params.get('workspace') === 'demo';
-  const storageKey = demoWorkspace ? 'trustory-demo-workspace-v1' : 'trustory-review-v3';
+  const storageKey = params.get('workspace') === 'tests' ? 'trustory-tests-workspace-v1' : demoWorkspace ? 'trustory-demo-workspace-v1' : 'trustory-review-v3';
   const thresholdKey = 'trustory-confidence-threshold';
   let threshold = Number(localStorage.getItem(thresholdKey)) || 0.9;
   if (demoWorkspace) document.documentElement.dataset.workspace = 'demo';

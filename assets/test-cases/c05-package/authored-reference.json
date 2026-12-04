@@ -1,0 +1,48 @@
+{
+  "id": "c05-package",
+  "title": "Missing package (omissions)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Resident interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "clean",
+      "text": "The tracking said delivered at two thirty in the afternoon, but there was nothing at my door. I got home at five.",
+      "facts": [
+        [
+          "delivery_time",
+          "~14:30",
+          "two thirty in the afternoon"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Driver interview",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "noisy",
+      "text": "I left the package on the porch at about four o'clock. Nobody signed for it. I took a photo of the porch.",
+      "facts": [
+        [
+          "delivery_time",
+          "~16:00",
+          "about four o'clock"
+        ],
+        [
+          "signature",
+          "none",
+          "Nobody signed for it"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Neighbor note",
+      "kind": "txt",
+      "text": "I saw a delivery van on the street in the afternoon. I did not see the driver walk to any porch.",
+      "facts": []
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "id": "c06-dispatch",
+  "title": "Disabled vehicle call (phone audio)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Caller recording",
+      "detail": "Team-authored fictional source. audio / phone. SHA-256 fe519ec02ffb31868493b25a0fe4d8124dabbeaf95e6e72ff44ec7e84b8cfa65. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Responding officer note",
+      "detail": "Team-authored fictional source. docx / document. SHA-256 02242b2512f5535ab58096de319bc7cb712c90768e30666b025d23c6bb6023d5. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Tow driver interview",
+      "detail": "Team-authored fictional source. audio / noisy. SHA-256 5842ab727aeafcade4a2f3d4da51ef162a34e4349af7d843692f6392099795ea. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Caller recording",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 6.769,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "There's a car stop in the left lane on L Street near the school. The hazard lights are off. It has been there about 10 minutes.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.209,
+              "text": "There's",
+              "probability": 0.944
+            },
+            {
+              "start": 0.209,
+              "end": 0.4,
+              "text": "a",
+              "probability": 0.997
+            },
+            {
+              "start": 0.4,
+              "end": 0.689,
+              "text": "car",
+              "probability": 0.998
+            },
+            {
+              "start": 0.689,
+              "end": 0.97,
+              "text": "stop",
+              "probability": 0.998
+            },
+            {
+              "start": 0.97,
+              "end": 1.09,
+              "text": "in",
+              "probability": 0.997
+            },
+            {
+              "start": 1.09,
+              "end": 1.24,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 1.24,
+              "end": 1.409,
+              "text": "left",
+              "probability": 0.997
+            },
+            {
+              "start": 1.409,
+              "end": 1.72,
+              "text": "lane",
+              "probability": 0.992
+            },
+            {
+              "start": 1.72,
+              "end": 1.86,
+              "text": "on",
+              "probability": 0.997
+            },
+            {
+              "start": 1.86,
+              "end": 2.15,
+              "text": "L",
+              "probability": 0.899
+            },
+            {
+              "start": 2.15,
+              "end": 2.41,
+              "text": "Street",
+              "probability": 0.997
+            },
+            {
+              "start": 2.41,
+              "end": 2.65,
+              "text": "near",
+              "probability": 0.997
+            },
+            {
+              "start": 2.65,
+              "end": 2.849,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 2.849,
+              "end": 3.25,
+              "text": "school.",
+              "probability": 0.997
+            },
+            {
+              "start": 3.569,
+              "end": 3.65,
+              "text": "The",
+              "probability": 0.996
+            },
+            {
+              "start": 3.65,
+              "end": 4.05,
+              "text": "hazard",
+              "probability": 0.994
+            },
+            {
+              "start": 4.05,
+              "end": 4.409,
+              "text": "lights",
+              "probability": 0.999
+            },
+            {
+              "start": 4.409,
+              "end": 4.57,
+              "text": "are",
+              "probability": 0.999
+            },
+            {
+              "start": 4.57,
+              "end": 4.969,
+              "text": "off.",
+              "probability": 0.999
+            },
+            {
+              "start": 5.289,
+              "end": 5.409,
+              "text": "It",
+              "probability": 0.996
+            },
+            {
+              "start": 5.409,
+              "end": 5.61,
+              "text": "has",
+              "probability": 0.996
+            },
+            {
+              "start": 5.61,
+              "end": 5.769,
+              "text": "been",
+              "probability": 0.999
+            },
+            {
+              "start": 5.769,
+              "end": 6.03,
+              "text": "there",
+              "probability": 0.997
+            },
+            {
+              "start": 6.03,
+              "end": 6.17,
+              "text": "about",
+              "probability": 0.997
+            },
+            {
+              "start": 6.17,
+              "end": 6.449,
+              "text": "10",
+              "probability": 0.997
+            },
+            {
+              "start": 6.449,
+              "end": 6.769,
+              "text": "minutes.",
+              "probability": 0.999
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Responding officer note",
+      "speaker": "Fictional document author",
+      "type": "direct-docx",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Paragraph group 1",
+          "text": "Arrived on Oak Street near the school. Vehicle in the left lane with hazard lights on. Driver waiting for a tow.",
+          "claims": []
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Tow driver interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 4.69,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "I picked up the car on Elm Street by the school. The flashes were blinky when I got there.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.2,
+              "text": "I",
+              "probability": 0.992
+            },
+            {
+              "start": 0.2,
+              "end": 0.409,
+              "text": "picked",
+              "probability": 0.995
+            },
+            {
+              "start": 0.409,
+              "end": 0.569,
+              "text": "up",
+              "probability": 0.997
+            },
+            {
+              "start": 0.569,
+              "end": 0.769,
+              "text": "the",
+              "probability": 0.998
+            },
+            {
+              "start": 0.769,
+              "end": 0.93,
+              "text": "car",
+              "probability": 1
+            },
+            {
+              "start": 0.93,
+              "end": 1.09,
+              "text": "on",
+              "probability": 1
+            },
+            {
+              "start": 1.09,
+              "end": 1.37,
+              "text": "Elm",
+              "probability": 0.022
+            },
+            {
+              "start": 1.37,
+              "end": 1.69,
+              "text": "Street",
+              "probability": 0.998
+            },
+            {
+              "start": 1.69,
+              "end": 1.85,
+              "text": "by",
+              "probability": 1
+            },
+            {
+              "start": 1.85,
+              "end": 2.049,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 2.049,
+              "end": 2.349,
+              "text": "school.",
+              "probability": 0.996
+            },
+            {
+              "start": 2.769,
+              "end": 2.88,
+              "text": "The",
+              "probability": 0.996
+            },
+            {
+              "start": 2.88,
+              "end": 3.319,
+              "text": "flashes",
+              "probability": 0.328
+            },
+            {
+              "start": 3.319,
+              "end": 3.41,
+              "text": "were",
+              "probability": 0.999
+            },
+            {
+              "start": 3.41,
+              "end": 3.93,
+              "text": "blinky",
+              "probability": 0.384
+            },
+            {
+              "start": 3.93,
+              "end": 4.05,
+              "text": "when",
+              "probability": 1
+            },
+            {
+              "start": 4.05,
+              "end": 4.239,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 4.239,
+              "end": 4.469,
+              "text": "got",
+              "probability": 1
+            },
+            {
+              "start": 4.469,
+              "end": 4.69,
+              "text": "there.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-8baee873-932d-421e-b148-7116c9752700",
+        "sha256": "fe519ec02ffb31868493b25a0fe4d8124dabbeaf95e6e72ff44ec7e84b8cfa65"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "direct-docx",
+        "serviceJobId": null,
+        "sha256": "02242b2512f5535ab58096de319bc7cb712c90768e30666b025d23c6bb6023d5"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-845c0212-6330-441a-93cb-b45aa9f06604",
+        "sha256": "5842ab727aeafcade4a2f3d4da51ef162a34e4349af7d843692f6392099795ea"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.wav",
+        "sha256": "fe519ec02ffb31868493b25a0fe4d8124dabbeaf95e6e72ff44ec7e84b8cfa65",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.docx",
+        "sha256": "02242b2512f5535ab58096de319bc7cb712c90768e30666b025d23c6bb6023d5",
+        "audio": false
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.m4a",
+        "sha256": "5842ab727aeafcade4a2f3d4da51ef162a34e4349af7d843692f6392099795ea",
+        "audio": true
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "Hazard lights status differs between statements.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The hazard lights are off."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Vehicle in the left lane with hazard lights on."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "Location of the car differs between statements.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "on L Street near the school."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "on Oak Street near the school."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "conflict",
+          "reason": "Flashing lights status differs between statements.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The hazard lights are off."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "The flashes were blinky when I got there."
+            }
+          ]
+        },
+        {
+          "id": "aws-4",
+          "relation": "conflict",
+          "reason": "Location of the car differs between statements.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "on L Street near the school."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "on Elm Street by the school."
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "index": 3,
+          "relation": "agreement",
+          "reason": "All statements mention a vehicle near the school.",
+          "problem": "Finding must have a relation, a reason and exactly two cited excerpts.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "near the school."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "near the school."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "by the school."
+            }
+          ]
+        }
+      ],
+      "duplicatesRemoved": 0,
+      "returned": 5,
+      "usage": {
+        "inputTokens": 276,
+        "outputTokens": 473,
+        "totalTokens": 749
+      },
+      "processedAt": "2026-12-02T23:56:12.235Z"
+    }
+  }
+}

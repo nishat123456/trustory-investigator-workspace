@@ -1,0 +1,77 @@
+{
+  "id": "c09-logbook",
+  "title": "Gate logbook (handwriting)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Gate attendant interview",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "phone",
+      "text": "The contractor van came in at seven fifteen and left at nine thirty. It was a white van.",
+      "facts": [
+        [
+          "arrival_time",
+          "~07:15",
+          "came in at seven fifteen"
+        ],
+        [
+          "departure_time",
+          "~09:30",
+          "left at nine thirty"
+        ],
+        [
+          "van_color",
+          "white",
+          "a white van"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Handwritten gate log (photo)",
+      "kind": "handwriting",
+      "text": "Contractor van\nIn 7:10\nOut 8:30\nColor: white",
+      "facts": [
+        [
+          "arrival_time",
+          "07:10",
+          "In 7:10"
+        ],
+        [
+          "departure_time",
+          "08:30",
+          "Out 8:30"
+        ],
+        [
+          "van_color",
+          "white",
+          "Color: white"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Contractor timesheet (scan)",
+      "kind": "scan",
+      "text": "CONTRACTOR TIMESHEET\nSite arrival 07:20\nSite departure 09:35\nVehicle: white van",
+      "facts": [
+        [
+          "arrival_time",
+          "07:20",
+          "Site arrival 07:20"
+        ],
+        [
+          "departure_time",
+          "09:35",
+          "Site departure 09:35"
+        ],
+        [
+          "van_color",
+          "white",
+          "white van"
+        ]
+      ]
+    }
+  ]
+}

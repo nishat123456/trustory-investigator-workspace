@@ -1,0 +1,64 @@
+{
+  "id": "c08-duration",
+  "title": "Meeting room booking (durations)",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Organizer interview",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "clean",
+      "text": "We used the room for about forty minutes. There were six of us.",
+      "facts": [
+        [
+          "duration_min",
+          "40",
+          "about forty minutes"
+        ],
+        [
+          "attendees",
+          "6",
+          "six of us"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Attendee interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "noisy",
+      "text": "The meeting went on for nearly two hours. I counted six people at the table.",
+      "facts": [
+        [
+          "duration_min",
+          "115",
+          "nearly two hours"
+        ],
+        [
+          "attendees",
+          "6",
+          "six people at the table"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Room booking printout",
+      "kind": "pdf",
+      "text": "ROOM BOOKING CONFIRMATION\nRoom 3B\nBooked: 2:00 PM to 2:45 PM\nAttendees: 8",
+      "facts": [
+        [
+          "duration_min",
+          "45",
+          "2:00 PM to 2:45 PM"
+        ],
+        [
+          "attendees",
+          "8",
+          "Attendees: 8"
+        ]
+      ]
+    }
+  ]
+}

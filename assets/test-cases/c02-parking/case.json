@@ -1,0 +1,525 @@
+{
+  "id": "c02-parking",
+  "title": "Parking lot collision",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Driver A interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 245d72d26e51eb9f3ab6dc1f1f3f0c3282fbf085a0932b48c085ad80c854cade. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Bystander interview",
+      "detail": "Team-authored fictional source. audio / phone. SHA-256 a4262ad35214e8e15a67dd0637628566ea0632f9fb4d5a1ffa8471e931eb6cf1. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Lot attendant statement",
+      "detail": "Team-authored fictional source. docx / document. SHA-256 eb874b0810c723e1a7e39e4fe0d2c1e27a69352c22c4ff1e6eecf1d76dc254e5. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Driver A interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 6.61,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "A blue pickup bat into my car. There were 2 people in the pickup. It happened right after lunch around 1 o'clock.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.129,
+              "text": "A",
+              "probability": 0.729
+            },
+            {
+              "start": 0.129,
+              "end": 0.319,
+              "text": "blue",
+              "probability": 0.558
+            },
+            {
+              "start": 0.319,
+              "end": 0.72,
+              "text": "pickup",
+              "probability": 0.993
+            },
+            {
+              "start": 0.72,
+              "end": 0.97,
+              "text": "bat",
+              "probability": 0.13
+            },
+            {
+              "start": 0.97,
+              "end": 1.25,
+              "text": "into",
+              "probability": 0.997
+            },
+            {
+              "start": 1.25,
+              "end": 1.49,
+              "text": "my",
+              "probability": 0.999
+            },
+            {
+              "start": 1.49,
+              "end": 1.85,
+              "text": "car.",
+              "probability": 0.999
+            },
+            {
+              "start": 2.17,
+              "end": 2.289,
+              "text": "There",
+              "probability": 0.996
+            },
+            {
+              "start": 2.289,
+              "end": 2.45,
+              "text": "were",
+              "probability": 1
+            },
+            {
+              "start": 2.45,
+              "end": 2.69,
+              "text": "2",
+              "probability": 0.992
+            },
+            {
+              "start": 2.69,
+              "end": 3.009,
+              "text": "people",
+              "probability": 1
+            },
+            {
+              "start": 3.009,
+              "end": 3.13,
+              "text": "in",
+              "probability": 0.999
+            },
+            {
+              "start": 3.13,
+              "end": 3.329,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 3.329,
+              "end": 3.839,
+              "text": "pickup.",
+              "probability": 0.996
+            },
+            {
+              "start": 4.05,
+              "end": 4.21,
+              "text": "It",
+              "probability": 0.999
+            },
+            {
+              "start": 4.21,
+              "end": 4.61,
+              "text": "happened",
+              "probability": 0.999
+            },
+            {
+              "start": 4.61,
+              "end": 4.889,
+              "text": "right",
+              "probability": 1
+            },
+            {
+              "start": 4.889,
+              "end": 5.17,
+              "text": "after",
+              "probability": 0.999
+            },
+            {
+              "start": 5.17,
+              "end": 5.679,
+              "text": "lunch",
+              "probability": 0.999
+            },
+            {
+              "start": 5.679,
+              "end": 5.69,
+              "text": "around",
+              "probability": 0.999
+            },
+            {
+              "start": 5.69,
+              "end": 6.25,
+              "text": "1",
+              "probability": 0.999
+            },
+            {
+              "start": 6.25,
+              "end": 6.61,
+              "text": "o'clock.",
+              "probability": 0.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Bystander interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 6.13,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "I saw a black pickup reverse into the sedan. Two men got out to look. I think it was about 1:15.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.189,
+              "text": "I",
+              "probability": 0.993
+            },
+            {
+              "start": 0.189,
+              "end": 0.36,
+              "text": "saw",
+              "probability": 0.996
+            },
+            {
+              "start": 0.36,
+              "end": 0.529,
+              "text": "a",
+              "probability": 0.995
+            },
+            {
+              "start": 0.529,
+              "end": 0.81,
+              "text": "black",
+              "probability": 0.996
+            },
+            {
+              "start": 0.81,
+              "end": 1.09,
+              "text": "pickup",
+              "probability": 0.993
+            },
+            {
+              "start": 1.09,
+              "end": 1.519,
+              "text": "reverse",
+              "probability": 0.986
+            },
+            {
+              "start": 1.519,
+              "end": 1.73,
+              "text": "into",
+              "probability": 0.996
+            },
+            {
+              "start": 1.73,
+              "end": 1.809,
+              "text": "the",
+              "probability": 0.996
+            },
+            {
+              "start": 1.809,
+              "end": 2.45,
+              "text": "sedan.",
+              "probability": 0.985
+            },
+            {
+              "start": 2.769,
+              "end": 2.93,
+              "text": "Two",
+              "probability": 0.972
+            },
+            {
+              "start": 2.93,
+              "end": 3.21,
+              "text": "men",
+              "probability": 0.993
+            },
+            {
+              "start": 3.21,
+              "end": 3.45,
+              "text": "got",
+              "probability": 0.996
+            },
+            {
+              "start": 3.45,
+              "end": 3.73,
+              "text": "out",
+              "probability": 0.996
+            },
+            {
+              "start": 3.73,
+              "end": 3.849,
+              "text": "to",
+              "probability": 0.996
+            },
+            {
+              "start": 3.849,
+              "end": 4.21,
+              "text": "look.",
+              "probability": 0.996
+            },
+            {
+              "start": 4.489,
+              "end": 4.69,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 4.69,
+              "end": 4.889,
+              "text": "think",
+              "probability": 0.996
+            },
+            {
+              "start": 4.889,
+              "end": 5.05,
+              "text": "it",
+              "probability": 0.996
+            },
+            {
+              "start": 5.05,
+              "end": 5.329,
+              "text": "was",
+              "probability": 0.996
+            },
+            {
+              "start": 5.329,
+              "end": 5.409,
+              "text": "about",
+              "probability": 0.996
+            },
+            {
+              "start": 5.409,
+              "end": 6.13,
+              "text": "1:15.",
+              "probability": 0.921
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Lot attendant statement",
+      "speaker": "Fictional document author",
+      "type": "direct-docx",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Paragraph group 1",
+          "text": "At 1:40 PM I was called to row C. A dark blue pickup and a silver sedan were stopped next to each other. The pickup driver was alone when I arrived.",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-214ac279-045f-4b52-b855-8280b181e908",
+        "sha256": "245d72d26e51eb9f3ab6dc1f1f3f0c3282fbf085a0932b48c085ad80c854cade"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-2ac44653-6260-4d77-b316-3b9dcd9ef107",
+        "sha256": "a4262ad35214e8e15a67dd0637628566ea0632f9fb4d5a1ffa8471e931eb6cf1"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-docx",
+        "serviceJobId": null,
+        "sha256": "eb874b0810c723e1a7e39e4fe0d2c1e27a69352c22c4ff1e6eecf1d76dc254e5"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.m4a",
+        "sha256": "245d72d26e51eb9f3ab6dc1f1f3f0c3282fbf085a0932b48c085ad80c854cade",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.mp3",
+        "sha256": "a4262ad35214e8e15a67dd0637628566ea0632f9fb4d5a1ffa8471e931eb6cf1",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.docx",
+        "sha256": "eb874b0810c723e1a7e39e4fe0d2c1e27a69352c22c4ff1e6eecf1d76dc254e5",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "Different descriptions of the pickup truck's color.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "A blue pickup bat into my car."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "A dark blue pickup and a silver sedan were stopped next to each other."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "conflict",
+          "reason": "Different descriptions of the number of people in the pickup truck.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "There were 2 people in the pickup."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "The pickup driver was alone when I arrived."
+            }
+          ]
+        },
+        {
+          "id": "aws-3",
+          "relation": "conflict",
+          "reason": "Different descriptions of the vehicles involved.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "A blue pickup bat into my car."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "a black pickup reverse into the sedan."
+            }
+          ]
+        },
+        {
+          "id": "aws-4",
+          "relation": "conflict",
+          "reason": "Different descriptions of the pickup truck's action.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "bat into my car."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "reverse into the sedan."
+            }
+          ]
+        },
+        {
+          "id": "aws-5",
+          "relation": "conflict",
+          "reason": "Different descriptions of the number of people getting out of the pickup truck.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "Two men got out to look."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "The pickup driver was alone when I arrived."
+            }
+          ]
+        },
+        {
+          "id": "aws-9",
+          "relation": "conflict",
+          "reason": "Different descriptions of the pickup truck's action.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "bat into my car."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "A dark blue pickup and a silver sedan were stopped next to each other."
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "relation": "conflict",
+          "reason": "Different descriptions of the time of the incident.",
+          "problem": "Finding must have a relation, a reason and exactly two cited excerpts.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "It happened right after lunch around 1 o'clock."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I think it was about 1:15."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "At 1:40 PM I was called to row C."
+            }
+          ]
+        }
+      ],
+      "duplicatesRemoved": 13,
+      "returned": 20,
+      "usage": {
+        "inputTokens": 289,
+        "outputTokens": 1941,
+        "totalTokens": 2230
+      },
+      "processedAt": "2026-12-02T23:53:46.994Z"
+    }
+  }
+}

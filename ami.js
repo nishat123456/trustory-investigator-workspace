@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const C = window.TruStory;
+  if (new URLSearchParams(location.search).get('workspace') === 'tests') return;
   const pending = new Map();
   async function checkedFile(entry) {
     if (!/^(ihm|sdm)-EN2002[abc]\.wav$/.test(entry.file)) throw new Error('Unknown AMI recording.');

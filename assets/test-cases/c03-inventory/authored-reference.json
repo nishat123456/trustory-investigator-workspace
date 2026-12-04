@@ -1,0 +1,59 @@
+{
+  "id": "c03-inventory",
+  "title": "Supply room count",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Clerk interview",
+      "kind": "audio",
+      "voice": "Reed (English (US))",
+      "channel": "clean",
+      "text": "When I counted on Monday morning there were twelve boxes of gloves on the shelf. The room was locked when I got there.",
+      "facts": [
+        [
+          "box_count",
+          "12",
+          "twelve boxes of gloves"
+        ],
+        [
+          "room_locked",
+          "locked",
+          "The room was locked"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Manager interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "noisy",
+      "text": "Monday morning the clerk told me we had twenty boxes. I found the supply room unlocked at eight.",
+      "facts": [
+        [
+          "box_count",
+          "20",
+          "we had twenty boxes"
+        ],
+        [
+          "room_locked",
+          "unlocked",
+          "the supply room unlocked"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Inventory sheet",
+      "kind": "pdf",
+      "text": "INVENTORY SHEET - SUPPLY ROOM B\nDate: Monday\nNitrile gloves: 12 boxes\nCounted by: clerk on duty",
+      "facts": [
+        [
+          "box_count",
+          "12",
+          "Nitrile gloves: 12 boxes"
+        ]
+      ]
+    }
+  ]
+}

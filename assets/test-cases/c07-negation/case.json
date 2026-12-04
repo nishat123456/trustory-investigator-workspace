@@ -1,0 +1,390 @@
+{
+  "id": "c07-negation",
+  "title": "Office door (negation)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Cleaner interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 4e8b2bcce07e6e8203fd0db361e79c9b7f44287671bf8108d28e9285da0a370b. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Office manager interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 65319d4a9d78a7c1274cf7203f442ab87de05d810ec655e2a81d03d2e8d0d823. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Security guard note",
+      "detail": "Team-authored fictional source. txt / document. SHA-256 b9c8edfc7438401a4f5d3086ffe45342f09cfba02c0c7d518baddb82d74644b7. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Cleaner interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 4.369,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The office door was not locked when I arrived at 6. The lights were already on.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.34,
+              "text": "The",
+              "probability": 0.998
+            },
+            {
+              "start": 0.34,
+              "end": 0.56,
+              "text": "office",
+              "probability": 0.998
+            },
+            {
+              "start": 0.56,
+              "end": 0.759,
+              "text": "door",
+              "probability": 0.998
+            },
+            {
+              "start": 0.759,
+              "end": 0.99,
+              "text": "was",
+              "probability": 0.999
+            },
+            {
+              "start": 0.99,
+              "end": 1.129,
+              "text": "not",
+              "probability": 0.996
+            },
+            {
+              "start": 1.129,
+              "end": 1.49,
+              "text": "locked",
+              "probability": 0.997
+            },
+            {
+              "start": 1.49,
+              "end": 1.649,
+              "text": "when",
+              "probability": 0.999
+            },
+            {
+              "start": 1.649,
+              "end": 1.85,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 1.85,
+              "end": 2.13,
+              "text": "arrived",
+              "probability": 1
+            },
+            {
+              "start": 2.13,
+              "end": 2.25,
+              "text": "at",
+              "probability": 0.999
+            },
+            {
+              "start": 2.25,
+              "end": 2.779,
+              "text": "6.",
+              "probability": 0.996
+            },
+            {
+              "start": 3.049,
+              "end": 3.17,
+              "text": "The",
+              "probability": 0.998
+            },
+            {
+              "start": 3.17,
+              "end": 3.519,
+              "text": "lights",
+              "probability": 0.999
+            },
+            {
+              "start": 3.519,
+              "end": 3.849,
+              "text": "were",
+              "probability": 0.999
+            },
+            {
+              "start": 3.849,
+              "end": 4.05,
+              "text": "already",
+              "probability": 1
+            },
+            {
+              "start": 4.05,
+              "end": 4.369,
+              "text": "on.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Office manager interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 5.309,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "I left the door unlocked for the cleaner. I turned the lights off before I went home.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.209,
+              "text": "I",
+              "probability": 0.996
+            },
+            {
+              "start": 0.209,
+              "end": 0.449,
+              "text": "left",
+              "probability": 0.996
+            },
+            {
+              "start": 0.449,
+              "end": 0.649,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 0.649,
+              "end": 0.85,
+              "text": "door",
+              "probability": 1
+            },
+            {
+              "start": 0.85,
+              "end": 1.409,
+              "text": "unlocked",
+              "probability": 0.999
+            },
+            {
+              "start": 1.409,
+              "end": 1.61,
+              "text": "for",
+              "probability": 1
+            },
+            {
+              "start": 1.61,
+              "end": 1.85,
+              "text": "the",
+              "probability": 0.999
+            },
+            {
+              "start": 1.85,
+              "end": 2.359,
+              "text": "cleaner.",
+              "probability": 0.999
+            },
+            {
+              "start": 2.68,
+              "end": 2.93,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 2.93,
+              "end": 3.21,
+              "text": "turned",
+              "probability": 1
+            },
+            {
+              "start": 3.21,
+              "end": 3.329,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 3.329,
+              "end": 3.73,
+              "text": "lights",
+              "probability": 1
+            },
+            {
+              "start": 3.73,
+              "end": 4.21,
+              "text": "off",
+              "probability": 0.999
+            },
+            {
+              "start": 4.21,
+              "end": 4.449,
+              "text": "before",
+              "probability": 1
+            },
+            {
+              "start": 4.449,
+              "end": 4.61,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 4.61,
+              "end": 4.849,
+              "text": "went",
+              "probability": 1
+            },
+            {
+              "start": 4.849,
+              "end": 5.309,
+              "text": "home.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Security guard note",
+      "speaker": "Fictional document author",
+      "type": "direct-text",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Section 1",
+          "text": "Checked the office at 5:30 PM. Door locked. Lights off.",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-09878124-0e46-40f6-8b91-bb8d28e12c51",
+        "sha256": "4e8b2bcce07e6e8203fd0db361e79c9b7f44287671bf8108d28e9285da0a370b"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-55b198a4-1162-4db8-8502-7d9cdb9235f3",
+        "sha256": "65319d4a9d78a7c1274cf7203f442ab87de05d810ec655e2a81d03d2e8d0d823"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-text",
+        "serviceJobId": null,
+        "sha256": "b9c8edfc7438401a4f5d3086ffe45342f09cfba02c0c7d518baddb82d74644b7"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.mp3",
+        "sha256": "4e8b2bcce07e6e8203fd0db361e79c9b7f44287671bf8108d28e9285da0a370b",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.wav",
+        "sha256": "65319d4a9d78a7c1274cf7203f442ab87de05d810ec655e2a81d03d2e8d0d823",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.txt",
+        "sha256": "b9c8edfc7438401a4f5d3086ffe45342f09cfba02c0c7d518baddb82d74644b7",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "S1 states the door was not locked and the lights were on when the speaker arrived at 6, while S2 states the speaker left the door unlocked for the cleaner and turned the lights off before leaving.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The office door was not locked when I arrived at 6. The lights were already on."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I left the door unlocked for the cleaner. I turned the lights off before I went home."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "S1 states the door was not locked and the lights were on when the speaker arrived at 6, while S3 states the door was locked and the lights were off when checked at 5:30 PM.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The office door was not locked when I arrived at 6. The lights were already on."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Checked the office at 5:30 PM. Door locked. Lights off."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "conflict",
+          "reason": "S2 states the speaker left the door unlocked for the cleaner and turned the lights off before leaving, while S3 states the door was locked and the lights were off when checked at 5:30 PM.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I left the door unlocked for the cleaner. I turned the lights off before I went home."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Checked the office at 5:30 PM. Door locked. Lights off."
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "duplicatesRemoved": 0,
+      "returned": 3,
+      "usage": {
+        "inputTokens": 249,
+        "outputTokens": 449,
+        "totalTokens": 698
+      },
+      "processedAt": "2026-12-02T23:56:43.922Z"
+    }
+  }
+}

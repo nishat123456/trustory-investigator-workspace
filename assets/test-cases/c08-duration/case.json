@@ -1,0 +1,360 @@
+{
+  "id": "c08-duration",
+  "title": "Meeting room booking (durations)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Organizer interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 a1d6f6c3131514984b080a5d36f527a069ece2167240ea30408145c70f1c19b8. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Attendee interview",
+      "detail": "Team-authored fictional source. audio / noisy. SHA-256 a422d8a28eb7894169bf9be2b28b1fe863841da7e7f6591ddb287651b12c5100. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Room booking printout",
+      "detail": "Team-authored fictional source. pdf / document. SHA-256 859f72b7a5cf9fc8110a316f819fb695018b580feed330be62120c464ce61d73. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Organizer interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 3.45,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "We used the room for about 40 minutes. There were 6 of us.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.129,
+              "text": "We",
+              "probability": 0.998
+            },
+            {
+              "start": 0.129,
+              "end": 0.389,
+              "text": "used",
+              "probability": 0.997
+            },
+            {
+              "start": 0.389,
+              "end": 0.529,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 0.529,
+              "end": 0.81,
+              "text": "room",
+              "probability": 0.999
+            },
+            {
+              "start": 0.81,
+              "end": 1.049,
+              "text": "for",
+              "probability": 1
+            },
+            {
+              "start": 1.049,
+              "end": 1.21,
+              "text": "about",
+              "probability": 0.999
+            },
+            {
+              "start": 1.21,
+              "end": 1.649,
+              "text": "40",
+              "probability": 0.999
+            },
+            {
+              "start": 1.649,
+              "end": 2.21,
+              "text": "minutes.",
+              "probability": 0.999
+            },
+            {
+              "start": 2.49,
+              "end": 2.609,
+              "text": "There",
+              "probability": 0.997
+            },
+            {
+              "start": 2.609,
+              "end": 2.769,
+              "text": "were",
+              "probability": 1
+            },
+            {
+              "start": 2.769,
+              "end": 3.049,
+              "text": "6",
+              "probability": 1
+            },
+            {
+              "start": 3.049,
+              "end": 3.2,
+              "text": "of",
+              "probability": 1
+            },
+            {
+              "start": 3.2,
+              "end": 3.45,
+              "text": "us.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Attendee interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 4.289,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The meeting went on for nearly 2 hours. I counted 6 people at the table.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.129,
+              "text": "The",
+              "probability": 0.996
+            },
+            {
+              "start": 0.129,
+              "end": 0.469,
+              "text": "meeting",
+              "probability": 0.996
+            },
+            {
+              "start": 0.469,
+              "end": 0.689,
+              "text": "went",
+              "probability": 0.996
+            },
+            {
+              "start": 0.689,
+              "end": 0.93,
+              "text": "on",
+              "probability": 0.996
+            },
+            {
+              "start": 0.93,
+              "end": 1.1,
+              "text": "for",
+              "probability": 0.997
+            },
+            {
+              "start": 1.1,
+              "end": 1.409,
+              "text": "nearly",
+              "probability": 0.994
+            },
+            {
+              "start": 1.409,
+              "end": 1.649,
+              "text": "2",
+              "probability": 0.993
+            },
+            {
+              "start": 1.649,
+              "end": 2.289,
+              "text": "hours.",
+              "probability": 0.997
+            },
+            {
+              "start": 2.529,
+              "end": 2.73,
+              "text": "I",
+              "probability": 0.976
+            },
+            {
+              "start": 2.73,
+              "end": 3.089,
+              "text": "counted",
+              "probability": 0.856
+            },
+            {
+              "start": 3.089,
+              "end": 3.45,
+              "text": "6",
+              "probability": 0.993
+            },
+            {
+              "start": 3.45,
+              "end": 3.769,
+              "text": "people",
+              "probability": 0.997
+            },
+            {
+              "start": 3.769,
+              "end": 3.92,
+              "text": "at",
+              "probability": 0.996
+            },
+            {
+              "start": 3.92,
+              "end": 4.079,
+              "text": "the",
+              "probability": 0.995
+            },
+            {
+              "start": 4.079,
+              "end": 4.289,
+              "text": "table.",
+              "probability": 0.996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Room booking printout",
+      "speaker": "Fictional document author",
+      "type": "direct-pdf",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "ROOM BOOKING CONFIRMATION\nRoom 3B\nBooked: 2:00 PM to 2:45 PM\nAttendees: 8",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-0e2b6a43-585b-46af-b3b4-1875af2614bb",
+        "sha256": "a1d6f6c3131514984b080a5d36f527a069ece2167240ea30408145c70f1c19b8"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-8ba91fd7-54d1-425f-9705-32204c72e102",
+        "sha256": "a422d8a28eb7894169bf9be2b28b1fe863841da7e7f6591ddb287651b12c5100"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-pdf",
+        "serviceJobId": null,
+        "sha256": "859f72b7a5cf9fc8110a316f819fb695018b580feed330be62120c464ce61d73"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.m4a",
+        "sha256": "a1d6f6c3131514984b080a5d36f527a069ece2167240ea30408145c70f1c19b8",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.mp3",
+        "sha256": "a422d8a28eb7894169bf9be2b28b1fe863841da7e7f6591ddb287651b12c5100",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.pdf",
+        "sha256": "859f72b7a5cf9fc8110a316f819fb695018b580feed330be62120c464ce61d73",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "conflict",
+          "reason": "Discrepancy in the duration of the meeting.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "We used the room for about 40 minutes."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "The meeting went on for nearly 2 hours."
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "Discrepancy in the number of attendees.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "There were 6 of us."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Attendees: 8"
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "agreement",
+          "reason": "Both statements mention 6 people at the table.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "There were 6 of us."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I counted 6 people at the table."
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "duplicatesRemoved": 0,
+      "returned": 3,
+      "usage": {
+        "inputTokens": 269,
+        "outputTokens": 288,
+        "totalTokens": 557
+      },
+      "processedAt": "2026-12-02T23:57:11.668Z"
+    }
+  }
+}

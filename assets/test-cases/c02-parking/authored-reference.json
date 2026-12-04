@@ -1,0 +1,69 @@
+{
+  "id": "c02-parking",
+  "title": "Parking lot collision",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Driver A interview",
+      "kind": "audio",
+      "voice": "Kathy",
+      "channel": "clean",
+      "text": "A blue pickup backed into my car. There were two people in the pickup. It happened right after lunch, around one o'clock.",
+      "facts": [
+        [
+          "vehicle_color",
+          "blue",
+          "A blue pickup"
+        ],
+        [
+          "occupants",
+          "2",
+          "two people in the pickup"
+        ],
+        [
+          "event_time",
+          "~13:00",
+          "around one o'clock"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Bystander interview",
+      "kind": "audio",
+      "voice": "Ralph",
+      "channel": "phone",
+      "text": "I saw a black pickup reverse into the sedan. Two men got out to look. I think it was about one fifteen.",
+      "facts": [
+        [
+          "vehicle_color",
+          "black",
+          "a black pickup"
+        ],
+        [
+          "occupants",
+          "2",
+          "Two men got out"
+        ],
+        [
+          "event_time",
+          "~13:15",
+          "about one fifteen"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Lot attendant statement",
+      "kind": "docx",
+      "text": "At 1:40 PM I was called to row C. A dark blue pickup and a silver sedan were stopped next to each other. The pickup driver was alone when I arrived.",
+      "facts": [
+        [
+          "vehicle_color",
+          "blue",
+          "A dark blue pickup"
+        ]
+      ]
+    }
+  ]
+}

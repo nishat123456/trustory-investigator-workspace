@@ -1,0 +1,285 @@
+{
+  "dataset": "trustory-eval-synthetic-v1",
+  "capturedAt": "2026-12-03T01:31:38.438Z",
+  "notice": "Fictional scenarios written by the TruStory team for evaluation. No real people, agencies or incidents. Reference text and expected facts were fixed in this file before any model output was produced.",
+  "cases": [
+    {
+      "id": "c01-alarm",
+      "title": "Warehouse alarm",
+      "sources": 4,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.mp3",
+          "sha256": "522d97b2d2f6b49fb6f5ae869e60a755a4031c3bbbd6da3dc5c26eb42ed38aff",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.wav",
+          "sha256": "1ebbd6405ece349e2d300f4ac9f51ce8a4292801e411396de2f8900147c232bd",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.txt",
+          "sha256": "471ec8e550da65c81a5eeb19365a79e115d125f527e1ea315436c7843d533249",
+          "audio": false
+        },
+        {
+          "statementId": "S4",
+          "file": "S4.pdf",
+          "sha256": "5b77c8fc60e05401211ae50a26d7801dead298178c59e0837a9837dd99ae2a77",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c02-parking",
+      "title": "Parking lot collision",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.m4a",
+          "sha256": "245d72d26e51eb9f3ab6dc1f1f3f0c3282fbf085a0932b48c085ad80c854cade",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.mp3",
+          "sha256": "a4262ad35214e8e15a67dd0637628566ea0632f9fb4d5a1ffa8471e931eb6cf1",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.docx",
+          "sha256": "eb874b0810c723e1a7e39e4fe0d2c1e27a69352c22c4ff1e6eecf1d76dc254e5",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c03-inventory",
+      "title": "Supply room count",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.wav",
+          "sha256": "a51604b65d54f5c6da0c3c6ffc924130c1c732b9387f7d40d9a4d2956eeafa9d",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.m4a",
+          "sha256": "1df5344bed93ec495fbe3cf0c9af0015c84cd3de2826c2bf128c4edd7da31bd9",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.pdf",
+          "sha256": "2af0a0af94acc145e374d2bb8dcd1d53caac65949e75e7aed9cec62270020cf5",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c04-control",
+      "title": "Library returns (consistent control)",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.mp3",
+          "sha256": "fc8243bf33aec6f8411b1ea6ff32d8c265c5518883953d3c7bc944b7f7cb24cb",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.wav",
+          "sha256": "2f174d6aac4a6ff2413c7cf8dcdb0ec220e7cc8e6150a6b786484487e1b01a77",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.png",
+          "sha256": "19fda2a2cc0770de80843d79c2dc1780f11e306980ba1bcb24aa8da7d5b950c6",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c05-package",
+      "title": "Missing package (omissions)",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.m4a",
+          "sha256": "eee94eeba1c63fce2dece61713656cc864930808a344ab3c9a473a8748d5dddc",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.mp3",
+          "sha256": "dcbd32e671669e2d0cb3c3c4e71d01ff54ee47cc10af8a28570458b85a820dbb",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.txt",
+          "sha256": "13155120de41b3f5f3cf04b05752ba04d22043b71a35f08fdbb7aa3b23fb705e",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c06-dispatch",
+      "title": "Disabled vehicle call (phone audio)",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.wav",
+          "sha256": "fe519ec02ffb31868493b25a0fe4d8124dabbeaf95e6e72ff44ec7e84b8cfa65",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.docx",
+          "sha256": "02242b2512f5535ab58096de319bc7cb712c90768e30666b025d23c6bb6023d5",
+          "audio": false
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.m4a",
+          "sha256": "5842ab727aeafcade4a2f3d4da51ef162a34e4349af7d843692f6392099795ea",
+          "audio": true
+        }
+      ]
+    },
+    {
+      "id": "c07-negation",
+      "title": "Office door (negation)",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.mp3",
+          "sha256": "4e8b2bcce07e6e8203fd0db361e79c9b7f44287671bf8108d28e9285da0a370b",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.wav",
+          "sha256": "65319d4a9d78a7c1274cf7203f442ab87de05d810ec655e2a81d03d2e8d0d823",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.txt",
+          "sha256": "b9c8edfc7438401a4f5d3086ffe45342f09cfba02c0c7d518baddb82d74644b7",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c08-duration",
+      "title": "Meeting room booking (durations)",
+      "sources": 3,
+      "recordings": 2,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.m4a",
+          "sha256": "a1d6f6c3131514984b080a5d36f527a069ece2167240ea30408145c70f1c19b8",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.mp3",
+          "sha256": "a422d8a28eb7894169bf9be2b28b1fe863841da7e7f6591ddb287651b12c5100",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.pdf",
+          "sha256": "859f72b7a5cf9fc8110a316f819fb695018b580feed330be62120c464ce61d73",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c09-logbook",
+      "title": "Gate logbook (handwriting-style)",
+      "sources": 3,
+      "recordings": 1,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.wav",
+          "sha256": "b67c672ac423317fc65311529e259452c6d111dfd750ed840d31a834cd22dfbc",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.png",
+          "sha256": "59f3326e9adc82a9dfdea16fc4131a1d4eff26fe0a4c38bc1baf737a5dec33cb",
+          "audio": false
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.pdf",
+          "sha256": "b2cda71bbfc7e7b3e3740bed87ebb2c70c7fe6915723b5346850a7e6dc6b7e8f",
+          "audio": false
+        }
+      ]
+    },
+    {
+      "id": "c10-mixed",
+      "title": "Community center incident (five sources)",
+      "sources": 5,
+      "recordings": 3,
+      "files": [
+        {
+          "statementId": "S1",
+          "file": "S1.m4a",
+          "sha256": "0c6e963701a29c8d536547fa423110f152b2dec145c36abcea93015f097be9ef",
+          "audio": true
+        },
+        {
+          "statementId": "S2",
+          "file": "S2.mp3",
+          "sha256": "5b04e671afdbad45ab8334daf346c86ae49259f9402412c181fe710af6b95963",
+          "audio": true
+        },
+        {
+          "statementId": "S3",
+          "file": "S3.wav",
+          "sha256": "228d87099d8395ea87c10a1b748a9760523ddef1a682d5a69f23978d0ac8f426",
+          "audio": true
+        },
+        {
+          "statementId": "S4",
+          "file": "S4.txt",
+          "sha256": "0f88022c9c516e564a96c340f630b4de40e9fd61f161865854eaf3b9c4725d51",
+          "audio": false
+        },
+        {
+          "statementId": "S5",
+          "file": "S5.pdf",
+          "sha256": "44cbe93328e64c9b7732bb80e6fcd2788a30824cea4a4f46f44e4ca96f94e531",
+          "audio": false
+        }
+      ]
+    }
+  ]
+}

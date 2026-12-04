@@ -86,6 +86,14 @@ These are **citation-presence checks**, not proof of a genuine contradiction or 
 
 Some bundled development cases and the two-recording builder use human-supplied claims. The app records whether a case uses those annotations or Bedrock suggestions. The current shipped build supports confidence highlighting and reviewer notes; direct word correction / marking a word inaudible is not part of this branch.
 
+## Ten-case test workspace
+
+Open **`/index.html?workspace=tests`**, or select **Open the 10-case synthetic test workspace** in All Cases. Ten distinct fictional scenarios include **33 actual source files and 20 synthetic-speech recordings**: fire alarm, parking incident, supply inventory, a consistent library-delivery control, missing package, disabled vehicle call, office-door negation, meeting duration, gate log and a five-source community-center incident.
+
+Each case includes captured AWS extraction and Nova Lite suggestions, source hashes, downloadable originals and separate authored reference facts. Matching audio attaches automatically for review. Opening the workspace does not submit paid jobs. Test decisions use a separate storage key, preserving normal investigations and AMI reviews. The workspace contains ten cases by design; use the normal workspace for fresh investigations.
+
+These are development fixtures written and labelled by the same author, not ten independently validated acceptance cases. AMI remains a separate human-speech transcription test. Handwriting-style samples are font-rendered. See [test-set provenance and boundaries](assets/test-cases/README.md).
+
 ## AMI human-speech demonstration
 
 Three public AMI meeting cases load automatically into **All Cases** when there is room in the ten-case library. Each contains headset and distant-microphone WAV recordings, captured Amazon Transcribe text, word times/confidence and separate human reference text. Matching audio attaches automatically after SHA-256 verification. Open `/?case=ami-EN2002a` for a direct demonstration.

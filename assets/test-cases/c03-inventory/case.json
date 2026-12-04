@@ -1,0 +1,443 @@
+{
+  "id": "c03-inventory",
+  "title": "Supply room count",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Clerk interview",
+      "detail": "Team-authored fictional source. audio / clean. SHA-256 a51604b65d54f5c6da0c3c6ffc924130c1c732b9387f7d40d9a4d2956eeafa9d. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Manager interview",
+      "detail": "Team-authored fictional source. audio / noisy. SHA-256 1df5344bed93ec495fbe3cf0c9af0015c84cd3de2826c2bf128c4edd7da31bd9. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Inventory sheet",
+      "detail": "Team-authored fictional source. pdf / document. SHA-256 2af0a0af94acc145e374d2bb8dcd1d53caac65949e75e7aed9cec62270020cf5. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Clerk interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 7.23,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "When I counted on Monday morning, there were 12 boxes of gloves on the shelf. The room was locked when I got there.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.17,
+              "text": "When",
+              "probability": 0.998
+            },
+            {
+              "start": 0.17,
+              "end": 0.449,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 0.449,
+              "end": 0.889,
+              "text": "counted",
+              "probability": 1
+            },
+            {
+              "start": 0.889,
+              "end": 1.129,
+              "text": "on",
+              "probability": 1
+            },
+            {
+              "start": 1.129,
+              "end": 1.61,
+              "text": "Monday",
+              "probability": 1
+            },
+            {
+              "start": 1.61,
+              "end": 1.929,
+              "text": "morning,",
+              "probability": 1
+            },
+            {
+              "start": 2.049,
+              "end": 2.25,
+              "text": "there",
+              "probability": 0.999
+            },
+            {
+              "start": 2.25,
+              "end": 2.41,
+              "text": "were",
+              "probability": 1
+            },
+            {
+              "start": 2.41,
+              "end": 2.93,
+              "text": "12",
+              "probability": 1
+            },
+            {
+              "start": 2.93,
+              "end": 3.39,
+              "text": "boxes",
+              "probability": 1
+            },
+            {
+              "start": 3.39,
+              "end": 3.529,
+              "text": "of",
+              "probability": 1
+            },
+            {
+              "start": 3.529,
+              "end": 3.97,
+              "text": "gloves",
+              "probability": 1
+            },
+            {
+              "start": 3.97,
+              "end": 4.17,
+              "text": "on",
+              "probability": 1
+            },
+            {
+              "start": 4.17,
+              "end": 4.409,
+              "text": "the",
+              "probability": 1
+            },
+            {
+              "start": 4.409,
+              "end": 4.88,
+              "text": "shelf.",
+              "probability": 0.998
+            },
+            {
+              "start": 5.239,
+              "end": 5.409,
+              "text": "The",
+              "probability": 0.996
+            },
+            {
+              "start": 5.409,
+              "end": 5.65,
+              "text": "room",
+              "probability": 1
+            },
+            {
+              "start": 5.65,
+              "end": 5.809,
+              "text": "was",
+              "probability": 1
+            },
+            {
+              "start": 5.809,
+              "end": 6.21,
+              "text": "locked",
+              "probability": 0.997
+            },
+            {
+              "start": 6.21,
+              "end": 6.369,
+              "text": "when",
+              "probability": 1
+            },
+            {
+              "start": 6.369,
+              "end": 6.59,
+              "text": "I",
+              "probability": 1
+            },
+            {
+              "start": 6.59,
+              "end": 6.849,
+              "text": "got",
+              "probability": 1
+            },
+            {
+              "start": 6.849,
+              "end": 7.23,
+              "text": "there.",
+              "probability": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Manager interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0.05,
+          "end": 5.17,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "Monday morning, the clerk told me he had plenty boxes. I found the supply room unlocked.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.05,
+              "end": 0.37,
+              "text": "Monday",
+              "probability": 0.996
+            },
+            {
+              "start": 0.37,
+              "end": 0.72,
+              "text": "morning,",
+              "probability": 0.999
+            },
+            {
+              "start": 0.73,
+              "end": 0.81,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 0.81,
+              "end": 1.21,
+              "text": "clerk",
+              "probability": 0.998
+            },
+            {
+              "start": 1.21,
+              "end": 1.529,
+              "text": "told",
+              "probability": 1
+            },
+            {
+              "start": 1.529,
+              "end": 1.669,
+              "text": "me",
+              "probability": 0.996
+            },
+            {
+              "start": 1.669,
+              "end": 1.769,
+              "text": "he",
+              "probability": 0.889
+            },
+            {
+              "start": 1.769,
+              "end": 1.889,
+              "text": "had",
+              "probability": 0.999
+            },
+            {
+              "start": 1.889,
+              "end": 2.329,
+              "text": "plenty",
+              "probability": 0.752
+            },
+            {
+              "start": 2.329,
+              "end": 2.789,
+              "text": "boxes.",
+              "probability": 0.999
+            },
+            {
+              "start": 3.21,
+              "end": 3.369,
+              "text": "I",
+              "probability": 0.999
+            },
+            {
+              "start": 3.369,
+              "end": 3.65,
+              "text": "found",
+              "probability": 0.999
+            },
+            {
+              "start": 3.65,
+              "end": 3.73,
+              "text": "the",
+              "probability": 0.997
+            },
+            {
+              "start": 3.73,
+              "end": 4.21,
+              "text": "supply",
+              "probability": 0.999
+            },
+            {
+              "start": 4.21,
+              "end": 4.389,
+              "text": "room",
+              "probability": 0.998
+            },
+            {
+              "start": 4.389,
+              "end": 5.17,
+              "text": "unlocked.",
+              "probability": 0.994
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Inventory sheet",
+      "speaker": "Fictional document author",
+      "type": "direct-pdf",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "INVENTORY SHEET - SUPPLY ROOM B\nDate: Monday\nNitrile gloves: 12 boxes\nCounted by: clerk on duty",
+          "claims": []
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-2dfe9b48-2433-4b2e-953a-41d7f9b732b2",
+        "sha256": "a51604b65d54f5c6da0c3c6ffc924130c1c732b9387f7d40d9a4d2956eeafa9d"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-a503a925-9ebd-4611-bd83-34d2dc551bf2",
+        "sha256": "1df5344bed93ec495fbe3cf0c9af0015c84cd3de2826c2bf128c4edd7da31bd9"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "direct-pdf",
+        "serviceJobId": null,
+        "sha256": "2af0a0af94acc145e374d2bb8dcd1d53caac65949e75e7aed9cec62270020cf5"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.wav",
+        "sha256": "a51604b65d54f5c6da0c3c6ffc924130c1c732b9387f7d40d9a4d2956eeafa9d",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.m4a",
+        "sha256": "1df5344bed93ec495fbe3cf0c9af0015c84cd3de2826c2bf128c4edd7da31bd9",
+        "audio": true
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.pdf",
+        "sha256": "2af0a0af94acc145e374d2bb8dcd1d53caac65949e75e7aed9cec62270020cf5",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "agreement",
+          "reason": "Both S1 and S3 mention there were 12 boxes of gloves on Monday.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "When I counted on Monday morning, there were 12 boxes of gloves on the shelf."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Nitrile gloves: 12 boxes"
+            }
+          ]
+        },
+        {
+          "id": "aws-1",
+          "relation": "conflict",
+          "reason": "S1 states the room was locked, while S2 states the room was unlocked.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The room was locked when I got there."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "I found the supply room unlocked."
+            }
+          ]
+        },
+        {
+          "id": "aws-2",
+          "relation": "agreement",
+          "reason": "Both S1 and S3 mention the count was done on Monday.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "When I counted on Monday morning, there were 12 boxes of gloves on the shelf."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Date: Monday"
+            }
+          ]
+        },
+        {
+          "id": "aws-3",
+          "relation": "conflict",
+          "reason": "S2 mentions the clerk said there were plenty of boxes, but does not specify the number.",
+          "refs": [
+            {
+              "statementId": "S2",
+              "segmentIndex": 0,
+              "quote": "the clerk told me he had plenty boxes."
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 0,
+              "quote": "Nitrile gloves: 12 boxes"
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "duplicatesRemoved": 0,
+      "returned": 4,
+      "usage": {
+        "inputTokens": 279,
+        "outputTokens": 427,
+        "totalTokens": 706
+      },
+      "processedAt": "2026-12-02T23:54:33.105Z"
+    }
+  }
+}

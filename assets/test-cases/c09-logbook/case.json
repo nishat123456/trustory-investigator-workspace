@@ -1,0 +1,349 @@
+{
+  "id": "c09-logbook",
+  "title": "Gate logbook (handwriting-style)",
+  "kind": "Synthetic test case",
+  "summary": "Team-authored fictional scenario with recorded synthetic speech and associated documents. Captured AWS extraction and Nova Lite suggestions, not a fresh run. Expected source facts are authored reference material, not independent ground truth. Review all flags against source context.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Gate attendant interview",
+      "detail": "Team-authored fictional source. audio / phone. SHA-256 b67c672ac423317fc65311529e259452c6d111dfd750ed840d31a834cd22dfbc. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S2",
+      "title": "Handwriting-style gate log (photo)",
+      "detail": "Team-authored fictional source. handwriting / document. SHA-256 59f3326e9adc82a9dfdea16fc4131a1d4eff26fe0a4c38bc1baf737a5dec33cb. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    },
+    {
+      "id": "S3",
+      "title": "Contractor timesheet (scan)",
+      "detail": "Team-authored fictional source. scan / document. SHA-256 b2cda71bbfc7e7b3e3740bed87ebb2c70c7fe6915723b5346850a7e6dc6b7e8f. Captured extraction 2026-12-03T01:31:38.438Z; not independently labelled. Handwriting-style images use a font, not actual handwriting.",
+      "url": ""
+    }
+  ],
+  "statements": [
+    {
+      "id": "S1",
+      "label": "Gate attendant interview",
+      "speaker": "Anonymous automatic speaker labels",
+      "type": "amazon-transcribe",
+      "sourceId": "S1",
+      "segments": [
+        {
+          "start": 0.009,
+          "end": 5.949,
+          "speaker": "spk_0",
+          "cue": "00:00 \u00b7 spk_0",
+          "text": "The contractor van came in at 7:15 and left at 9:30. It was a white van.",
+          "claims": [],
+          "words": [
+            {
+              "start": 0.009,
+              "end": 0.569,
+              "text": "The",
+              "probability": 0.783
+            },
+            {
+              "start": 0.569,
+              "end": 1.009,
+              "text": "contractor",
+              "probability": 0.881
+            },
+            {
+              "start": 1.009,
+              "end": 1.49,
+              "text": "van",
+              "probability": 0.993
+            },
+            {
+              "start": 1.49,
+              "end": 1.73,
+              "text": "came",
+              "probability": 1
+            },
+            {
+              "start": 1.73,
+              "end": 1.929,
+              "text": "in",
+              "probability": 1
+            },
+            {
+              "start": 1.929,
+              "end": 2.049,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 2.049,
+              "end": 3.089,
+              "text": "7:15",
+              "probability": 0.999
+            },
+            {
+              "start": 3.089,
+              "end": 3.289,
+              "text": "and",
+              "probability": 1
+            },
+            {
+              "start": 3.289,
+              "end": 3.529,
+              "text": "left",
+              "probability": 1
+            },
+            {
+              "start": 3.529,
+              "end": 3.69,
+              "text": "at",
+              "probability": 1
+            },
+            {
+              "start": 3.69,
+              "end": 4.559,
+              "text": "9:30.",
+              "probability": 1
+            },
+            {
+              "start": 4.88,
+              "end": 5.05,
+              "text": "It",
+              "probability": 0.999
+            },
+            {
+              "start": 5.05,
+              "end": 5.21,
+              "text": "was",
+              "probability": 1
+            },
+            {
+              "start": 5.21,
+              "end": 5.329,
+              "text": "a",
+              "probability": 1
+            },
+            {
+              "start": 5.329,
+              "end": 5.53,
+              "text": "white",
+              "probability": 0.999
+            },
+            {
+              "start": 5.53,
+              "end": 5.949,
+              "text": "van.",
+              "probability": 0.999
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Handwriting-style gate log (photo)",
+      "speaker": "Fictional document author",
+      "type": "amazon-textract",
+      "sourceId": "S2",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Contractor van",
+          "claims": [],
+          "confidence": 0.9996014404296875,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "In 7:10",
+          "claims": [],
+          "confidence": 0.9934231567382813,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Out 8:30",
+          "claims": [],
+          "confidence": 0.9998007202148438,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Color: white",
+          "claims": [],
+          "confidence": 0.9258609771728515,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Contractor timesheet (scan)",
+      "speaker": "Fictional document author",
+      "type": "amazon-textract",
+      "sourceId": "S3",
+      "segments": [
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "CONTRACTOR TIMESHEET",
+          "claims": [],
+          "confidence": 1,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Site arrival 07:20",
+          "claims": [],
+          "confidence": 0.9941213989257812,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Site departure 09:35",
+          "claims": [],
+          "confidence": 0.9901679229736328,
+          "needsReview": false
+        },
+        {
+          "start": 0,
+          "cue": "Page 1",
+          "text": "Vehicle: white van",
+          "claims": [],
+          "confidence": 0.9969440460205078,
+          "needsReview": false
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "testCase": true,
+    "status": "Test fixture \u2014 captured results",
+    "capturedAt": "2026-12-03T01:31:38.438Z",
+    "extractions": [
+      {
+        "sourceId": "S1",
+        "engine": "amazon-transcribe",
+        "serviceJobId": "trustory-91b436c3-290e-49c8-8331-b90ce9660a4b",
+        "sha256": "b67c672ac423317fc65311529e259452c6d111dfd750ed840d31a834cd22dfbc"
+      },
+      {
+        "sourceId": "S2",
+        "engine": "amazon-textract",
+        "serviceJobId": null,
+        "sha256": "59f3326e9adc82a9dfdea16fc4131a1d4eff26fe0a4c38bc1baf737a5dec33cb"
+      },
+      {
+        "sourceId": "S3",
+        "engine": "amazon-textract",
+        "serviceJobId": "d7992d2a048de86dfe9ebc8c0e3785054afb7463ba97ede1d6f2c783ceb3a390",
+        "sha256": "b2cda71bbfc7e7b3e3740bed87ebb2c70c7fe6915723b5346850a7e6dc6b7e8f"
+      }
+    ],
+    "testAssets": [
+      {
+        "statementId": "S1",
+        "file": "S1.wav",
+        "sha256": "b67c672ac423317fc65311529e259452c6d111dfd750ed840d31a834cd22dfbc",
+        "audio": true
+      },
+      {
+        "statementId": "S2",
+        "file": "S2.png",
+        "sha256": "59f3326e9adc82a9dfdea16fc4131a1d4eff26fe0a4c38bc1baf737a5dec33cb",
+        "audio": false
+      },
+      {
+        "statementId": "S3",
+        "file": "S3.pdf",
+        "sha256": "b2cda71bbfc7e7b3e3740bed87ebb2c70c7fe6915723b5346850a7e6dc6b7e8f",
+        "audio": false
+      }
+    ],
+    "awsComparison": {
+      "engine": "amazon-bedrock",
+      "model": "us.amazon.nova-lite-v1:0",
+      "findings": [
+        {
+          "id": "aws-0",
+          "relation": "agreement",
+          "reason": "All statements agree on the arrival time of the contractor van being between 7:15 and 7:20.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "The contractor van came in at 7:15"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 1,
+              "quote": "Site arrival 07:20"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "index": 1,
+          "relation": "conflict",
+          "reason": "S1 and S3 state the departure time as 9:30 and 9:35 respectively, while S2 states it as 8:30.",
+          "problem": "Finding must have a relation, a reason and exactly two cited excerpts.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "left at 9:30"
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 2,
+              "quote": "Out 8:30"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 2,
+              "quote": "Site departure 09:35"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "relation": "agreement",
+          "reason": "All statements agree on the color of the contractor van being white.",
+          "problem": "Finding must have a relation, a reason and exactly two cited excerpts.",
+          "refs": [
+            {
+              "statementId": "S1",
+              "segmentIndex": 0,
+              "quote": "It was a white van."
+            },
+            {
+              "statementId": "S2",
+              "segmentIndex": 3,
+              "quote": "Color: white"
+            },
+            {
+              "statementId": "S3",
+              "segmentIndex": 3,
+              "quote": "Vehicle: white van"
+            }
+          ]
+        }
+      ],
+      "duplicatesRemoved": 0,
+      "returned": 3,
+      "usage": {
+        "inputTokens": 311,
+        "outputTokens": 380,
+        "totalTokens": 691
+      },
+      "processedAt": "2026-12-02T23:57:34.173Z"
+    }
+  }
+}
