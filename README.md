@@ -300,6 +300,7 @@ vendor/, assets/fonts/ Bundled browser libraries, fonts and their licenses
 | [Cinematic presenter guide](docs/EXPERIENCE.md) | Controls, modes and rehearsal; some early status statements are superseded |
 | [Product UI notes](docs/PRODUCT-UI.md) | Visual-system redesign preceding the workflow reorganization |
 | [Data inventory](docs/DATA.md) | Provenance and older fixture/ASR history; read dates carefully |
+| [Original DPS TruStory scope](docs/source/DPS%20Interrogation%20Statement%20Analysis%20Tool%20PoC%20TruStory.docx) | Original supplied scope document, preserved unchanged |
 | [Requirements baseline](docs/REQUIREMENTS.md) | November 22 scope audit, not current implementation status |
 | [Showcase runbook](docs/SHOWCASE-RUNBOOK.md) | Historical two-recording fallback and organizer notes |
 | [Delivery checklist](docs/DELIVERY.md) | Earlier scope/admin checklist; verify outstanding items and organizer updates |
